@@ -181,7 +181,7 @@ Gateway 使用 SESSION 路由向 Auth 换取 audience=`iwut-auth-center` 的 USE
 
 原管理基线复用 UC004 的权限集合、共享 revision、审计 repository 与 UC021 的管理员在线复核，并已扩展 UC010/App audience 投影；继续使用独立 allowlist、API 和错误语义，不能扩大 UC004 的审核权限接口。本次本人读取不再扩展身份 claim 或 App verifier allowlist。
 
-原管理员权限管理后端已交付；本次本人读取已 ACCEPTED，实施与验证进行中。只读核对 Auth `bddd98f`、API `6fea3db`、Gateway `9d6a27f`、Console `bd43c3a`、App `a95bd13`：现有服务只有目标 Get/Manage，Auth transport 和 repository 都要求完整管理员；App UC028 状态 Get 只证明三项权限的 OR，不能发现精确能力。本轮按本节交接实施这些仓库；不以旧测试推断新接口已完成。
+设计修订前，Auth `bddd98f` 只有目标 Get/Manage，transport 和 repository 均要求完整管理员。App UC028 的状态 Get 只能说明调用者是否至少具备一项相关权限。本人读取补齐了精确的权限集合，交付情况见[发布与验证](../use-cases/UC-AUTH-027-manage-application-operations-permissions.md#auth-027-delivery)。
 
 #### 本次设计依赖检查与交接
 
@@ -192,7 +192,7 @@ Gateway 使用 SESSION 路由向 Auth 换取 audience=`iwut-auth-center` 的 USE
 | Console | 先审核 UC-CONSOLE-015 修订，再消费含新 RPC 的固定 API 提交与官方生成客户端；App 运维发现独立于完整管理员发现，按本人精确集合启用动作。保持 BrowserSession 无 permissions、BFF 不聚合权限、不返回原始 JWS，旧未交付时的受限只读行为继续有效。 |
 | App / 联合验收 | App UC028 与代码无需新增接口或修改命令字段/授权。使用正式授权入口与真实链按 Auth → Gateway → Console 串行验证四组合、授撤、Session/账号变化及各自拒绝；固定各提交/镜像，未闭合时不得开放新控件或宣称联合完成。 |
 
-2026-11-04 接受前依赖复核结论：普通 USER 身份链、共享权限版本、Auth 事务栅栏及 Gateway 既有策略足以支撑设计，无需新账号角色或信任 ADR；**新增 API、精确鉴权分派、Gateway 路由和 Console 消费均未交付**。用户本轮已明确接受并授权实施；同步状态后脚本生成 brief，按交接串行实现。该段是接受前历史。当前固定 API 与 Auth 交付见[实现记录](../implements/UC-AUTH-027-own-read-readiness.md)；生产开关和消费者联合验收仍独立。
+<a id="auth-027-delivery"></a>
 
 ## 业务规则（UC-AUTH-027 权威正文）
 
@@ -329,7 +329,7 @@ UC013 追加两个必需有效 Session 的 DIRECT 路由，字段与认证约定
 
 DeveloperApplicationService package 为 `auth_center.v1.developer_application`，由默认关闭的 AUTH_DEVELOPER_APPLICATION_ENABLED 控制。Apply body 必须包含 developerHandle（例如 `{"developerHandle":"alice"}`）；GetOwn 无 body；均拒绝 query。DIRECT 保留 Session，不提前交换 Developer JWS。部署恢复就绪声明见 UC013，不由客户端提供。
 
-ReviewerPermissionService package 为 `auth_center.v1.reviewer_permission`，四个管理/查询方法均由 Auth 校验 auth.reviewer.manage；路由 SESSION 身份本身不授予管理权。旧 reviewer-permission 路由继续只操作版本审核权限；新路由的目标 allowlist、消息字段和兼容规则唯一见 [UC004 API 扩展与兼容](../use-cases/UC-AUTH-004-manage-reviewer-permission.md#api-扩展与兼容)。新路由属于 2026-10-03 扩展，Auth/API/Gateway 实现与联合验收已完成，见 [交付记录](../implements/README.md#2026-10-03-uc004010-应用审核权限扩展)；生产部署仍沿用下述用户入口开关。
+ReviewerPermissionService package 为 `auth_center.v1.reviewer_permission`，四个管理/查询方法均由 Auth 校验 auth.reviewer.manage；路由 SESSION 身份本身不授予管理权。旧 reviewer-permission 路由继续只操作版本审核权限；新路由的目标 allowlist、消息字段和兼容规则唯一见 [UC004 API 扩展与兼容](../use-cases/UC-AUTH-004-manage-reviewer-permission.md#api-扩展与兼容)。新路由属于 2026-10-03 扩展，Auth/API/Gateway 实现与联合验收已完成，见 [交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/README.md#2026-10-03-uc004010-应用审核权限扩展)；生产部署仍沿用下述用户入口开关。
 
 ApplicationOperationsPermissionService package 为 `auth_center.v1.application_operations_permission`，两个方法由 Auth 校验当前完整平台管理员资格；SESSION 身份本身和 App 操作权限都不能管理他人权限。精确 allowlist、共享 revision、邮箱恢复门禁及投影边界唯一见 [UC027](../use-cases/UC-AUTH-027-manage-application-operations-permissions.md)。入口默认关闭；App Center 的暂停/恢复业务路由不属于本契约。
 
@@ -396,7 +396,7 @@ ADMIN 是 Console Host/surface，不表示 Auth 平台管理员资格。按 [UC-
 
 请求、响应、错误及效力唯一引用 UC027 的 BR-AOP-007/008；本人读取不借旧管理方法的管理员资格/邮箱恢复路径。BrowserSession 不增加 permissions，BFF 不计算或聚合权限、不返回 JWS。成功及错误透传 private/no-store；入口关闭、身份/存储/协议失败不合成为 200 或空集合。
 
-交付顺序：用户审核 UC027/UC-CONSOLE-015 → API/Auth 固定新增 Proto 与生成物提交并实现/验证 → Gateway 固定该输入，补精确 route、typed unary proxy、descriptor/Traefik 生成物及三协议测试 → Console 固定客户端并验证对应按钮。关闭/缺失新方法时保持既有受限行为，不改道旧 Get、匿名或 App 写入。Auth 已固定包含此方法的 API，发布和精确路由交接见 [UC027 交付记录](../implements/UC-AUTH-027-own-read-readiness.md)。Gateway/Console 是否完成以各自验证记录为准。
+交付顺序：用户审核 UC027/UC-CONSOLE-015 → API/Auth 固定新增 Proto 与生成物提交并实现/验证 → Gateway 固定该输入，补精确 route、typed unary proxy、descriptor/Traefik 生成物及三协议测试 → Console 固定客户端并验证对应按钮。关闭/缺失新方法时保持既有受限行为，不改道旧 Get、匿名或 App 写入。Auth 已固定包含此方法的 API，发布和精确路由交接见 [UC027 发布与验证](../use-cases/UC-AUTH-027-manage-application-operations-permissions.md#auth-027-delivery)。Gateway/Console 是否完成以各自验证记录为准。
 
 ### `platform/contracts/auth-session-identity-issuance-v1.md`：Session 到可信用户身份签发 v1
 
@@ -555,7 +555,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
-- `UC-AUTH-027`（use-cases/UC-AUTH-027-manage-application-operations-permissions.md）：主流程/授予或撤销、主流程/查询、主流程/本人读取、实现依赖与交付边界/本次设计依赖检查与交接、变更记录、2026-11-08 已接受的搜索权限交付
+- `UC-AUTH-027`（use-cases/UC-AUTH-027-manage-application-operations-permissions.md）：主流程/授予或撤销、主流程/查询、主流程/本人读取、实现依赖与交付边界/本次设计依赖检查与交接、发布与验证、变更记录、2026-11-08 已接受的搜索权限交付
 - `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：校园认证入口（UC031）、UC032 本人设备凭据管理、治理工作包路由、UC020 同账号 Session 管理
 - `platform/contracts/auth-session-identity-issuance-v1.md`（docs 根级共享文档）：范围与权威来源、服务授权扩展、请求与凭据流向
 - `platform/contracts/trusted-identity-v1.md`（docs 根级共享文档）：Gateway 义务、旧未签名 JSON Header 不兼容的原因、关联文档、账号终止与资格退出
@@ -564,7 +564,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-027-manage-application-operations-permissions.md` | 245 | `9fd8067fe545` |
-| `platform/contracts/auth-center-api-routing.md` | 171 | `ec86209bbd44` |
+| `use-cases/UC-AUTH-027-manage-application-operations-permissions.md` | 250 | `8902531a0305` |
+| `platform/contracts/auth-center-api-routing.md` | 171 | `85232538e34d` |
 | `platform/contracts/auth-session-identity-issuance-v1.md` | 85 | `298ed207961b` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

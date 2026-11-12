@@ -54,7 +54,7 @@ PasswordChangeStatus：UNSPECIFIED=0（不允许成功）、NOT_FOUND=1、COMPLE
 
 注册还需单独受版本保护的“邮箱验证＋密码设置＋设备证明”完成请求（UC011），不能让旧无密码 REGISTER 绕过新模型。添加非登录邮箱与切换登录角色须区分：Session＋新邮箱码不足以切换。危险动作采用所属 UC 的 Complete 带当前密码，在 Auth 最终提交边界复核；不签发通用解锁 token。
 
-2026-10-15 六个消息/RPC 已进入独立 API Proto 并生成 Go/gRPC/HTTP 客户端；UC033 四方法、UC034 两方法已接入 Auth 并通过真实 Wire/Mongo/race。新注册/邮箱目录方案见[已接受的邮箱账号 v3 契约](auth-email-account-v3.md)；[后端验收记录](../../auth-center/implements/UC-AUTH-033-034-readiness.md)不表示生产启用或 Gateway/客户端已交付。
+2026-10-15 六个消息/RPC 已进入独立 API Proto 并生成 Go/gRPC/HTTP 客户端；UC033 四方法、UC034 两方法已接入 Auth 并通过真实 Wire/Mongo/race。新注册/邮箱目录方案见[已接受的邮箱账号 v3 契约](auth-email-account-v3.md)；[后端验收记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-033-034-readiness.md)不表示生产启用或 Gateway/客户端已交付。
 
 ## 密码登录签名字节
 

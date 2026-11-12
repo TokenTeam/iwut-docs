@@ -14,7 +14,7 @@ App 注册服务调用方 `iwut-auth-center`，授权五项 provider 权限；Au
 
 初始目录使用 `configs/oauth-scopes.example.json` 的 openid/email/offline_access 文案。RESOURCE scope 不自动启用：必须有实际资源实现和 audience 映射，并显式声明 `resourceScopesReady`。offline_access 还受 refreshEnabled 控制。
 
-UC036 将启动装载收窄为首次系统基线：从未初始化时目录、基线审计与持久标记同事务 provision；以后只验证提供方 stable 映射和当前运行约束，不能用 manifest 覆盖 live 文案/启停，清单新增项不自动登记。初始化后缺失/损坏失败关闭，无旧状态自动修复。完整平台管理员通过 UC036 三项管理 API 登记、同义文案修正、启停及查询原操作，CAS、审计、契约与回执原子；入口默认关闭、Gateway/UI独立交付。规则唯一见 [UC036](../use-cases/UC-AUTH-036-release-scope-enablement-changes.md)，实施状态见 implements。未配置 OAuth manifest 的硬编码目录仅开发使用，不能管理或当作生产目录。
+UC036 将启动装载收窄为首次系统基线：从未初始化时目录、基线审计与持久标记同事务 provision；以后只验证提供方 stable 映射和当前运行约束，不能用 manifest 覆盖 live 文案/启停，清单新增项不自动登记。初始化后缺失/损坏失败关闭，无旧状态自动修复。完整平台管理员通过 UC036 三项管理 API 登记、同义文案修正、启停及查询原操作，CAS、审计、契约与回执原子；入口默认关闭、Gateway/UI独立交付。规则和验收范围见 [UC036](../use-cases/UC-AUTH-036-release-scope-enablement-changes.md#auth-036-verification)。未配置 OAuth manifest 的硬编码目录仅开发使用，不能管理或当作生产目录。
 
 Grant 使用 `(authId, applicationId, channel)` 复合唯一索引；用户列表按 applicationId/channel 排序。opaque 凭据仅保存用途隔离摘要。每个 family 最多一条未消费 refresh；重放记录保留至 family 最长期限之后，TTL 只负责清理，不替代运行到期检查。
 

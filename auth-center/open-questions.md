@@ -4,50 +4,55 @@
 
 ## 本人脚本权限发现（2026-11-11，AUTH_BACKEND_VERIFIED）
 
-[UC038 本人读取](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#br-smp-004) 返回当前 ACTIVE USER 的四项状态与共享版本。固定 API 和验证见[退役交付记录](implements/UC-AUTH-038-retire-maintain-readiness.md)。
+[UC038 本人读取](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#br-smp-004) 返回当前 ACTIVE USER 的四项状态与共享版本。固定 API 和验证见[退役交付与验证](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#auth-038-delivery)。
 
 ## 用户治理搜索与平台应用搜索权限（2026-11-08，ACCEPTED）
 
-[UC039](use-cases/UC-AUTH-039-search-users-for-administration.md)、[UC027 已接受修订](use-cases/UC-AUTH-027-manage-application-operations-permissions.md#proposed-application-search) 和 [UC010 已接受修订](use-cases/UC-AUTH-010-issue-user-identity-from-session.md#proposed-application-search-projection) 已完成设计与依赖检查，具体决定见[审核方案](design-notes/2026-11-08-governance-user-search-and-application-search-permission.md)。用户已明确接受并授权实施。App UC051 的正式权限接入等待该交付，UC050 独立推进。
+[UC039](use-cases/UC-AUTH-039-search-users-for-administration.md)、[UC027 已接受修订](use-cases/UC-AUTH-027-manage-application-operations-permissions.md#proposed-application-search) 和 [UC010 已接受修订](use-cases/UC-AUTH-010-issue-user-identity-from-session.md#proposed-application-search-projection) 已获接受，设计决定见[审核方案](design-notes/2026-11-08-governance-user-search-and-application-search-permission.md)。Auth/API 已交付，App UC051 的实际目录与摘要鉴权按其用例验收。[UC039 发布与验证](use-cases/UC-AUTH-039-search-users-for-administration.md#auth-039-delivery)
 
 ## 脚本权限（已接受，实施跟踪）
 
-[UC038](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md) 的四项脚本权限独立授撤及 App audience 投影已接受，旧 maintain 权限与接口退役。实施与验收见 [实现记录](implements/README.md)。
+[UC038](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md) 的四项脚本权限独立授撤及 App audience 投影已接受，旧 maintain 权限与接口退役。[UC038 退役交付与验证](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#auth-038-delivery)
 
 ## 本人 App 运维能力发现（AUTH_BACKEND_PUBLISHED）
 
-[UC027](use-cases/UC-AUTH-027-manage-application-operations-permissions.md) 本人读取已接受并在 Auth/API 交付，公开范围为 `restore/search/suspend` 三项。固定版本、镜像和交接见 [readiness](implements/UC-AUTH-027-own-read-readiness.md)；Gateway/Console 接入依各自验收。
+[UC027](use-cases/UC-AUTH-027-manage-application-operations-permissions.md) 本人读取已接受并在 Auth/API 交付，公开范围为 `restore/search/suspend` 三项。Gateway 和 Console 接入依各自验收。[UC027 发布与验证](use-cases/UC-AUTH-027-manage-application-operations-permissions.md#auth-027-delivery)
 
+<a id="host-oauth-open-questions"></a>
 ## 宿主 OAuth RPC（2026-10-22）
 
-[UC035](use-cases/UC-AUTH-035-authorize-application-in-host.md) 保持 DRAFT：用户已确认官方宿主可信 consent 界面，并指定 `TokenTeam/native-rpc-h5` 仅作参考、允许扩展。[适配设计说明](design-notes/host-oauth-rpc-design.md)记录调用模型与分层。尚待冻结宿主→Auth 交互/确认保护及两类 client 的 code 交付/兑换绑定；RPC 传输和 Native 内部实现由宿主负责，不再作为 Auth 后端开工依赖。账号管理 UI 归属独立决定，不因本项确认自动 ACCEPTED 或开工。
+[UC035](use-cases/UC-AUTH-035-authorize-application-in-host.md) 保持 `DRAFT / DESIGN_BLOCKED`。用户已确认由官方宿主显示可信授权界面。`TokenTeam/native-rpc-h5` 供适配参考，RPC 传输和 Native 实现由宿主负责。[宿主 RPC 设计说明](design-notes/host-oauth-rpc-design.md)
+
+1. 定义宿主以第一方 Session 创建、读取和确认授权交互的精确接口，明确确认保护、幂等、超时及提交结果未知时的处理。
+2. 分别确定 PUBLIC 与 CONFIDENTIAL client 的授权码接收方和兑换绑定。PUBLIC 需确定 RPC 返回或登记回调，以及 PKCE verifier、state 与 nonce 的归属。CONFIDENTIAL 需确定后端事务如何绑定宿主发起的交互和授权码。
+3. 账号管理 UI 的归属另行确定。独立资源委托由 [UC-GW-002](../gateway/use-cases/UC-GW-002-authenticate-oauth-and-forward.md) 与资源服务工作包确认真实路由、scope、audience 和渠道范围。宿主授权协议仍按 [UC035 的审核问题](use-cases/UC-AUTH-035-authorize-application-in-host.md#设计阻塞与审核问题) 接受后再实施。
 
 ## 设备登录凭据管理（2026-10-12）
 
-2026-10-15：已接受的邮箱 v3 与 UC006/011/031、UC009/025/026 防旁路及 UC032 后端均已交付。UC033 四项密码管理/恢复方法和通知 worker、UC034 两项密码登录方法已串行完成并通过全仓真实 Wire/Mongo/race。当前 [readiness](implements/UC-AUTH-033-034-readiness.md) 为交付依据；入口默认关闭，Gateway/客户端与生产启用独立验收，不据后端完成宣布完整产品可用。
+2026-10-15：已接受的邮箱 v3 与 UC006/011/031、UC009/025/026 防旁路及 UC032 后端均已交付。UC033 四项密码管理/恢复方法和通知 worker、UC034 两项密码登录方法已串行完成并通过全仓真实 Wire/Mongo/race。当前 [readiness](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-033-034-readiness.md) 为交付依据；入口默认关闭，Gateway/客户端与生产启用独立验收，不据后端完成宣布完整产品可用。
 
-用户 2026-10-13 授权继续完成 [UC-AUTH-032](use-cases/UC-AUTH-032-manage-own-device-credentials.md)，已 ACCEPTED/后端 COMPLETE；[依赖与验收记录](implements/UC-AUTH-032-readiness.md)记录本轮代码基础和真实回归。本轮先依赖复核、脚本 brief，再实施既有草案范围；四方法、双证明、限额与清理已交付。设备密钥继续退居后台，当前方案不是标准 WebAuthn Passkey。
+用户 2026-10-13 授权继续完成 [UC-AUTH-032](use-cases/UC-AUTH-032-manage-own-device-credentials.md)，已 ACCEPTED/后端 COMPLETE；[依赖与验收记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-032-readiness.md)记录本轮代码基础和真实回归。本轮先依赖复核、脚本 brief，再实施既有草案范围；四方法、双证明、限额与清理已交付。设备密钥继续退居后台，当前方案不是标准 WebAuthn Passkey。
 
 - 已接受首版：未撤销凭据的有界列表、可选名称和独立 revision、当前凭据标记；不收集 IP/型号/位置，不虚构凭据最近使用时间。移除其他凭据用当前密码＋当前 Session 所引用设备的新签名，与目标撤销同事务提交；当前凭据仍按 UC009 退出。
 - 审核门禁已通过：用户授权继续完成既有范围；UC009 已限制为当前凭据，不能由 UC032 开关关闭而恢复旧旁路。Gateway、客户端与生产启用仍独立交付，不包含扫码新增、WebAuthn 或批量撤销。
 - 邮箱与密码方向已同步权威 UC006/011/031，三项实质修订已 ACCEPTED 并实施；UC012/013/017 与共享契约同步消费边界，代码已改新目录/角色并通过全仓回归。密码工作包 UC033/034 后端 COMPLETE；UC032 仅引用其依赖，不作第二份邮箱/校园规则正文，客户端仍独立交付。
-- 已审核接受：[邮箱 v3 契约](../platform/contracts/auth-email-account-v3.md)的新注册/目录/角色协议与校园时间语义；所有地址全局唯一/最多 10 个已确认，不再开放。正式 blocklist/部署压测、客户端和 Gateway 属于生产交付门禁；密码后端/清理恢复现状见 readiness。扫码后移，不替代密码。
+- 已审核接受：[邮箱 v3 契约](../platform/contracts/auth-email-account-v3.md)的新注册/目录/角色协议与校园时间语义；所有地址全局唯一/最多 10 个已确认，不再开放。正式 blocklist/部署压测、客户端和 Gateway 属于生产交付门禁；密码后端与清理恢复的验证见[固定版本的后端验收记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-033-034-readiness.md)。扫码后移，不替代密码。
 - 后移：旧设备授权新设备另立 UC；新增设备可通过 UC034 主动密码登录或 UC012 备用码登录。凭据硬上限、自动淘汰、批量撤销、标准 WebAuthn 和真实物理设备识别不进入首版。
 
 ## 邮箱账号与应用次数权益（2026-10-12）
 
 此前邮箱显式注册/关联退役和永久独立认证基线已交付；最新密码/邮箱列表/当前学校绑定模型见上方及修订 UC006/011/031，不再永久保留无依据认证。校园成员不等于学生权限，应用次数仍自管。
 
-UC031 本次修订已 ACCEPTED 并实现当前依据模型，旧永久事实仅作历史；应用次数参考保持 GUIDANCE。仍按依赖闭合、用户审核、ACCEPTED、脚本 brief 后才实施；文档修订与代码完成分开，见 implements。
+UC031 本次修订已 ACCEPTED 并实现当前依据模型，旧永久事实仅作历史；应用次数参考保持 GUIDANCE。仍按依赖闭合、用户审核、ACCEPTED、脚本 brief 后才实施；设计状态与实现进度分别核对对应 UC 和 Auth 代码。
 
-- Auth：当前学校绑定与最后依据撤回、密码注册/邮箱列表已交付；旧独立永久认证不再授权，不用资料/未验证后缀替代。普通密码入口的最新验收见 readiness，不以旧测试证明新增模型。
+- Auth：当前学校绑定与最后依据撤回、密码注册/邮箱列表已交付；旧独立永久认证不再授权，不用资料/未验证后缀替代。普通密码入口的后端验收见[固定版本的记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-033-034-readiness.md)，不以旧测试证明新增模型。
 - 应用：一次性赠送按账号与活动去重，余额和消费流水由应用服务端持有，不信任客户端可写 UC030 KV。仅提供非权威开发者参考；具体活动/数量/业务/失败定义由应用决定，不是 Auth 实施依赖，不在 Auth 建立次数账本 UC。
 - 边界：按账号一次不承诺按自然人一次；注销新账号可能再次符合条件。若应用不能接受，须先独立设计跨账号防重复方案，不默认为 Auth 保存永久邮箱已消费库。
 - 外部业务：扣次后执行若不能同事务提交，需要幂等执行或结果查询；未知结果不能直接退款或重做。GREY/STABLE 余额隔离与应用账本注销保留也需应用确认。
 
 ## 账号与平台资格治理（2026-10-05）
 
-新增[治理设计草案](design-notes/account-governance-delivery-plan.md)，规划管理员授予/撤销、账号禁用/恢复、Developer 暂停/恢复、Developer 退出及本人注销五个候选 UC。治理设计已接受，既有权限/状态/初始化契约同步修订；代码和部署状态独立跟踪。管理员管理已展开为 [UC021](use-cases/UC-AUTH-021-manage-platform-administrators.md)（ACCEPTED），固定集合、最后管理员保护及一次性初始化仍待接受；系统未上线，不设计旧 bootstrap 迁移，生产应急恢复规程独立交付；App 应用归属处置、暂停的对外生效边界与注销数据清理仍是跨服务交付依赖。具体实现现状以 [实现记录](implements/README.md) 为准，不以本页历史开放问题推断实现缺失。
+新增[治理设计草案](design-notes/account-governance-delivery-plan.md)，规划管理员授予/撤销、账号禁用/恢复、Developer 暂停/恢复、Developer 退出及本人注销五个候选 UC。治理设计已接受，既有权限/状态/初始化契约同步修订；代码和部署状态独立跟踪。管理员管理已展开为 [UC021](use-cases/UC-AUTH-021-manage-platform-administrators.md)（ACCEPTED），固定集合、最后管理员保护及一次性初始化仍待接受；系统未上线，不设计旧 bootstrap 迁移，生产应急恢复规程独立交付；App 应用归属处置、暂停的对外生效边界与注销数据清理仍是跨服务交付依赖。具体实现现状以 [历史交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/README.md#2026-10-05-治理工作包后端交付) 为准，不以本页历史开放问题推断实现缺失。
 
 账号禁用与恢复已展开为 [UC022](use-cases/UC-AUTH-022-disable-and-restore-user-account.md)（ACCEPTED）：选择 accountRevision 作为认证材料代际；UC021 前置能力及全部认证/OAuth 消费路径的版本校验是实施依赖。已签下游短期 JWS 和第三方自身登录态的边界见该 UC，不宣称全部即时登出。
 
@@ -61,9 +66,9 @@ Developer 暂停/恢复、主动退出和本人注销已展开为 UC023–025（
 
 ### 定义与生命周期（2026-10-26，核心已交付）
 
-用户已接受 [UC036：管理 Scope 定义与生命周期](use-cases/UC-AUTH-036-release-scope-enablement-changes.md) 的简化管理员 API 方案并授权实现；ACCEPTED、脚本 brief 已生成，Auth/API/consent 核心已交付。完整 Wire 包及三轮新增 Mongo 专项 race 通过；全仓真实回归仍保留两个旧邮箱/身份用例失败，详见 [readiness](implements/UC-AUTH-036-readiness.md)。新语义新 name，不迁移旧授权，BR-SCP-006–015 唯一正文在 UC036。
+用户已接受 [UC036：管理 Scope 定义与生命周期](use-cases/UC-AUTH-036-release-scope-enablement-changes.md) 的管理员 API 方案，Auth/API/consent 核心已交付。该批次专项验证、完整 Wire 和全仓结果见[UC036 验证记录](use-cases/UC-AUTH-036-release-scope-enablement-changes.md#auth-036-verification)。新语义使用新 name，旧授权按 BR-SCP-006–015 处理。
 
-复用完整平台管理员在线身份，不扩权限、不建独立发布签名或双人审批；类型化登记/文案修正/启停、目录 CAS、原子审计和原 operationId 查询。首版记录不自动清理，不建永久墓碑系统；退役为长期 disabled。UC014 展示凭证修订同步接受；UC035 仍 DRAFT。尚未完成项以 implements 为准，不因设计接受宣称上线。
+复用完整平台管理员在线身份。类型化登记、文案修正和启停共用目录 CAS、原子审计及原 operationId 查询。首版退役为长期 disabled。UC014 展示凭证修订同步接受，生产启用和消费者验收见 UC036 的交付边界。
 
 ### Catalog 写入与初始装载
 
@@ -126,7 +131,7 @@ UC005/028 和配套查询契约随接受同步修订，并生成 UC029 brief 后
 
 ## 创建、登录与撤销的实现交付
 
-UC007/008 保持 ACCEPTED；UC006/011/031 v3、UC009 防旁路及 UC032 后端完成。设备 LOGIN/Session 字节保留；无密码邮箱 v2 已从公开运行时退役，学号关联亦退役。UC033/034 串行交付与验收见 readiness；客户端/Gateway 独立验收，不以旧向量和后端通过替代新需求。
+UC007/008 保持 ACCEPTED；UC006/011/031 v3、UC009 防旁路及 UC032 后端完成。设备 LOGIN/Session 字节保留；无密码邮箱 v2 已从公开运行时退役，学号关联亦退役。UC033/034 的串行交付和验收见[固定版本的记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-033-034-readiness.md)；客户端/Gateway 独立验收，不以旧向量和后端通过替代新需求。
 
 - 后端真实验证器、共享测试向量、生成 Proto、原生 gRPC、方法级 middleware 与生产组合根；不得以 fake verifier 代替认证。
 - Mongo 原子注册、登录/撤销栅栏、会话一致检查、10 会话 LRU 及真实副本集故障测试，按 UC006–009 验收。
@@ -140,7 +145,7 @@ UC007/008 保持 ACCEPTED；UC006/011/031 v3、UC009 防旁路及 UC032 后端�
 - 关联密钥轮换与 k8s 在线迁移候选已经退役；其它认证密钥维护按各自用途，不重新引入学校关联。
 - Auth 基于有效 Session 签发目标服务身份、Gateway 鉴权 RPC/路由与秘密转发边界，跟踪已接受的 UC-AUTH-010 与 UC-GW-001 草案；首版不引入 Redis 或身份缓存，OAuth2 单独设计。
 - 邮箱设置/注册见 [UC-AUTH-011](use-cases/UC-AUTH-011-set-and-activate-email.md)，已有账号邮箱登录及本机设备授权见 [UC-AUTH-012](use-cases/UC-AUTH-012-login-with-email.md)，Developer 自助申请见 [UC-AUTH-013](use-cases/UC-AUTH-013-apply-for-developer.md)，UC011 已 ACCEPTED，其独立协议与向量已闭合；UC012 的专用签名、向量和接口也已闭合并 ACCEPTED，后端已基于 UC011 完成集成并合回 auth-center/v1，仍需交付 Gateway/客户端；UC013 已 ACCEPTED，后端依赖已满足，协议与默认关闭的恢复就绪声明已固定，进入实现流程。公网资格开通仍等待邮箱恢复链路实际交付，不能仅以后端实现完成视为产品可用。
-- 凭据列表/命名/移除已展开为 UC032 ACCEPTED；旧设备明确授权新增凭据仍后移。Session 列表与回收已有 UC020，账号禁用/恢复和注销已有 UC022/025，当前交付现状以 implements 为准。当前 token 的 Session 撤销由 [UC-AUTH-008](use-cases/UC-AUTH-008-revoke-own-session.md) 定义，当前 Session 凭据撤销由 [UC-AUTH-009](use-cases/UC-AUTH-009-revoke-own-credential.md) 定义，撤销其他凭据由 UC032 定义，客户端退出组合见[生命周期建议](client-guides/authentication-lifecycle.md)。
+- 凭据列表/命名/移除已展开为 UC032 ACCEPTED；旧设备明确授权新增凭据仍后移。Session 列表与回收已有 UC020，账号禁用/恢复和注销已有 UC022/025，交付状态按各用例和代码记录核对。当前 token 的 Session 撤销由 [UC-AUTH-008](use-cases/UC-AUTH-008-revoke-own-session.md) 定义，当前 Session 凭据撤销由 [UC-AUTH-009](use-cases/UC-AUTH-009-revoke-own-credential.md) 定义，撤销其他凭据由 UC032 定义，客户端退出组合见[生命周期建议](client-guides/authentication-lifecycle.md)。
 - 应用专属学生关联标识取消，对外仍用 pairwise sub；当前学校绑定认证披露由修订中的 UC031 定义，不等于学生权限或自然人标识。
 
 ## OAuth 身份与授权分组已明确
@@ -149,6 +154,6 @@ sector 与 sub 由 Auth 按 Application 保存，不由 App 保存；渠道/type
 
 ## 应用审核权限扩展（2026-10-03）
 
-UC004 已接受管理 app.profile.review 与 app.version.review 两项独立权限，UC010 同步扩充 App audience 投影，沿用 auth.reviewer.manage 作为管理入口权限。设计见 [UC004](use-cases/UC-AUTH-004-manage-reviewer-permission.md)；新增 Auth/API/Gateway 实现及真实 App 回归已完成，证据见 [实现记录](implements/README.md#2026-10-03-uc004010-应用审核权限扩展)。TEST/OAuth 的权限授予与签发依赖已闭合；OAuth 自身仍按独立工作包交付，生产环境仍需显式授予相关人员权限。
+UC004 已接受管理 app.profile.review 与 app.version.review 两项独立权限，UC010 同步扩充 App audience 投影，沿用 auth.reviewer.manage 作为管理入口权限。设计见 [UC004](use-cases/UC-AUTH-004-manage-reviewer-permission.md)；新增 Auth/API/Gateway 实现及真实 App 回归已完成，证据见 [历史交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/README.md#2026-10-03-uc004010-应用审核权限扩展)。TEST/OAuth 的权限授予与签发依赖已闭合；OAuth 自身仍按独立工作包交付，生产环境仍需显式授予相关人员权限。
 
 2026-10-05：UC021–025 已接受并生成 brief，独立 subagent 工作包开始实施；App UC025 提供归属屏障/个人清理前置能力。有应用者继续 BLOCKED，应用转让/关闭不在本轮，公网部署与无密钥受理需独立验收。

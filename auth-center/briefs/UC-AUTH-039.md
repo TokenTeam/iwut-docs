@@ -93,6 +93,8 @@ SearchUsersResponse { items: ManagedUserSummary[], asOf: UTC timestamp }
 4. 查询与管理员撤权、账号变化、邮箱解绑和新归属竞争，结果符合真实提交顺序；故障不返回成功空集合，查询不改变目标业务状态。
 5. 空选择、双选择、未知/重复字段、非法邮箱、超长输入、限流和 private/no-store。真实 Mongo、生产 Wire 和生成 HTTP/gRPC 客户端完成验收。
 
+<a id="auth-039-delivery"></a>
+
 ## 业务规则（UC-AUTH-039 权威正文）
 
 <!-- 权威位置: use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-001 -->
@@ -138,9 +140,10 @@ Auth ID 按既有治理 ID 边界验证，非空、合法 UTF-8、最多 256 字
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
+- `UC-AUTH-039`（use-cases/UC-AUTH-039-search-users-for-administration.md）：发布与验证
 
 ## 溯源
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-039-search-users-for-administration.md` | 103 | `60cd7b2063ee` |
+| `use-cases/UC-AUTH-039-search-users-for-administration.md` | 108 | `bafa296f9a59` |

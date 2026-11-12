@@ -461,9 +461,9 @@ UC031 扩展内部 kind=USERINFO_CAMPUS：只允许 campus.whut，audience/profi
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-031-establish-email-account-and-campus-certification.md` | 201 | `beaa795c7419` |
-| `use-cases/UC-AUTH-006-create-user.md` | 171 | `e30e98fe13c9` |
-| `platform/contracts/auth-center-api-routing.md` | 171 | `ec86209bbd44` |
+| `use-cases/UC-AUTH-031-establish-email-account-and-campus-certification.md` | 201 | `daf711a23364` |
+| `use-cases/UC-AUTH-006-create-user.md` | 171 | `6ffc12f5fadd` |
+| `platform/contracts/auth-center-api-routing.md` | 171 | `85232538e34d` |
 | `platform/contracts/auth-device-session-v1.md` | 118 | `ec97f26c28b8` |
-| `platform/contracts/auth-email-account-v3.md` | 126 | `b13b360d803f` |
+| `platform/contracts/auth-email-account-v3.md` | 126 | `442c10e7f66e` |
 | `platform/contracts/oauth-oidc-v1.md` | 148 | `9fec6b0f0311` |

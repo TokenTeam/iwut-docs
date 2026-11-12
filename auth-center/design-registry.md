@@ -60,7 +60,7 @@
 | `UC-AUTH-024` | 本人退出 Developer 资格 | `ACCEPTED` | [UC-AUTH-024](use-cases/UC-AUTH-024-withdraw-developer.md) | — | WITHDRAWN、永久 handle 占用及 App 归属屏障；尚未实现。 |
 | `UC-AUTH-025` | 本人注销账号 | `ACCEPTED` | [UC-AUTH-025](use-cases/UC-AUTH-025-close-own-account.md) | — | 2026-10-13 当前密码/凭据下界修订获接受、实施及最终回归完成；旧协调/终止/清理保留。 |
 | `UC-AUTH-026` | 应用关闭授权收敛与近期认证 | `ACCEPTED` | [UC-AUTH-026](use-cases/UC-AUTH-026-apply-application-closure.md) | — | 2026-10-13 app.close 当前密码门禁获接受、实施及最终回归完成；旧 tombstone/协调保留。 |
-| `UC-AUTH-027` | 管理应用平台运维权限 | `ACCEPTED` | [UC-AUTH-027](use-cases/UC-AUTH-027-manage-application-operations-permissions.md) | — | 2026-11-04 本人读取修订已接受；2026-11-08 search 授撤及本人公开范围增量已接受。交付状态见 implements。 |
+| `UC-AUTH-027` | 管理应用平台运维权限 | `ACCEPTED` | [UC-AUTH-027](use-cases/UC-AUTH-027-manage-application-operations-permissions.md) | — | 2026-11-04 本人读取修订已接受；2026-11-08 search 授撤及本人公开范围增量已接受。交付见 [UC027 发布与验证](use-cases/UC-AUTH-027-manage-application-operations-permissions.md#auth-027-delivery)。 |
 | `UC-AUTH-028` | 向第三方应用披露用户资料字段 | `ACCEPTED` | [UC-AUTH-028](use-cases/UC-AUTH-028-disclose-user-profile-to-applications.md) | — | 首批九字段一字段一 scope、固定 `iwut_profile` claim、多片区数组与封顶年级投影；[brief](briefs/UC-AUTH-028.md)。 |
 | `UC-AUTH-029` | 管理下一次学年更新时间 | `ACCEPTED` | [UC-AUTH-029](use-cases/UC-AUTH-029-manage-academic-year-rollover.md) | — | 平台管理员设置带年份的下一更新时间；缺省逐年 9 月 1 日；[brief](briefs/UC-AUTH-029.md)。 |
 | `UC-AUTH-030` | 读写应用用户存储 | `ACCEPTED` | [UC-AUTH-030](use-cases/UC-AUTH-030-manage-application-user-storage.md) | — | 用户/Application/channel 隔离的有界字符串 KV；OAuth 读写与生命周期清理语义已固定。 |

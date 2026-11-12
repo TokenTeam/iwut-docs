@@ -165,7 +165,7 @@ AUTH_EMAIL_LOGIN_ENABLED 默认 false，独立于 AUTH_EMAIL_BINDING_ENABLED。�
 
 ### 交付依赖
 
-- 依赖 UC011 激活邮箱及 revision/唯一归属、UC006 凭据存储和 UC007 Session；UC011 与本 UC 均已接受；后端基线、合入与测试进度见 [实现记录](../implements/README.md)，设计接受不等于生产启用。
+- 依赖 UC011 激活邮箱及 revision/唯一归属、UC006 凭据存储和 UC007 Session；UC011 与本 UC 均已接受；后端基线、合入与测试进度见 [历史交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/README.md#2026-09-25-邮箱登录)，设计接受不等于生产启用。
 - [邮箱登录协议 v1](../../platform/contracts/auth-email-login-v1.md) 已固定 LOGIN_WITH_EMAIL 编码、字段、RPC/HTTP 和载体；公开向量由 tools/auth_email_login_vectors.py 生成/校验。
 - 交付新认证方法的 Session 读取/检查/撤销/JWS 签发兼容、邮箱绑定事务栅栏、真实 Mongo 和真实 transport 验收，以及邮件适配器与客户端新设备流程。
 - Gateway 的 Begin/Complete 走 DIRECT 匿名认证入口，仅开放明确方法；不要求已有 Session，也不使用 SESSION-to-JWS 作为前置。
@@ -541,12 +541,12 @@ reason/HTTP/gRPC 状态遵守 UC012。超大消息使用 EMAIL_LOGIN_REQUEST_TOO
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-012-login-with-email.md` | 207 | `8133c59b8bde` |
-| `use-cases/UC-AUTH-025-close-own-account.md` | 167 | `270401ed1609` |
+| `use-cases/UC-AUTH-012-login-with-email.md` | 207 | `53d045c391e9` |
+| `use-cases/UC-AUTH-025-close-own-account.md` | 167 | `f85a12915bf5` |
 | `use-cases/UC-AUTH-011-set-and-activate-email.md` | 299 | `39d8427ba29e` |
 | `use-cases/UC-AUTH-010-issue-user-identity-from-session.md` | 155 | `8e754f73c2f4` |
 | `use-cases/UC-AUTH-007-login.md` | 256 | `37041f11441d` |
-| `use-cases/UC-AUTH-006-create-user.md` | 171 | `e30e98fe13c9` |
-| `platform/contracts/auth-center-api-routing.md` | 171 | `ec86209bbd44` |
+| `use-cases/UC-AUTH-006-create-user.md` | 171 | `6ffc12f5fadd` |
+| `platform/contracts/auth-center-api-routing.md` | 171 | `85232538e34d` |
 | `platform/contracts/auth-device-session-v1.md` | 118 | `ec97f26c28b8` |
 | `platform/contracts/auth-email-login-v1.md` | 92 | `3bd9f86718ff` |

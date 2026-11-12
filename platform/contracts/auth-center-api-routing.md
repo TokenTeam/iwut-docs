@@ -72,7 +72,7 @@ UC013 追加两个必需有效 Session 的 DIRECT 路由，字段与认证约定
 
 DeveloperApplicationService package 为 `auth_center.v1.developer_application`，由默认关闭的 AUTH_DEVELOPER_APPLICATION_ENABLED 控制。Apply body 必须包含 developerHandle（例如 `{"developerHandle":"alice"}`）；GetOwn 无 body；均拒绝 query。DIRECT 保留 Session，不提前交换 Developer JWS。部署恢复就绪声明见 UC013，不由客户端提供。
 
-ReviewerPermissionService package 为 `auth_center.v1.reviewer_permission`，四个管理/查询方法均由 Auth 校验 auth.reviewer.manage；路由 SESSION 身份本身不授予管理权。旧 reviewer-permission 路由继续只操作版本审核权限；新路由的目标 allowlist、消息字段和兼容规则唯一见 [UC004 API 扩展与兼容](../../auth-center/use-cases/UC-AUTH-004-manage-reviewer-permission.md#api-扩展与兼容)。新路由属于 2026-10-03 扩展，Auth/API/Gateway 实现与联合验收已完成，见 [交付记录](../../auth-center/implements/README.md#2026-10-03-uc004010-应用审核权限扩展)；生产部署仍沿用下述用户入口开关。
+ReviewerPermissionService package 为 `auth_center.v1.reviewer_permission`，四个管理/查询方法均由 Auth 校验 auth.reviewer.manage；路由 SESSION 身份本身不授予管理权。旧 reviewer-permission 路由继续只操作版本审核权限；新路由的目标 allowlist、消息字段和兼容规则唯一见 [UC004 API 扩展与兼容](../../auth-center/use-cases/UC-AUTH-004-manage-reviewer-permission.md#api-扩展与兼容)。新路由属于 2026-10-03 扩展，Auth/API/Gateway 实现与联合验收已完成，见 [交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/README.md#2026-10-03-uc004010-应用审核权限扩展)；生产部署仍沿用下述用户入口开关。
 
 ApplicationOperationsPermissionService package 为 `auth_center.v1.application_operations_permission`，两个方法由 Auth 校验当前完整平台管理员资格；SESSION 身份本身和 App 操作权限都不能管理他人权限。精确 allowlist、共享 revision、邮箱恢复门禁及投影边界唯一见 [UC027](../../auth-center/use-cases/UC-AUTH-027-manage-application-operations-permissions.md)。入口默认关闭；App Center 的暂停/恢复业务路由不属于本契约。
 
@@ -157,7 +157,7 @@ ADMIN 是 Console Host/surface，不表示 Auth 平台管理员资格。按 [UC-
 
 请求、响应、错误及效力唯一引用 UC027 的 BR-AOP-007/008；本人读取不借旧管理方法的管理员资格/邮箱恢复路径。BrowserSession 不增加 permissions，BFF 不计算或聚合权限、不返回 JWS。成功及错误透传 private/no-store；入口关闭、身份/存储/协议失败不合成为 200 或空集合。
 
-交付顺序：用户审核 UC027/UC-CONSOLE-015 → API/Auth 固定新增 Proto 与生成物提交并实现/验证 → Gateway 固定该输入，补精确 route、typed unary proxy、descriptor/Traefik 生成物及三协议测试 → Console 固定客户端并验证对应按钮。关闭/缺失新方法时保持既有受限行为，不改道旧 Get、匿名或 App 写入。Auth 已固定包含此方法的 API，发布和精确路由交接见 [UC027 交付记录](../../auth-center/implements/UC-AUTH-027-own-read-readiness.md)。Gateway/Console 是否完成以各自验证记录为准。
+交付顺序：用户审核 UC027/UC-CONSOLE-015 → API/Auth 固定新增 Proto 与生成物提交并实现/验证 → Gateway 固定该输入，补精确 route、typed unary proxy、descriptor/Traefik 生成物及三协议测试 → Console 固定客户端并验证对应按钮。关闭/缺失新方法时保持既有受限行为，不改道旧 Get、匿名或 App 写入。Auth 已固定包含此方法的 API，发布和精确路由交接见 [UC027 发布与验证](../../auth-center/use-cases/UC-AUTH-027-manage-application-operations-permissions.md#auth-027-delivery)。Gateway/Console 是否完成以各自验证记录为准。
 
 ## UC020 同账号 Session 管理
 

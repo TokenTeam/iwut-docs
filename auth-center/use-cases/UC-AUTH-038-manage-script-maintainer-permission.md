@@ -1,6 +1,6 @@
 # UC-AUTH-038：管理脚本权限
 
-状态：`ACCEPTED`（2026-11-11 脚本作者与权限修订）
+状态：`ACCEPTED`
 
 2026-11-11 用户确认脚本由具备资格的开发者本人上传。`app.script.maintain` 和专用接口退役，本人权限查询继续提供四项治理权限状态。
 
@@ -104,6 +104,11 @@ Gateway 依既有 SESSION 编排为 Auth audience 签发 USER 身份，保留该
 3. 覆盖管理员门禁、授予条件与 DISABLED 撤销、同版本并发冲突、重复动作、审计失败回滚以及授撤与签发竞争。不得把旧 JWS 在原有效窗口内仍可使用误报为撤销未生效。
 
 验收包括任意 ACTIVE USER 的零授权完整四项、每项独立 grant 与组合、完整管理员无隐式 grant；subject 注入、body/query/未知 wire 字段及错误 audience；无管理员初始化或邮箱恢复就绪仍可读取本人；停用/CLOSED/代际失效身份失败与权威数据损坏；同一 Session 正式授撤后的本人结果和新签 App 身份变化；撤权与读取的提交竞争；保持原目标方法对本人仍要求完整管理员。通过真实 Mongo、生产 Wire 和生成客户端证明。
+
+<a id="auth-038-delivery"></a>
+## 退役交付与验证
+
+退役实现为 Auth `995fd86753bb323aca777e1f393c54af9b1e22fe`，测试夹具修正为 `be1fdea396178900ab87958621ee81b049cd73e8`，固定 API `7192df37af4994b7cf198d64953190d92bea8f8e`。真实 Mongo/race 仓储包及修正夹具后的完整生产 Wire/race 包分别通过。验收覆盖四项授撤、目标与本人状态、新签 App JWS，以及旧路由和退役枚举的拒绝。镜像和复验输入见[固定版本的退役交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-038-retire-maintain-readiness.md)。
 
 <a id="proposed-own-script-permissions"></a>
 ## 本人读取修订记录

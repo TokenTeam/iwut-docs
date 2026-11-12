@@ -67,6 +67,6 @@
 
 ## 实施状态与验收门禁
 
-`NOT_STARTED / DESIGN_BLOCKED`。剩余阻塞是宿主→Auth 的精确交互接口、确认保护及两类 client 的授权码交付/兑换语义，不是 RPC 库或 Native 实现。未标 ACCEPTED，未生成本 UC brief，未修改 API、Auth、Gateway、Console 或宿主代码。依赖检查见 [UC035 与接入续作检查](../implements/UC-AUTH-035-readiness.md)。
+`NOT_STARTED / DESIGN_BLOCKED`。待确认的交互、确认保护及授权码交付问题集中在[宿主 OAuth 开放问题](../open-questions.md#host-oauth-open-questions)。RPC 传输和 Native 实现由宿主工作包负责。历史依赖检查见[固定版本的调查记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-035-readiness.md)。
 
 先冻结协议/向量并完成依赖检查，经审核接受后生成 brief，再实施。验收至少覆盖两类 client、现有 grant/新增 scopes、拒绝、换账号/跳转/销毁、伪造 caller/跨 origin/跨应用/跨渠道、取消与完成竞争、码交付丢失/重复消费、依赖失败和真实宿主→Auth→App 链路；Auth 后端验收与宿主交付分别记录，不以模拟 RPC 或普通网页登录测试宣称宿主授权完成。

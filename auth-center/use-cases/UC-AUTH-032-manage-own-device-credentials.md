@@ -237,7 +237,7 @@ label 是用户数据，注销清理从保留的凭据占用记录移除；撤�
 
 ## 依赖检查与接受门禁
 
-[开工检查](../implements/UC-AUTH-032-readiness.md)已按当前 HEAD/工作树更新；用户 2026-10-13 授权继续完成。已有 no-touch Session、P-256、共享密码校验/持久额度、下界与 Auth 事务栅栏可复用；邮箱 v3、UC009/025/026 已交付。普通密码登录、重置/通知和 Gateway/客户端仍单独交付，不据此卡住本 UC 的直接依赖，也不宣称完整新模型可启用。
+[开工检查](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-032-readiness.md)已按当前 HEAD/工作树更新；用户 2026-10-13 授权继续完成。已有 no-touch Session、P-256、共享密码校验/持久额度、下界与 Auth 事务栅栏可复用；邮箱 v3、UC009/025/026 已交付。普通密码登录、重置/通知和 Gateway/客户端仍单独交付，不据此卡住本 UC 的直接依赖，也不宣称完整新模型可启用。
 
 新签名字节/Proto presence/向量见 [设备凭据管理 v1](../../platform/contracts/auth-credential-management-v1.md)。接受后先配置 spec、脚本生成 brief，再实现。UC025 增加管理操作清理和审计 180 天受控保留；已撤销凭据也必须保留最小归属后删除名称，不能因 revokedAt 而阻断注销。没有生产迁移、自动修复、提交、推送或部署。
 

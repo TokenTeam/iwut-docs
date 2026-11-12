@@ -123,4 +123,4 @@ Switch/Remove 幂等 24 小时，按 `(authId,purpose,requestId)` 固定目标/�
 
 私有变更 HMAC 的实现编码为 `Frame("iwut-email-mutation-request-v3",purpose,authId,requestId,bindingId,U64BE(expectedDirectoryRevision),U64BE(expectedLoginRoleRevision),U64BE(passwordRevision),U64BE(accountRevision)[,normalizedCurrentPassword])`：Switch 使用密码 operation key/其 keyId；Remove 使用邮箱 key/其 keyId，role/password revision 为零，不带密码。只保存 MAC，不保存含密码的 Frame。该编码不新增公开登录证明或通用解锁凭证。
 
-当前公开 v3 核心/Wire 已实施且专项通过，尚不表示 UC033/034 普通密码登录/重置/通知或危险动作依赖交付。当前验证和完整启用门禁见 [实现入口](../../auth-center/implements/README.md)。
+当前公开 v3 核心/Wire 已实施且专项通过，尚不表示 UC033/034 普通密码登录/重置/通知或危险动作依赖交付。当前验证和完整启用门禁见 [历史交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-033-034-readiness.md)。

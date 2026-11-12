@@ -116,6 +116,8 @@ name 沿用既有语法；完整目录首版保持既有最多 32 项限制（�
 
 后续 App/Console 联合验收保持：隔离环境通过正式 API 创建含实际 email 等 Scope 的待审 Version，真实审核详情加载后管理 API 停用，取回执/UC001 新快照，等待真实 App TTL/刷新证据，APPROVE 应 InvalidApplicationScope 且 Review PENDING。新编号/revision 恢复，显式重读确认再 APPROVE；独立 Review 验证停用期间人工 REJECT。不直改库/伪造快照/假定一次 sleep 证明全副本刷新；目录不可用、owner 失格、策略错误分别验证。Console 专用工作树本轮不改。
 
+<a id="auth-036-verification"></a>
+
 ## 业务规则（UC-AUTH-036 权威正文）
 
 <!-- 权威位置: use-cases/UC-AUTH-036-release-scope-enablement-changes.md#br-scp-006 -->
@@ -321,7 +323,7 @@ UC013 追加两个必需有效 Session 的 DIRECT 路由，字段与认证约定
 
 DeveloperApplicationService package 为 `auth_center.v1.developer_application`，由默认关闭的 AUTH_DEVELOPER_APPLICATION_ENABLED 控制。Apply body 必须包含 developerHandle（例如 `{"developerHandle":"alice"}`）；GetOwn 无 body；均拒绝 query。DIRECT 保留 Session，不提前交换 Developer JWS。部署恢复就绪声明见 UC013，不由客户端提供。
 
-ReviewerPermissionService package 为 `auth_center.v1.reviewer_permission`，四个管理/查询方法均由 Auth 校验 auth.reviewer.manage；路由 SESSION 身份本身不授予管理权。旧 reviewer-permission 路由继续只操作版本审核权限；新路由的目标 allowlist、消息字段和兼容规则唯一见 [UC004 API 扩展与兼容](../use-cases/UC-AUTH-004-manage-reviewer-permission.md#api-扩展与兼容)。新路由属于 2026-10-03 扩展，Auth/API/Gateway 实现与联合验收已完成，见 [交付记录](../implements/README.md#2026-10-03-uc004010-应用审核权限扩展)；生产部署仍沿用下述用户入口开关。
+ReviewerPermissionService package 为 `auth_center.v1.reviewer_permission`，四个管理/查询方法均由 Auth 校验 auth.reviewer.manage；路由 SESSION 身份本身不授予管理权。旧 reviewer-permission 路由继续只操作版本审核权限；新路由的目标 allowlist、消息字段和兼容规则唯一见 [UC004 API 扩展与兼容](../use-cases/UC-AUTH-004-manage-reviewer-permission.md#api-扩展与兼容)。新路由属于 2026-10-03 扩展，Auth/API/Gateway 实现与联合验收已完成，见 [交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/README.md#2026-10-03-uc004010-应用审核权限扩展)；生产部署仍沿用下述用户入口开关。
 
 ApplicationOperationsPermissionService package 为 `auth_center.v1.application_operations_permission`，两个方法由 Auth 校验当前完整平台管理员资格；SESSION 身份本身和 App 操作权限都不能管理他人权限。精确 allowlist、共享 revision、邮箱恢复门禁及投影边界唯一见 [UC027](../use-cases/UC-AUTH-027-manage-application-operations-permissions.md)。入口默认关闭；App Center 的暂停/恢复业务路由不属于本契约。
 
@@ -458,7 +460,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
-- `UC-AUTH-036`（use-cases/UC-AUTH-036-release-scope-enablement-changes.md）：变更记录
+- `UC-AUTH-036`（use-cases/UC-AUTH-036-release-scope-enablement-changes.md）：验证记录、变更记录
 - `UC-AUTH-014`（use-cases/UC-AUTH-014-authorize-application.md）：目标与范围、输入与输出、主流程、验收场景、依赖与实现边界、变更记录
 - `UC-AUTH-001`（use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md）：目标与范围、调用者与输入、输出、主流程、异常流程、API 契约、测试与验收、非目标、变更记录
 - `UC-AUTH-005`（use-cases/UC-AUTH-005-edit-own-user-profile.md）：目标与范围、参与者与前置条件、输入、输出、主流程、持久化与返回说明、异常与 transport 映射、API 与交付依赖、测试与验收、非目标、变更记录
@@ -470,10 +472,10 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-036-release-scope-enablement-changes.md` | 169 | `832ac0def1ba` |
+| `use-cases/UC-AUTH-036-release-scope-enablement-changes.md` | 176 | `088be5ca3697` |
 | `use-cases/UC-AUTH-014-authorize-application.md` | 89 | `b854c65e519a` |
 | `use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md` | 126 | `7d34b0245dd1` |
 | `use-cases/UC-AUTH-005-edit-own-user-profile.md` | 340 | `a2e87a33efad` |
 | `use-cases/UC-AUTH-028-disclose-user-profile-to-applications.md` | 147 | `b50a252bf8ae` |
-| `platform/contracts/auth-center-api-routing.md` | 171 | `ec86209bbd44` |
+| `platform/contracts/auth-center-api-routing.md` | 171 | `85232538e34d` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

@@ -91,7 +91,7 @@ Gateway 依既有 SESSION 编排为 Auth audience 签发 USER 身份，保留该
 
 验收包括任意 ACTIVE USER 的零授权完整四项、每项独立 grant 与组合、完整管理员无隐式 grant；subject 注入、body/query/未知 wire 字段及错误 audience；无管理员初始化或邮箱恢复就绪仍可读取本人；停用/CLOSED/代际失效身份失败与权威数据损坏；同一 Session 正式授撤后的本人结果和新签 App 身份变化；撤权与读取的提交竞争；保持原目标方法对本人仍要求完整管理员。通过真实 Mongo、生产 Wire 和生成客户端证明。
 
-<a id="proposed-own-script-permissions"></a>
+<a id="auth-038-delivery"></a>
 
 ## 业务规则（UC-AUTH-038 权威正文）
 
@@ -253,7 +253,7 @@ UC013 追加两个必需有效 Session 的 DIRECT 路由，字段与认证约定
 
 DeveloperApplicationService package 为 `auth_center.v1.developer_application`，由默认关闭的 AUTH_DEVELOPER_APPLICATION_ENABLED 控制。Apply body 必须包含 developerHandle（例如 `{"developerHandle":"alice"}`）；GetOwn 无 body；均拒绝 query。DIRECT 保留 Session，不提前交换 Developer JWS。部署恢复就绪声明见 UC013，不由客户端提供。
 
-ReviewerPermissionService package 为 `auth_center.v1.reviewer_permission`，四个管理/查询方法均由 Auth 校验 auth.reviewer.manage；路由 SESSION 身份本身不授予管理权。旧 reviewer-permission 路由继续只操作版本审核权限；新路由的目标 allowlist、消息字段和兼容规则唯一见 [UC004 API 扩展与兼容](../use-cases/UC-AUTH-004-manage-reviewer-permission.md#api-扩展与兼容)。新路由属于 2026-10-03 扩展，Auth/API/Gateway 实现与联合验收已完成，见 [交付记录](../implements/README.md#2026-10-03-uc004010-应用审核权限扩展)；生产部署仍沿用下述用户入口开关。
+ReviewerPermissionService package 为 `auth_center.v1.reviewer_permission`，四个管理/查询方法均由 Auth 校验 auth.reviewer.manage；路由 SESSION 身份本身不授予管理权。旧 reviewer-permission 路由继续只操作版本审核权限；新路由的目标 allowlist、消息字段和兼容规则唯一见 [UC004 API 扩展与兼容](../use-cases/UC-AUTH-004-manage-reviewer-permission.md#api-扩展与兼容)。新路由属于 2026-10-03 扩展，Auth/API/Gateway 实现与联合验收已完成，见 [交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/README.md#2026-10-03-uc004010-应用审核权限扩展)；生产部署仍沿用下述用户入口开关。
 
 ApplicationOperationsPermissionService package 为 `auth_center.v1.application_operations_permission`，两个方法由 Auth 校验当前完整平台管理员资格；SESSION 身份本身和 App 操作权限都不能管理他人权限。精确 allowlist、共享 revision、邮箱恢复门禁及投影边界唯一见 [UC027](../use-cases/UC-AUTH-027-manage-application-operations-permissions.md)。入口默认关闭；App Center 的暂停/恢复业务路由不属于本契约。
 
@@ -305,8 +305,8 @@ IssuedUserIdentity {
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
-- `UC-AUTH-038`（use-cases/UC-AUTH-038-manage-script-maintainer-permission.md）：本人读取修订记录
-- `UC-AUTH-027`（use-cases/UC-AUTH-027-manage-application-operations-permissions.md）：目标与范围、参与者与依赖、输入与输出、API 契约、主流程、错误语义与运行约束、验收场景、实现依赖与交付边界、变更记录、2026-11-08 已接受的搜索权限交付
+- `UC-AUTH-038`（use-cases/UC-AUTH-038-manage-script-maintainer-permission.md）：退役交付与验证、本人读取修订记录
+- `UC-AUTH-027`（use-cases/UC-AUTH-027-manage-application-operations-permissions.md）：目标与范围、参与者与依赖、输入与输出、API 契约、主流程、错误语义与运行约束、验收场景、实现依赖与交付边界、发布与验证、变更记录、2026-11-08 已接受的搜索权限交付
 - `UC-AUTH-010`（use-cases/UC-AUTH-010-issue-user-identity-from-session.md）：目标与范围、参与者与前置条件、输入与输出、主流程、错误语义、测试与验收、交付依赖与非目标、参考、变更记录、2026-11-08 已接受的搜索权限投影
 - `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：校园认证入口（UC031）、UC032 本人设备凭据管理、JSON 与载体、部署开关与验收、治理工作包路由、UC027 本人运维权限读取、UC020 同账号 Session 管理
 - `platform/contracts/auth-session-identity-issuance-v1.md`（docs 根级共享文档）：范围与权威来源、服务授权扩展、签名与验签配置、请求与凭据流向、与现有契约的衔接
@@ -315,8 +315,8 @@ IssuedUserIdentity {
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-038-manage-script-maintainer-permission.md` | 111 | `e4ea641c92d6` |
-| `use-cases/UC-AUTH-027-manage-application-operations-permissions.md` | 245 | `9fd8067fe545` |
+| `use-cases/UC-AUTH-038-manage-script-maintainer-permission.md` | 116 | `717c17436ad6` |
+| `use-cases/UC-AUTH-027-manage-application-operations-permissions.md` | 250 | `8902531a0305` |
 | `use-cases/UC-AUTH-010-issue-user-identity-from-session.md` | 155 | `8e754f73c2f4` |
-| `platform/contracts/auth-center-api-routing.md` | 171 | `ec86209bbd44` |
+| `platform/contracts/auth-center-api-routing.md` | 171 | `85232538e34d` |
 | `platform/contracts/auth-session-identity-issuance-v1.md` | 85 | `298ed207961b` |

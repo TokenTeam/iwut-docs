@@ -566,7 +566,7 @@ ApplicationUserStorage 对 PUBLIC client 复用同一当前 callback HTTPS origi
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-AUTH-017-get-oidc-user-info.md` | 57 | `cb3a06a21c35` |
-| `use-cases/UC-AUTH-031-establish-email-account-and-campus-certification.md` | 201 | `beaa795c7419` |
+| `use-cases/UC-AUTH-031-establish-email-account-and-campus-certification.md` | 201 | `daf711a23364` |
 | `use-cases/UC-AUTH-028-disclose-user-profile-to-applications.md` | 147 | `b50a252bf8ae` |
 | `platform/contracts/app-oauth-client-v1.md` | 98 | `38d735de91e1` |
 | `platform/contracts/auth-scope-catalog-v1.md` | 95 | `d7e2b937c86e` |

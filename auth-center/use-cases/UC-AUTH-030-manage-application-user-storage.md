@@ -194,4 +194,4 @@ tombstone 提交后立即阻断该 applicationId 的全部 namespace 访问；AP
 - 2026-10-10：建立待审核草案；依据当前 OAuth/lifecycle 设计和旧系统需求证据，提出 channel 隔离的有界字符串 KV、独立 read/write scope、CAS 批量变更与账号/Application 清理边界。未接受、未生成 brief、未开始实现。
 - 2026-10-10：确认 Application 关闭复用 UC026 的 App→Auth Apply/Get 协议，不增加第二通知；Auth 在 tombstone/审计同一事务中建立唯一清理任务后才返回 APPLIED，物理删除异步收敛，并为既有 tombstone 提供启动/恢复补建检查。
 - 2026-10-10：用户审核通过；固定 namespace、scope/audience、配额、撤权后保留、本人清除、HTTP-only 第三方入口与最小审计取舍，状态改为 ACCEPTED 并进入实现。
-- 2026-10-10：完成 Auth/API 后端实现与真实 Mongo 验收；实现覆盖单独在 `implements/README.md` 跟踪，设计状态仍为 ACCEPTED。
+- 2026-10-10：完成 Auth/API 后端实现与真实 Mongo 验收；详细验收见[固定版本的交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/README.md#2026-10-10-uc030-applicationuserstorage-交付)。

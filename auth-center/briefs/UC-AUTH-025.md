@@ -129,7 +129,7 @@ Frame(UTF8("iwut-account-closure-proof-v1"), UTF8("PREPARE_ACCOUNT_CLOSURE"),
 
 locatorKind/value 沿用设备登录的精确类型和编码；serviceId/applicationId 来自固定部署上下文。客户端签名前验证用途、自己选择的凭据、期限及政策版本；不接收任意服务端字节直接盲签。authId/账号版本由不可变服务端操作绑定，不泄露给未认证 Begin。禁止复用 LOGIN/REGISTER 签名或授权任意新公钥。
 
-新签名＋UC033 当前密码验证有效才创建准备/展示本人信息；最终事务复核 passwordRevision/accountRevision/凭据下界，密码不进签名 Frame 或存储正文。5 次失败包括密码/签名并共用昂贵验证额度，不能旧无密码 Prepare 绕过。原 requestId 幂等/新证明取消旧未提交准备/确认令牌一次返回规则保留；原提交后不得替换取消，UC024 未决退出先完成/取消。Prepare.current_password 字段 3 必需；签名/密码/凭据失效统一 ACCOUNT_CLOSURE_PROOF_INVALID，语法 400、额度 429、依赖 503；缺密码不能降级；当前交付与验证证据见 implements。
+新签名＋UC033 当前密码验证有效才创建准备/展示本人信息；最终事务复核 passwordRevision/accountRevision/凭据下界，密码不进签名 Frame 或存储正文。5 次失败包括密码/签名并共用昂贵验证额度，不能旧无密码 Prepare 绕过。原 requestId 幂等/新证明取消旧未提交准备/确认令牌一次返回规则保留；原提交后不得替换取消，UC024 未决退出先完成/取消。Prepare.current_password 字段 3 必需；签名/密码/凭据失效统一 ACCOUNT_CLOSURE_PROOF_INVALID，语法 400、额度 429、依赖 503；缺密码不能降级；历史验证见[固定版本的交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-033-034-readiness.md)。
 
 confirmationToken 一次消费，绑定 operation、本人 authId、上述版本、policyVersion 及 App receipt；只授权 CLOSE_ACCOUNT/提交前取消。重复 Confirm 若摘要匹配且已提交，只返回原最小状态，不再写数据。提交后再 Cancel 必须拒绝，不能重跑 bootstrap 或复用 receipt 恢复。
 
@@ -385,9 +385,9 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-025-close-own-account.md` | 167 | `270401ed1609` |
-| `use-cases/UC-AUTH-032-manage-own-device-credentials.md` | 269 | `66997dc9aa54` |
-| `use-cases/UC-AUTH-033-manage-password-and-recovery.md` | 171 | `a9f8309c49b6` |
+| `use-cases/UC-AUTH-025-close-own-account.md` | 167 | `f85a12915bf5` |
+| `use-cases/UC-AUTH-032-manage-own-device-credentials.md` | 269 | `6a74c1a059c7` |
+| `use-cases/UC-AUTH-033-manage-password-and-recovery.md` | 171 | `4d5d925e52fc` |
 | `platform/contracts/account-owner-exit-v1.md` | 70 | `70d736bfa904` |
 | `platform/contracts/auth-device-session-v1.md` | 118 | `ec97f26c28b8` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

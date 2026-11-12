@@ -8,7 +8,7 @@
 
 > 用户明确选择邮箱注册，在 Auth 验证邮箱控制权、校验并建立平台密码及后台设备私钥持有证明后，原子建立正式 USER、空资料、首个已验证登录邮箱、初始设备凭据和首次 Session。
 
-2026-10-12 按用户确认加入平台密码及邮箱列表模型，本次实质修订回到 DRAFT，等待完整密码/注册协议与依赖审核，不自动接受或开始实施。此前邮箱注册 v2/学号关联退役基线已交付；本次密码注册尚未实现，见[实现记录](../implements/README.md)。UC006 保留账号初始化、凭据归属、原子创建和结果恢复的权威规则；创建入口由 [UC011](UC-AUTH-011-set-and-activate-email.md) 的 REGISTER 分支提供。原无邮箱 BeginUserRegistration/CompleteUserRegistration 不恢复。
+2026-10-12 按用户确认加入平台密码及邮箱列表模型，本次实质修订回到 DRAFT，等待完整密码/注册协议与依赖审核，不自动接受或开始实施。此前邮箱注册 v2/学号关联退役基线已交付；本次密码注册尚未实现，见[历史交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/README.md)。UC006 保留账号初始化、凭据归属、原子创建和结果恢复的权威规则；创建入口由 [UC011](UC-AUTH-011-set-and-activate-email.md) 的 REGISTER 分支提供。原无邮箱 BeginUserRegistration/CompleteUserRegistration 不恢复。
 
 账号初始化、认证材料版本与 CLOSED 拒绝引用 [UC022](UC-AUTH-022-disable-and-restore-user-account.md#br-acc-002)，终止与最小保留引用 [UC025](UC-AUTH-025-close-own-account.md#br-acc-009)。不得通过补默认值或历史成功结果复活账号。
 

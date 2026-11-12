@@ -214,7 +214,7 @@ App UC028 的暂停/恢复命令必须分别检查精确权限并记录其自身
 
 原管理基线复用 UC004 的权限集合、共享 revision、审计 repository 与 UC021 的管理员在线复核，并已扩展 UC010/App audience 投影；继续使用独立 allowlist、API 和错误语义，不能扩大 UC004 的审核权限接口。本次本人读取不再扩展身份 claim 或 App verifier allowlist。
 
-原管理员权限管理后端已交付；本次本人读取已 ACCEPTED，实施与验证进行中。只读核对 Auth `bddd98f`、API `6fea3db`、Gateway `9d6a27f`、Console `bd43c3a`、App `a95bd13`：现有服务只有目标 Get/Manage，Auth transport 和 repository 都要求完整管理员；App UC028 状态 Get 只证明三项权限的 OR，不能发现精确能力。本轮按本节交接实施这些仓库；不以旧测试推断新接口已完成。
+设计修订前，Auth `bddd98f` 只有目标 Get/Manage，transport 和 repository 均要求完整管理员。App UC028 的状态 Get 只能说明调用者是否至少具备一项相关权限。本人读取补齐了精确的权限集合，交付情况见[发布与验证](#auth-027-delivery)。
 
 ### 本次设计依赖检查与交接
 
@@ -225,7 +225,12 @@ App UC028 的暂停/恢复命令必须分别检查精确权限并记录其自身
 | Console | 先审核 UC-CONSOLE-015 修订，再消费含新 RPC 的固定 API 提交与官方生成客户端；App 运维发现独立于完整管理员发现，按本人精确集合启用动作。保持 BrowserSession 无 permissions、BFF 不聚合权限、不返回原始 JWS，旧未交付时的受限只读行为继续有效。 |
 | App / 联合验收 | App UC028 与代码无需新增接口或修改命令字段/授权。使用正式授权入口与真实链按 Auth → Gateway → Console 串行验证四组合、授撤、Session/账号变化及各自拒绝；固定各提交/镜像，未闭合时不得开放新控件或宣称联合完成。 |
 
-2026-11-04 接受前依赖复核结论：普通 USER 身份链、共享权限版本、Auth 事务栅栏及 Gateway 既有策略足以支撑设计，无需新账号角色或信任 ADR；**新增 API、精确鉴权分派、Gateway 路由和 Console 消费均未交付**。用户本轮已明确接受并授权实施；同步状态后脚本生成 brief，按交接串行实现。该段是接受前历史。当前固定 API 与 Auth 交付见[实现记录](../implements/UC-AUTH-027-own-read-readiness.md)；生产开关和消费者联合验收仍独立。
+<a id="auth-027-delivery"></a>
+## 发布与验证
+
+2026-11-11 发布基线为 Auth `91a6568e6e5f64d52a9322a7890290b45d71808e`，固定 API `241d56de6f8a3f68ed91969a4239a8c9fe32baad`。本人读取公开 `restore/search/suspend` 三项。真实 Mongo/race 和生产 Wire 验证覆盖空集合、在线授撤、并发与账号代际失效。发布镜像和测试明细见[固定版本的交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-027-own-read-readiness.md)。
+
+接口由默认关闭的 `AUTH_APPLICATION_OPERATIONS_PERMISSION_ENDPOINTS_ENABLED` 控制，依赖用户端点及身份签发配置。Gateway 与 Console 按各自的路由和实际消费验证记录交付。
 
 ## 变更记录
 

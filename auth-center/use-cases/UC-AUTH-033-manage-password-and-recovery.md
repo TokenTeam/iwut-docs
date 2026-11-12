@@ -15,7 +15,7 @@
 - 正常改密：当前有效 ACTIVE USER Session，当前平台密码；调用者 owner/credentialId 来自 Auth，不能指定 authId。
 - 忘记密码：无 Session 的匿名恢复入口，仅当前唯一登录邮箱码授权，不要求旧密码/旧私钥，不支持非登录/历史/仅用于校园认证的邮箱。
 - 危险动作由所属 UC 完成业务授权，本 UC 只验证密码、固定用途/目标/版本；密码正确不授予管理员或应用归属权限。
-- Auth 已有邮箱目录/额度/SMTP、共享密码策略/存储/计算、Mongo 认证事务栅栏、accountRevision/凭据下界、Session/LRU 和 OAuth 代际检查；公开改密/重置/通知的续作现状见[依赖检查](../implements/UC-AUTH-033-034-readiness.md)。普通密码登录仍由 UC034 独立交付。
+- Auth 已有邮箱目录/额度/SMTP、共享密码策略/存储/计算、Mongo 认证事务栅栏、accountRevision/凭据下界、Session/LRU 和 OAuth 代际检查；公开改密/重置/通知的续作现状见[依赖检查](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-033-034-readiness.md)。普通密码登录仍由 UC034 独立交付。
 
 ## 输入与输出
 
@@ -162,10 +162,10 @@ Session、登录/绑定/重置挑战、OAuth interaction/code/access/family/refr
 - 恢复：未知提交、24 小时同键/异参、一次性 token 丢失经当前钥登录查询、完成结果只恢复原状态；通知不重复变更。
 - 所有 Session/USER JWS/OAuth/LRU/列表/复用入口闭合版本和 credentialRevision；真实 HTTP/native gRPC/Wire/SMTP/Mongo race，App 短期离线窗口明确。
 
-字段/reason/HMAC 与容量约定已写入密码契约/本 UC；公开向量及 API 已交付，注册/邮箱与全部认证消费者的直接依赖已具备。2026-10-15 串行续作补公开改密/重置及通知；代码、真实验收和启用状态分别见 readiness，不以协议存在代替上线验证。
+字段/reason/HMAC 与容量约定已写入密码契约/本 UC；公开向量及 API 已交付，注册/邮箱与全部认证消费者的直接依赖已具备。2026-10-15 串行续作补公开改密/重置及通知；代码、验收和启用状态见[固定版本的后端验收记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-033-034-readiness.md)，不以协议存在代替上线验证。
 
 ## 交付依赖与变更记录
 
-硬依赖/实施顺序见 readiness；正式实现必须同步 UC006/007/009/011/012/014–020/022/025/026/032、可信身份和密码协议。2026-10-13 授权开工，限额/字段/存储按上述约定实现，公开向量及压测属于启用验收。最新直接依赖及 UC032 已交付；本轮按用户要求先完成 UC033 验收，再实现 UC034，保持全部旧入口无旁路。
+实施依赖和顺序见本节及[密码契约](../../platform/contracts/auth-password-v1.md)；正式实现必须同步 UC006/007/009/011/012/014–020/022/025/026/032、可信身份和密码协议。2026-10-13 授权开工，限额/字段/存储按上述约定实现，公开向量及压测属于启用验收。最新直接依赖及 UC032 已交付；本轮按用户要求先完成 UC033 验收，再实现 UC034，保持全部旧入口无旁路。
 
 - 2026-10-12：建立密码管理/恢复 DRAFT；收录用户已接受产品建议，固定单一 accountRevision＋设备失效下界提案、正常保留当前设备/重置全部清退、目标密码验证、OAuth 失效及历史离线窗口；未实施。

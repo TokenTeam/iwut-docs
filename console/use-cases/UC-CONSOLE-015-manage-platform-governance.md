@@ -38,7 +38,7 @@ BrowserSession 只有会话身份及代际信息，没有 role 或 permissions�
 
 ### 历史缺口与交付边界
 
-以下记录此前缺口，2026-11-08 本工作包按新固定API与明确接受设计接入；不能把历史待实现描述当作当前接口不存在。2026-11-04 已从[本人运维权限发现提案](../../auth-center/implements/2026-11-04-own-application-operations-permissions-proposal.md)展开为 UC-AUTH-027/本 UC 的已接受修订。设计依赖已有闭合方案，但 API/Auth/Gateway/Console 均未实施或联合验收，以下旧交付边界继续有效。
+以下记录此前缺口，2026-11-08 本工作包按新固定API与明确接受设计接入；不能把历史待实现描述当作当前接口不存在。2026-11-04 已从[本人运维权限发现提案](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/2026-11-04-own-application-operations-permissions-proposal.md)展开为 UC-AUTH-027/本 UC 的已接受修订。设计依赖已有闭合方案，但 API/Auth/Gateway/Console 均未实施或联合验收，以下旧交付边界继续有效。
 
 独立 App 运维人员可以合法不具备平台管理员资格。当前 `GetApplicationOperationsPermissions` 同样要求调用者是完整平台管理员，即使 subject 是自己也没有例外；`GetApplicationPlatformAvailability` 只证明调用者拥有两项运维权中的至少一项，响应没有指出是哪项。因此现有 API 无法向这类调用者权威区分 suspend-only / restore-only / both。
 

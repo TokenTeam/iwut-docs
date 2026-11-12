@@ -24,7 +24,7 @@
 | [UC-AUTH-026](../use-cases/UC-AUTH-026-apply-application-closure.md) | 消费 Application 关闭 tombstone，并为关闭签发同设备近期认证 proof | AUTH014–019、APP027、Session/设备凭据 |
 | [UC-GW-002](../../gateway/use-cases/UC-GW-002-authenticate-oauth-and-forward.md) | 标准 OIDC 路由、OAuth 入口与三协议转发 | AUTH019、资源服务委托验证器 |
 
-2026-10-03：App019 及其 OAuth Version 前置扩展已交付；Auth014–019 已接受且 Auth 后端实现已交付，具体验收状态见 [implements/README](../implements/README.md)。Gateway 与资源工作包仍单独交付。接受工作包时必须把依赖的跨系统契约一同纳入，避免各自猜测消息与身份格式。
+2026-10-03：App019 及其 OAuth Version 前置扩展已交付；Auth014–019 已接受且 Auth 后端实现已交付，具体验收状态见 [历史交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/README.md#2026-10-03-uc014019-后端交付)。Gateway 与资源工作包仍单独交付。接受工作包时必须把依赖的跨系统契约一同纳入，避免各自猜测消息与身份格式。
 
 ## App Center 需要交付的接口
 

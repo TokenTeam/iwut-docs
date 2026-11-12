@@ -1,6 +1,6 @@
 # UC-AUTH-039：管理员搜索用户
 
-状态：`ACCEPTED`。2026-11-08 用户明确接受；依赖检查通过，生成 brief 后实施。
+状态：`ACCEPTED`
 
 ## 目标与范围
 
@@ -101,3 +101,8 @@ Auth ID 按既有治理 ID 边界验证，非空、合法 UTF-8、最多 256 字
 3. 普通 USER、Developer、Reviewer、仅 App 搜索或运维权、部分管理员、错误 audience、失效代际和撤权前签出的旧 JWS；未授权先于目标读取。
 4. 查询与管理员撤权、账号变化、邮箱解绑和新归属竞争，结果符合真实提交顺序；故障不返回成功空集合，查询不改变目标业务状态。
 5. 空选择、双选择、未知/重复字段、非法邮箱、超长输入、限流和 private/no-store。真实 Mongo、生产 Wire 和生成 HTTP/gRPC 客户端完成验收。
+
+<a id="auth-039-delivery"></a>
+## 发布与验证
+
+人员搜索与 UC027 本人运维权限使用同一[Auth/API 发布基线](UC-AUTH-027-manage-application-operations-permissions.md#auth-027-delivery)。真实 Mongo 和生产 Wire 验证覆盖精确搜索、解绑与目录损坏、完整管理员门禁，以及 `app.application.search` 授撤后的本人读取与签发。接口由默认关闭的 `AUTH_MANAGED_USER_SEARCH_ENDPOINTS_ENABLED` 控制。镜像与测试明细见[固定版本的交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-039-search-readiness.md)。

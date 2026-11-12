@@ -12,7 +12,7 @@
 
 UC039 不是平台管理员名单查询的附加过滤。人员目录的完整邮箱匹配和可见状态是独立披露，需要单独 UC。Application search 的管理条件与 UC027 现有权限一致，复用该 UC 能避免重复授撤、版本、审计和本人发现协议。
 
-已将差异合入 ACCEPTED UC/BR，并先生成实施 brief；当前交付记录见 implements。
+已将差异合入 ACCEPTED UC/BR，并先生成实施 brief；交付见[UC039 发布与验证](../use-cases/UC-AUTH-039-search-users-for-administration.md#auth-039-delivery)。
 
 ## 已接受的决定
 

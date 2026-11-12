@@ -60,4 +60,4 @@ ApplicationUserStorage（UC030）是应用用户 KV，不是次数账本。持�
 
 ## 实现顺序
 
-此前邮箱 v2/关联退役与永久认证基线已实现，后台登录保留；新增密码、邮箱列表和当前认证依据修订仍 DRAFT，须依赖闭合、用户审核后 ACCEPTED，再生成开工 brief/实施。应用自己的次数规则不阻塞 Auth，历史验证见 implements。
+此前邮箱 v2/关联退役与永久认证基线已实现，后台登录保留；新增密码、邮箱列表和当前认证依据修订仍 DRAFT，须依赖闭合、用户审核后 ACCEPTED，再生成开工 brief/实施。应用自己的次数规则不阻塞 Auth，历史验证见[固定版本的记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/README.md)。

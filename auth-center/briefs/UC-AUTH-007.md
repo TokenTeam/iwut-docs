@@ -428,6 +428,6 @@ Session 寿命、认证限额、MongoDB 并发实现与保留策略由 [UC-AUTH-
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-AUTH-007-login.md` | 256 | `37041f11441d` |
-| `use-cases/UC-AUTH-006-create-user.md` | 171 | `e30e98fe13c9` |
+| `use-cases/UC-AUTH-006-create-user.md` | 171 | `6ffc12f5fadd` |
 | `use-cases/UC-AUTH-004-manage-reviewer-permission.md` | 162 | `98c33762540d` |
 | `platform/contracts/auth-device-session-v1.md` | 118 | `ec97f26c28b8` |

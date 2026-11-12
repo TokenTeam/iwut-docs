@@ -39,7 +39,7 @@
 
 > 用户明确选择邮箱注册，在 Auth 验证邮箱控制权、校验并建立平台密码及后台设备私钥持有证明后，原子建立正式 USER、空资料、首个已验证登录邮箱、初始设备凭据和首次 Session。
 
-2026-10-12 按用户确认加入平台密码及邮箱列表模型，本次实质修订回到 DRAFT，等待完整密码/注册协议与依赖审核，不自动接受或开始实施。此前邮箱注册 v2/学号关联退役基线已交付；本次密码注册尚未实现，见[实现记录](../implements/README.md)。UC006 保留账号初始化、凭据归属、原子创建和结果恢复的权威规则；创建入口由 [UC011](../use-cases/UC-AUTH-011-set-and-activate-email.md) 的 REGISTER 分支提供。原无邮箱 BeginUserRegistration/CompleteUserRegistration 不恢复。
+2026-10-12 按用户确认加入平台密码及邮箱列表模型，本次实质修订回到 DRAFT，等待完整密码/注册协议与依赖审核，不自动接受或开始实施。此前邮箱注册 v2/学号关联退役基线已交付；本次密码注册尚未实现，见[历史交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/README.md)。UC006 保留账号初始化、凭据归属、原子创建和结果恢复的权威规则；创建入口由 [UC011](../use-cases/UC-AUTH-011-set-and-activate-email.md) 的 REGISTER 分支提供。原无邮箱 BeginUserRegistration/CompleteUserRegistration 不恢复。
 
 账号初始化、认证材料版本与 CLOSED 拒绝引用 [UC022](../use-cases/UC-AUTH-022-disable-and-restore-user-account.md#br-acc-002)，终止与最小保留引用 [UC025](../use-cases/UC-AUTH-025-close-own-account.md#br-acc-009)。不得通过补默认值或历史成功结果复活账号。
 
@@ -509,10 +509,10 @@ Switch/Remove 幂等 24 小时，按 `(authId,purpose,requestId)` 固定目标/�
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-006-create-user.md` | 171 | `e30e98fe13c9` |
+| `use-cases/UC-AUTH-006-create-user.md` | 171 | `6ffc12f5fadd` |
 | `use-cases/UC-AUTH-011-set-and-activate-email.md` | 299 | `39d8427ba29e` |
 | `use-cases/UC-AUTH-007-login.md` | 256 | `37041f11441d` |
-| `use-cases/UC-AUTH-033-manage-password-and-recovery.md` | 171 | `a9f8309c49b6` |
+| `use-cases/UC-AUTH-033-manage-password-and-recovery.md` | 171 | `4d5d925e52fc` |
 | `use-cases/UC-AUTH-005-edit-own-user-profile.md` | 340 | `a2e87a33efad` |
 | `platform/contracts/auth-device-session-v1.md` | 118 | `ec97f26c28b8` |
-| `platform/contracts/auth-email-account-v3.md` | 126 | `b13b360d803f` |
+| `platform/contracts/auth-email-account-v3.md` | 126 | `442c10e7f66e` |

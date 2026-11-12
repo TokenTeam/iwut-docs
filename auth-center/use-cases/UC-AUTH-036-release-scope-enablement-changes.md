@@ -163,6 +163,13 @@ REGISTER 的 contract/providerEvidence 不可变；系统基线保留原定义�
 
 后续 App/Console 联合验收保持：隔离环境通过正式 API 创建含实际 email 等 Scope 的待审 Version，真实审核详情加载后管理 API 停用，取回执/UC001 新快照，等待真实 App TTL/刷新证据，APPROVE 应 InvalidApplicationScope 且 Review PENDING。新编号/revision 恢复，显式重读确认再 APPROVE；独立 Review 验证停用期间人工 REJECT。不直改库/伪造快照/假定一次 sleep 证明全副本刷新；目录不可用、owner 失格、策略错误分别验证。Console 专用工作树本轮不改。
 
+<a id="auth-036-verification"></a>
+## 验证记录
+
+2026-10-26 交付 Auth `bddd98f`，固定 API `6fea3db`。该批次的 Scope 生命周期与 consent 专项、真实 Mongo 新增用例和独立生产 Wire 回归均通过。同批全仓真实 Mongo/race 有两个旧邮箱和身份用例失败，相关专项后续复验通过。失败原因及验证覆盖见[固定版本的交付记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-036-readiness.md)。
+
+`AUTH_SCOPE_MANAGEMENT_ENABLED` 默认关闭。启用前需要各副本的提供方清单一致，并撤除旧的 SeedCatalog 写入路径。App 缓存刷新和 Console 实际审核按各自的联合验收记录核对。
+
 ## 变更记录
 
 - 2026-10-26：合并生命周期与启停，保留 BR-SCP-006–015，撤销重复用例编号。

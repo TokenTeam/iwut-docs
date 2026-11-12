@@ -185,7 +185,7 @@ CredentialRevoked {}          // 沿用 UC009 的成功含义
 
 ### 依赖检查与接受门禁
 
-[开工检查](../implements/UC-AUTH-032-readiness.md)已按当前 HEAD/工作树更新；用户 2026-10-13 授权继续完成。已有 no-touch Session、P-256、共享密码校验/持久额度、下界与 Auth 事务栅栏可复用；邮箱 v3、UC009/025/026 已交付。普通密码登录、重置/通知和 Gateway/客户端仍单独交付，不据此卡住本 UC 的直接依赖，也不宣称完整新模型可启用。
+[开工检查](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-032-readiness.md)已按当前 HEAD/工作树更新；用户 2026-10-13 授权继续完成。已有 no-touch Session、P-256、共享密码校验/持久额度、下界与 Auth 事务栅栏可复用；邮箱 v3、UC009/025/026 已交付。普通密码登录、重置/通知和 Gateway/客户端仍单独交付，不据此卡住本 UC 的直接依赖，也不宣称完整新模型可启用。
 
 新签名字节/Proto presence/向量见 [设备凭据管理 v1](../../platform/contracts/auth-credential-management-v1.md)。接受后先配置 spec、脚本生成 brief，再实现。UC025 增加管理操作清理和审计 180 天受控保留；已撤销凭据也必须保留最小归属后删除名称，不能因 revokedAt 而阻断注销。没有生产迁移、自动修复、提交、推送或部署。
 
@@ -441,10 +441,10 @@ UC011 新注册/目录使用 [已接受的邮箱账号 v3](../../platform/contra
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-032-manage-own-device-credentials.md` | 269 | `66997dc9aa54` |
-| `use-cases/UC-AUTH-031-establish-email-account-and-campus-certification.md` | 201 | `beaa795c7419` |
+| `use-cases/UC-AUTH-032-manage-own-device-credentials.md` | 269 | `6a74c1a059c7` |
+| `use-cases/UC-AUTH-031-establish-email-account-and-campus-certification.md` | 201 | `daf711a23364` |
 | `use-cases/UC-AUTH-011-set-and-activate-email.md` | 299 | `39d8427ba29e` |
-| `use-cases/UC-AUTH-033-manage-password-and-recovery.md` | 171 | `a9f8309c49b6` |
-| `use-cases/UC-AUTH-006-create-user.md` | 171 | `e30e98fe13c9` |
+| `use-cases/UC-AUTH-033-manage-password-and-recovery.md` | 171 | `4d5d925e52fc` |
+| `use-cases/UC-AUTH-006-create-user.md` | 171 | `6ffc12f5fadd` |
 | `platform/contracts/auth-credential-management-v1.md` | 38 | `764369dff51a` |
 | `platform/contracts/auth-device-session-v1.md` | 118 | `ec97f26c28b8` |

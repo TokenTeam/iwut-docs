@@ -638,17 +638,17 @@ ApplicationUserStorage 对 PUBLIC client 复用同一当前 callback HTTPS origi
 - `UC-AUTH-025`（use-cases/UC-AUTH-025-close-own-account.md）：目标与范围、认证与资格、API 与确认过程、主流程、首版运行与协议固定值、错误、限额与验收、实现依赖与联动、变更记录
 - `UC-AUTH-015`（use-cases/UC-AUTH-015-exchange-authorization-code.md）：目标与范围、输入与输出、主流程、验收场景、依赖与实现边界、变更记录
 - `UC-AUTH-001`（use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md）：目标与范围、调用者与输入、输出、主流程、异常流程、API 契约、测试与验收、非目标、变更记录
-- `UC-AUTH-036`（use-cases/UC-AUTH-036-release-scope-enablement-changes.md）：目标与范围、参与者与依赖、输入与输出、API 契约、主流程、错误语义与运行约束、验收与交付边界、变更记录
+- `UC-AUTH-036`（use-cases/UC-AUTH-036-release-scope-enablement-changes.md）：目标与范围、参与者与依赖、输入与输出、API 契约、主流程、错误语义与运行约束、验收与交付边界、验证记录、变更记录
 
 ## 溯源
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-AUTH-014-authorize-application.md` | 89 | `b854c65e519a` |
-| `use-cases/UC-AUTH-025-close-own-account.md` | 167 | `270401ed1609` |
+| `use-cases/UC-AUTH-025-close-own-account.md` | 167 | `f85a12915bf5` |
 | `use-cases/UC-AUTH-015-exchange-authorization-code.md` | 81 | `cbaee4baf6fe` |
 | `use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md` | 126 | `7d34b0245dd1` |
-| `use-cases/UC-AUTH-036-release-scope-enablement-changes.md` | 169 | `832ac0def1ba` |
+| `use-cases/UC-AUTH-036-release-scope-enablement-changes.md` | 176 | `088be5ca3697` |
 | `platform/contracts/app-oauth-client-v1.md` | 98 | `38d735de91e1` |
 | `platform/contracts/auth-scope-catalog-v1.md` | 95 | `d7e2b937c86e` |
 | `platform/contracts/oauth-delegation-v1.md` | 97 | `1f431b468864` |

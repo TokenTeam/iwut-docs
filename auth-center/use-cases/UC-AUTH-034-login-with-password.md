@@ -77,8 +77,8 @@ Session 方法固定 `PASSWORD_AND_DEVICE`，必需 credentialId、passwordRevis
 
 ## 依赖与变更记录
 
-- 2026-10-15：在 UC033 验收后串行交付本 UC Auth 后端，默认关闭；详细实现边界与真实验证见 readiness。Gateway/客户端、正式策略与部署压测独立，不改变上述业务规则或旧签名字节。
+- 2026-10-15：在 UC033 验收后串行交付本 UC Auth 后端，默认关闭；详细实现边界与验证见[固定版本的后端验收记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-033-034-readiness.md)。Gateway/客户端、正式策略与部署压测独立，不改变上述业务规则或旧签名字节。
 
-[UC033/034 readiness](../implements/UC-AUTH-033-034-readiness.md)记录真实代码缺口，2026-10-13 用户授权实现，生成 UC034 brief 后开工；Proto/vector/consumer 完整检查是启用门禁，不迁移旧数据。
+[UC033/034 readiness](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/auth-center/implements/UC-AUTH-033-034-readiness.md)记录真实代码缺口，2026-10-13 用户授权实现，生成 UC034 brief 后开工；Proto/vector/consumer 完整检查是启用门禁，不迁移旧数据。
 
 - 2026-10-12：建立默认邮箱密码＋后台设备证明登录 DRAFT；保留 UC012 备用码登录及 UC007 自动登录，新增 PASSWORD_AND_DEVICE 和密码/角色/统一代际门禁，待完整审核。
