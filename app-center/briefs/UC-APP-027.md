@@ -911,10 +911,10 @@ token 不携带 permission。提供方先用未验签的 `iss + kid` 只做本�
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-APP-027-close-application.md` | 275 | `32640781379c` |
-| `adr/ADR-003-go-package-and-dependency-boundaries.md` | 116 | `f1ac7dfa45a0` |
-| `adr/ADR-004-mongodb-transactions-and-schema-management.md` | 95 | `2712a301bae6` |
-| `adr/ADR-005-domain-errors-and-transport-mapping.md` | 86 | `50247ceb0782` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `adr/ADR-003-go-package-and-dependency-boundaries.md` | 116 | `b527b510a412` |
+| `adr/ADR-004-mongodb-transactions-and-schema-management.md` | 95 | `e5b3c28706bc` |
+| `adr/ADR-005-domain-errors-and-transport-mapping.md` | 86 | `e41140b4e0bc` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/account-owner-exit-v1.md` | 70 | `70d736bfa904` |
 | `platform/contracts/application-close-reauth-proof-v1.md` | 153 | `4fa7c9ec5eb5` |
 | `platform/contracts/application-closure-v1.md` | 135 | `05e04ba6d669` |

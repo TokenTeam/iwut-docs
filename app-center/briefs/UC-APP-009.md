@@ -681,7 +681,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 | --- | --- | --- |
 | `use-cases/UC-APP-009-join-application-as-tester.md` | 413 | `71b19b545669` |
 | `use-cases/UC-APP-025-coordinate-account-owner-exit.md` | 69 | `830ba8fcb45d` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |
 | `platform/contracts/auth-device-session-v1.md` | 118 | `ec97f26c28b8` |
 | `platform/contracts/tester-join-url-v1.md` | 38 | `0edbb9f4f2d2` |

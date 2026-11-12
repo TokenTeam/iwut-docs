@@ -297,6 +297,6 @@ scripts 的精确来源、0..16上限、明确空列表及规范排序以 [BR-SC
 | `use-cases/UC-APP-047-resolve-application-script-content.md` | 112 | `eb7fc45df935` |
 | `use-cases/UC-APP-042-manage-script-version-draft.md` | 38 | `7e9b905d0081` |
 | `use-cases/UC-APP-045-query-script-management-and-reviews.md` | 42 | `deb5f31b4fbd` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `adr/ADR-008-script-dependency-transactions-and-cascade.md` | 27 | `f86c4e6d9c1d` |
 | `app-center/query-contracts/script-distribution.md` | 56 | `db08be9f7cb0` |

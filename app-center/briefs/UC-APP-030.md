@@ -37,7 +37,7 @@
 
 ### 修订范围与审核状态
 
-2026-11-04 用户已接受本次修订并要求开始更新。提交时固定政策、未上线不做旧模型/数据/接口兼容，均为当前实施依据；旧已交付基线和历史记录保留，本次接受不表示新增实现已完成。实施范围与依赖见[已接受提案](../implements/2026-11-03-submission-bound-review-policy-proposal.md)。
+2026-11-04 用户已接受本次修订并要求开始更新。提交时固定政策、未上线不做旧模型/数据/接口兼容，均为当前实施依据；旧已交付基线和历史记录保留，本次接受不表示新增实现已完成。实施范围与依赖见[已接受提案](../design-notes/2026-11-03-submission-bound-review-policy-proposal.md)。
 
 审核详情列出本次快照的精确脚本引用和当前状态。Reviewer 通过同一应用审核路径下的单条引用详情读取受审原文和政策。每次都复核 AppReview 读取权限及引用归属，见 [BR-SDP-002](../use-cases/UC-APP-048-manage-application-script-dependencies.md#br-sdp-002)。
 
@@ -508,11 +508,11 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-030-query-application-version-reviews.md` | 148 | `7758dd0b8349` |
+| `use-cases/UC-APP-030-query-application-version-reviews.md` | 148 | `c4ec4179b01b` |
 | `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 62 | `b525385463a4` |
-| `adr/ADR-003-go-package-and-dependency-boundaries.md` | 116 | `f1ac7dfa45a0` |
-| `adr/ADR-004-mongodb-transactions-and-schema-management.md` | 95 | `2712a301bae6` |
-| `adr/ADR-005-domain-errors-and-transport-mapping.md` | 86 | `50247ceb0782` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `adr/ADR-003-go-package-and-dependency-boundaries.md` | 116 | `b527b510a412` |
+| `adr/ADR-004-mongodb-transactions-and-schema-management.md` | 95 | `e5b3c28706bc` |
+| `adr/ADR-005-domain-errors-and-transport-mapping.md` | 86 | `e41140b4e0bc` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

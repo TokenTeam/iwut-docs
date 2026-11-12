@@ -138,5 +138,5 @@ Proto 不直接复用 Domain struct，也不把生成 message 传入 Domain。�
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-APP-045-query-script-management-and-reviews.md` | 42 | `deb5f31b4fbd` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `adr/ADR-008-script-dependency-transactions-and-cascade.md` | 27 | `f86c4e6d9c1d` |

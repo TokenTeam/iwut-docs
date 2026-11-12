@@ -54,4 +54,3 @@ App Center 建立以下首版基线：
 
 - [ADR-003：Go package 与依赖边界](ADR-003-go-package-and-dependency-boundaries.md)
 - [ADR-005：领域错误与 Transport 映射](ADR-005-domain-errors-and-transport-mapping.md)
-- [实现总览](../implements/README.md)

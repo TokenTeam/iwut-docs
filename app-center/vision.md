@@ -55,7 +55,7 @@ App Center 为开发者提供登记和管理应用的能力，并让 iWUT 客户
 - 当前管理员可以在 Stable 基线上管理确定性 Grey rollout，并用 Application 级 Filter 控制 Stable 与 Grey 的客户端展示范围。
 - UC-APP-023 由 App Center 对单个 Application 按 Test、Grey、Stable 顺序返回唯一 LaunchTargetDescriptor；匿名用户只考虑 Stable，已认证用户的 Test 和 Grey 资格由服务端判定。
 
-Tester 主动退出、Test clear、本人测试参与查询和管理员资料历史后端均已完成，分别见 UC040、UC036、UC038、UC039。当前完整验收和后续范围见 [README 当前交付](README.md#current-delivery-and-followups)。
+Tester 主动退出、Test clear、本人测试参与查询和管理员资料历史后端均已完成，分别见 UC040、UC036、UC038、UC039。设计边界见[当前设计范围与后续目标](README.md#current-delivery-and-followups)。
 
 ## 当前尚未设计或明确后置的能力
 

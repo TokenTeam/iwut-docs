@@ -136,4 +136,4 @@ Proto 不直接复用 Domain struct，也不把生成 message 传入 Domain。�
 | --- | --- | --- |
 | `use-cases/UC-APP-042-manage-script-version-draft.md` | 38 | `7e9b905d0081` |
 | `use-cases/UC-APP-041-manage-script-resource.md` | 42 | `260106d12ddb` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |

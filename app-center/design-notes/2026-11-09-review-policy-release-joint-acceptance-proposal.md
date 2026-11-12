@@ -2,7 +2,7 @@
 
 状态：`SUPERSEDED`。2026-11-11，本方案退出本轮，保留2026-11-09的候选推导和引用作为历史记录。系统尚未上线，本轮直接采用已接受的新审核策略，不要求A→B迁移或另造候选政策作为接口接入、代码合入、镜像发布和验收的前置。
 
-下文Version v4/Profile v2及新增人工检查未获接受，不构成正式政策或实施授权；“本次待补”“用户可选”“接受后”等均为当时草案语境，不是当前待办。已接受UC/ADR及既有提交绑定、并发与恢复机制保持有效；未来若确有新增政策业务需求，再独立提出和审核。当前范围见[实现入口](../implements/README.md#当前实现覆盖)。
+Version v4、Profile v2 及新增人工检查未获接受。下文保留候选方案，正式规则见[已接受设计](2026-11-03-submission-bound-review-policy-proposal.md)所引用的 UC。
 
 ## 已有设计与实际缺口
 
@@ -10,7 +10,7 @@
 | --- | --- |
 | 业务规则 | 已接受的 [UC004 提交/发布](../use-cases/UC-APP-004-submit-application-version-review.md#策略绑定与提交并发)、[UC005 正式发布与读回](../use-cases/UC-APP-005-decide-application-version-review.md#策略正式发布与运维读回)、[UC015](../use-cases/UC-APP-015-submit-application-profile-revision-review.md)、[UC016 BR-PRF-028](../use-cases/UC-APP-016-decide-application-profile-revision-review.md#br-prf-028) 和 [ADR004](../adr/ADR-004-mongodb-transactions-and-schema-management.md#政策发布回执与恢复) 已定义每类唯一 ACTIVE、提交绑定、原子退休/激活与回执、历史重入和未知结果恢复 |
 | 后端原语 | App 当前本地 `3c611d9` 中 `internal/adapter/mongo/review_policy_release.go` 已有窄的内部 applyReviewPolicyRelease，固定清单、原内容校验、同事务 ledger、历史重放不重新激活；不是公网接口或通用 CLI |
-| 组件证据 | [提交绑定实施记录](../implements/2026-11-04-submission-bound-review-policy-implementation.md) 有 Version/Profile A→B、竞争提交、回滚和 unknown commit 的真实 Mongo 组件证据，使用明确标记的隔离测试政策；不能替代真实候选发布后的 Console 联合证据 |
+| 组件证据 | [提交绑定实施记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/app-center/implements/2026-11-04-submission-bound-review-policy-implementation.md) 有 Version/Profile A→B、竞争提交、回滚和 unknown commit 的真实 Mongo 组件证据，使用明确标记的隔离测试政策；不能替代真实候选发布后的 Console 联合证据 |
 | 实际入口 | 当前 migrate 只跑已编入序列的 migration；未检出获批 B 的专用发布 migration，也未检出生产政策 B。通用 applyMigration 命中 ledger 就跳过，不能替代发布原语的清单重入核对。当前普通 readiness 只检查事务拓扑和最新 schema ledger，不输出指定政策发布回执/定义/current ACTIVE 的完整校验结论 |
 | 本次待补 | 用户选择真实候选内容、指定验收环境及发布责任人；之后才交付专用受审发布包及其最小只读核验，再通过真实 Session/Gateway/Console 链验收 |
 

@@ -180,6 +180,6 @@ Provider/consumer 必须验证 full method、字段号、purpose 枚举、稳定
 | `use-cases/UC-APP-044-decide-script-version-review.md` | 35 | `720c59eb37aa` |
 | `use-cases/UC-APP-043-submit-script-version-review.md` | 42 | `762062591a0c` |
 | `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 62 | `b525385463a4` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `adr/ADR-008-script-dependency-transactions-and-cascade.md` | 27 | `f86c4e6d9c1d` |
 | `platform/contracts/auth-system-principal-v1.md` | 60 | `7d4081b9bf90` |

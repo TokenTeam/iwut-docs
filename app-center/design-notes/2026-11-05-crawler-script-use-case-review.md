@@ -2,7 +2,7 @@
 
 状态：`ACCEPTED`
 
-2026-11-06 用户接受 UC-APP-041–049 与 ADR-008，并要求按下表串行执行。业务规则与事务设计以对应 UC、BR、ADR 为准。UC041 和 UC042 的 App 全量回归通过 24/24，UC041–043 和 UC045 首段的本地三镜像专项通过。用户已确认 UC045 分段验收，终态与级联随 UC044/049 验收，发布历史与门禁随 UC046 验收。见 [UC045 实施记录](../implements/UC-APP-045-script-query-readiness.md)。
+2026-11-06 用户接受 UC-APP-041–049 与 ADR-008。用户确认 UC045 分段验收，终态与级联随 UC044/049 验收，发布历史与门禁随 UC046 验收。
 
 ## 已确认的产品边界
 
@@ -49,10 +49,3 @@ App 内部模型、事务、脚本接口和联合门禁归本 agent。在各对�
 Auth 所有者需确认新精确权限及既有 SYSTEM purpose 是否可覆盖脚本依赖自动拒绝；Gateway 所有者负责路由/ADMIN surface；Console 所有者负责维护/审核/发布和先审脚本再审应用的编排。客户端 Runner 由客户端负责。相邻模块的设计与实现由各自所有者负责，交接由用户分派。
 
 验收以各 UC 的具体案例为准，重点包含真实 MongoDB 两种提交胜序、拒绝/批准互斥、多依赖级联、崩溃重试、与既有自动拒绝竞争及精确正文分发。文档检查通过不等于这些业务验收已执行。
-
-
-## 2026-11-08 串行执行状态
-
-UC041/042/043 已完成。UC045 的资源、待审、终态和级联段已完成。UC048 与 UC044/049 已完成后端及 Gateway 接入，用户接受的关闭豁免已纳入权威规则，固定 App `207e3f2` / API `015f172` 完整门禁 24/24 通过。Gateway `5bd9c9c` 检查和协议联验、既有脚本三镜像回归通过。详见 [UC044/049 最终实施记录](../implements/UC-APP-044-049-decision-cascade-readiness.md)。
-
-UC046 与 UC045 发布查询段已经实现，App `10a08e2`、测试限流适配 `1b28d50`、API `40cad37`、Gateway `f0d2a22`。Mongo 专项、Gateway 检查/协议联验和固定三镜像业务联验通过，完整后端门禁于2026-11-08完成24/24通过，`changed_sources=[]`，详见 [UC046 实施记录](../implements/UC-APP-046-script-publication-implementation.md)。UC047 的[具体修订](2026-11-07-uc047-runtime-script-contract-proposal.md)已接受并完成权威文档、brief、App/API和Gateway实现。最终App `64a8a06` / API `01f2ecb` 完整backend 24/24通过、`changed_sources=[]`，Gateway `e2293ca` 检查/协议联验及固定三镜像98.72秒通过，含近1 MiB原文三协议传输。详见[UC047最终实施记录](../implements/UC-APP-047-script-distribution-implementation.md)。本表UC041–049的App后端串行范围全部关闭；Console/客户端Runner及未来机器检查不属于本轮交付。未push或部署。

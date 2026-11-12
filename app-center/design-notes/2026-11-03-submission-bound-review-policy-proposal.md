@@ -1,6 +1,6 @@
 # 提交时固定审核策略：设计修订提案
 
-状态：`ACCEPTED`。形成于 2026-11-03，2026-11-04 按用户“当前未上线，不做兼容设计”的要求简化。设计阶段只修改文档。2026-11-04 用户已接受并授权开始更新；当前进入 App 实施，其他模块依既有所有权边界交接，无部署或 push 授权。沿用原六个 UC，不新增用户目标。
+状态：`ACCEPTED`。形成于 2026-11-03，2026-11-04 按用户“当前未上线，不做兼容设计”的要求简化。设计阶段只修改文档。2026-11-04 用户已接受并授权开始更新；本文保留该次审核的设计取舍。沿用原六个 UC，不新增用户目标。
 
 ## 规则与范围
 
@@ -32,7 +32,7 @@
 | 新旧字段并行、兼容只读和切换窗口 | 删除；两类详情字段4直接定义为 reviewPolicy，配套生成单一新契约 |
 | 原完整发布治理准备链 | 仅保留政策发布所需的原子切换、最小成功标识和未知结果恢复，不建设新的治理产品 |
 
-旧[策略发布提案](2026-10-26-review-policy-change-proposal.md)与[Console交接记录](2026-10-26-console-review-acceptance-handoff.md)原文只保留历史，并有替代说明。Profile 单工作位、同 Review 一次性决定、公开指针 CAS、Scope 的 Auth 所有权与实时窗口不变。
+旧[策略发布提案](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/app-center/implements/2026-10-26-review-policy-change-proposal.md)与[Console 交接记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/app-center/implements/2026-10-26-console-review-acceptance-handoff.md)保留当时的方案。Profile 单工作位、同 Review 一次性决定、公开指针 CAS、Scope 的 Auth 所有权与实时窗口不变。
 
 ## 现有实现差异（只读核对）
 
@@ -45,7 +45,7 @@ App `5b42ed7` / API `6fea3db` 当前没有提交政策绑定；决定仍检查 A
 1. 提交与发布复用现有政策文档 coordinationRevision 条件写，保证每次成功提交归属明确；决定只读绑定，不再争抢全局选择器。
 2. 两类政策从初始化起直接保存完整定义，Review 只新增 policyBinding.version，沿用 submittedAt 审计；详情统一返回 reviewPolicy，全体消费者按同一新契约生成、严格验证并联合验收。
 
-未上线、不做旧模型兼容的方向已由用户确认，不再列为待选择事项。本节技术方案亦已接受，开始实施；具体进度与验证另见实施导航。
+未上线、不做旧模型兼容的方向已由用户确认，不再列为待选择事项。本节记录当时接受的技术方案。
 
 ## API、Gateway 与 Console 交接
 
@@ -60,7 +60,7 @@ Console/Gateway/Auth 的代码和 UC 未由本轮修改；Console UC006/007 对�
 
 ## 验收边界
 
-2026-11-04 实施已完成 App/API 后端及完整门禁，见[实施与验收记录](2026-11-04-submission-bound-review-policy-implementation.md)。以下“本轮未运行/未提交”为设计阶段历史，不能作为当前实施状态。
+对应版本的[实现与验收证据](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/app-center/implements/2026-11-04-submission-bound-review-policy-implementation.md)保存在 Git 历史。
 
 业务验收覆盖 A 提交→B 发布→仍按 A 批准/拒绝、B 新提交、拒绝后重提、提交/发布两个胜序、错误版本无法决定、历史不改写及独立实时门禁。只创建符合新模型的测试数据，不保留旧数据/旧客户端兼容用例。
 

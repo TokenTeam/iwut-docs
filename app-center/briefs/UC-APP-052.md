@@ -292,8 +292,8 @@ asOf 不冻结后续页面，显式刷新重建第一页。Session/App/kinds 变
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-052-query-application-management-activity.md` | 121 | `b2ff2d021587` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `use-cases/UC-APP-052-query-application-management-activity.md` | 121 | `ae8069e0b95e` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |
-| `app-center/query-contracts/application-management-activity.md` | 44 | `0ae2e08c7b57` |
+| `app-center/query-contracts/application-management-activity.md` | 44 | `ff2149c4ae5e` |

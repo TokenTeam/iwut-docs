@@ -1,6 +1,6 @@
 # UC047 运行脚本接口与联合门禁修订草案
 
-状态：`ACCEPTED`。2026-11-07 用户接受本文草案并要求继续。UC046 完整门禁24/24通过后，已串行落实到既有 UC 权威正文、运行读契约和 UC047 实施 brief，并完成实现与完整验收。最终证据见[UC047实施记录](../implements/UC-APP-047-script-distribution-implementation.md)；本文保留当时的审核范围，后续行为以对应权威 UC 为准。
+状态：`ACCEPTED`。2026-11-07 用户接受本草案。本文保留审核范围，正式行为见 [UC047](../use-cases/UC-APP-047-resolve-application-script-content.md)及其引用的读契约。
 
 ## 审核范围
 

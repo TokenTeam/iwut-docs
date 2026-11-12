@@ -1,6 +1,6 @@
 # App Center 开放问题
 
-2026-10-22 按已接受 UC 和最新实现记录核对。本页只把真正未决定的扩展保留为开放问题；38 个现行 ACCEPTED UC 的 App 后端已完成，固定输入的完整门禁为 2026-10-20 的 28/28 PASS，见[验收记录](implements/2026-10-20-uc033-036-oauth-fixture.md)。这次同步不改变 UC/BR、设计状态或此前暂缓决定。
+本页列出影响后续设计的开放问题。
 
 ## 仍需后续设计的问题
 
@@ -20,9 +20,9 @@
 - **初始配额**：[UC001](use-cases/UC-APP-001-create-application.md) 已确定进程配置 `APP_CENTER_INITIAL_APPLICATION_QUOTA`，未配置默认 10；首次建档使用该值，已有记录的 limit 保持权威。
 - **Developer/账号状态消费**：[UC025 / BR-APP-011](use-cases/UC-APP-025-coordinate-account-owner-exit.md#br-app-011) 已确定普通身份、开发者写入口与角色敏感的审核批准门禁。Version 资格撤销不由状态投影隐式新增；相关扩展仍见上节。
 - **Reviewer 权限与真实 USER**：权限管理由 [Auth UC004](../auth-center/use-cases/UC-AUTH-004-manage-reviewer-permission.md) 拥有，Session→USER 由 [Auth UC010](../auth-center/use-cases/UC-AUTH-010-issue-user-identity-from-session.md) 拥有；App 的真实 grant/revoke、权限隔离和待审决定联合验收已完成，不再等待 Auth 重设计。
-- **正式检查政策**：UC005/030 已交付不可变 v3 正式检查定义、历史策略与当前策略投影；UC031 已交付同一快照的当前公开 Profile/指针，见[审核补齐记录](implements/2026-10-16-review-completion.md)。
+- **正式检查政策**见 UC005、UC030 和 UC031。
 - **审核自动拒绝**：现行角色资格门禁和 SYSTEM principal 解析由 UC005/025 与 Auth 契约确定，依赖故障保持 PENDING，不使用占位身份或把故障当作资格不符。
-- **关闭证明与持久撤销**：Auth application tombstone 已纳入授权/换码/token/refresh/UserInfo/delegation；当前密码加同设备新签名签发 app.close proof，App 只消费 proof，不接收密码。真实关闭、重试与收敛已经验收，见[关闭认证记录](implements/2026-10-20-application-close-auth-fixture.md)。
+- **关闭证明与持久撤销**见 UC027 与其引用的 Auth 契约。
 - **Test clear、本人测试查询和主动退出**：UC036、UC038、UC040 的后端已实现；不再列为未决用例。
 - **管理员资料历史**：UC039 已实现并验收，公开资料审核读取上下文也已由 UC031 补齐。
 - **Filter**：UC022 已固定 ApplicationFilterRevision、`profile-filter-v1` 和无审核的立即发布；规则管理/分发已实现。客户端目录与求值器仍按用户要求暂缓。

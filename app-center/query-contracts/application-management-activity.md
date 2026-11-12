@@ -1,6 +1,6 @@
 # Application 管理动态读契约
 
-状态：`ACCEPTED`。2026-11-09 用户授权实施 App Center 部分；进度见[实施记录](../implements/UC-APP-052-management-activity-readiness.md)。
+状态：`ACCEPTED`。2026-11-09 用户授权实施 App Center 部分。
 
 ## 权威与输入
 

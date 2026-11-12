@@ -258,7 +258,7 @@ IncomingApplicationAdminTransferPage { items[], nextPageToken?, asOf }
 | --- | --- | --- |
 | `use-cases/UC-APP-050-query-incoming-application-admin-transfers.md` | 81 | `e7490d217b65` |
 | `use-cases/UC-APP-026-transfer-application-administration.md` | 324 | `4e2569e985b2` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |
 | `app-center/query-contracts/incoming-application-transfers.md` | 24 | `3e4bdd704f50` |

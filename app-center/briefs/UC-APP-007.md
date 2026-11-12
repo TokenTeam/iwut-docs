@@ -1020,12 +1020,12 @@ token 不携带 permission。提供方先用未验签的 `iss + kid` 只做本�
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-APP-007-place-approved-version-in-test-slot.md` | 572 | `2ebe99f6dfff` |
-| `use-cases/UC-APP-004-submit-application-version-review.md` | 545 | `eb7bc4930d54` |
-| `use-cases/UC-APP-005-decide-application-version-review.md` | 674 | `b9046e5f69b2` |
+| `use-cases/UC-APP-004-submit-application-version-review.md` | 545 | `68a3d36062f4` |
+| `use-cases/UC-APP-005-decide-application-version-review.md` | 674 | `131e80144bc5` |
 | `use-cases/UC-APP-047-resolve-application-script-content.md` | 112 | `eb7fc45df935` |
 | `adr/ADR-001-scope-catalog-cache.md` | 114 | `bfe9459ac5d6` |
 | `adr/ADR-002-partition-publication-by-rpc-api-major.md` | 84 | `ce434a38d0d1` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |
 | `platform/contracts/auth-scope-catalog-v1.md` | 95 | `d7e2b937c86e` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

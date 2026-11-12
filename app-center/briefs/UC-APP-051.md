@@ -234,7 +234,7 @@ PlatformApplicationPage { items[], nextPageToken?, asOf }
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-APP-051-query-platform-application-directory.md` | 70 | `3c3c13e09bb0` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |
 | `app-center/query-contracts/platform-application-directory.md` | 36 | `444599f0fb51` |

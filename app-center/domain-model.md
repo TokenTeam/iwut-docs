@@ -3,7 +3,7 @@
 状态：`PROPOSED`
 
 
-2026-11-03 已接受增量：UC004/015 拟把 policyBinding 与 snapshot 一起写入 Review，UC005/016 拟按绑定决定，UC030/031 拟输出完整 reviewPolicy；所有 Review 从新模型创建起具备真实绑定，不承接旧模型数据。具体定义与状态以[提案引用的 UC/BR](implements/2026-11-03-submission-bound-review-policy-proposal.md)为准，以下模型保留既有基线，不声明新字段已经实现。
+已接受的审核策略修订要求 UC004/015 把 policyBinding 与 snapshot 一起写入 Review，UC005/016 按绑定决定，UC030/031 输出完整 reviewPolicy。所有 Review 从新模型创建起具备真实绑定。具体定义见[提案引用的 UC/BR](design-notes/2026-11-03-submission-bound-review-policy-proposal.md)。
 
 ## 文档目的
 
@@ -286,6 +286,6 @@ ReviewPolicyProvider 与 ProfileReviewPolicyProvider 分别提供版本化的运
 - UC004/005/006 已验证独立 Review 与 Version 迁移的本地原子协调、回滚及 OCC。
 - UC027 已验证有界本地关闭事务、持久 Auth Apply/Get 协议、故障重试与最终 CLOSED；当前密码加同设备签名的真实关闭认证夹具也已完成。
 
-实现证据和固定输入见[覆盖表](implements/README.md#当前实现覆盖)及[2026-10-20 完整验收](implements/2026-10-20-uc033-036-oauth-fixture.md)。后续改变聚合边界仍需独立设计，不由覆盖状态推导新业务规则。
+后续改变聚合边界仍需独立设计。
 
 OAuth 身份隔离：client/credential 按渠道隔离；major 共用同渠道 client。Application 级 sector 与用户 sub 仅由 Auth 保存，App 仅提供 client 归属及批准回调事实，见 [提供方契约](../platform/contracts/app-oauth-client-v1.md)。

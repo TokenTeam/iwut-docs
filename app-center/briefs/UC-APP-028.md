@@ -697,10 +697,10 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-APP-028-suspend-and-restore-application.md` | 273 | `1ada06422863` |
-| `adr/ADR-003-go-package-and-dependency-boundaries.md` | 116 | `f1ac7dfa45a0` |
-| `adr/ADR-004-mongodb-transactions-and-schema-management.md` | 95 | `2712a301bae6` |
-| `adr/ADR-005-domain-errors-and-transport-mapping.md` | 86 | `50247ceb0782` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `adr/ADR-003-go-package-and-dependency-boundaries.md` | 116 | `b527b510a412` |
+| `adr/ADR-004-mongodb-transactions-and-schema-management.md` | 95 | `e5b3c28706bc` |
+| `adr/ADR-005-domain-errors-and-transport-mapping.md` | 86 | `e41140b4e0bc` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-oauth-client-v1.md` | 98 | `38d735de91e1` |
 | `platform/contracts/oauth-delegation-v1.md` | 97 | `1f431b468864` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

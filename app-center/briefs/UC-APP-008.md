@@ -643,7 +643,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-APP-008-create-or-rotate-tester-join-link.md` | 414 | `9a39e6856efb` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |
 | `platform/contracts/tester-join-url-v1.md` | 38 | `0edbb9f4f2d2` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

@@ -712,10 +712,10 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 | --- | --- | --- |
 | `use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md` | 407 | `d5101bb5e28d` |
 | `use-cases/UC-APP-007-place-approved-version-in-test-slot.md` | 572 | `2ebe99f6dfff` |
-| `use-cases/UC-APP-004-submit-application-version-review.md` | 545 | `eb7bc4930d54` |
-| `use-cases/UC-APP-005-decide-application-version-review.md` | 674 | `b9046e5f69b2` |
+| `use-cases/UC-APP-004-submit-application-version-review.md` | 545 | `68a3d36062f4` |
+| `use-cases/UC-APP-005-decide-application-version-review.md` | 674 | `131e80144bc5` |
 | `use-cases/UC-APP-047-resolve-application-script-content.md` | 112 | `eb7fc45df935` |
 | `use-cases/UC-APP-002-create-application-version.md` | 482 | `36cd857b840a` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

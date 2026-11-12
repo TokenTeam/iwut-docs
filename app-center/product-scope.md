@@ -198,7 +198,7 @@ Grey 与 Filter 不共享求值机制。[UC-APP-021](use-cases/UC-APP-021-manage
 
 ## 当前已交付与后续设计边界
 
-UC028 平台暂停/恢复（含告警 outbox）、UC036 Test clear、UC037/038 Tester 查询、UC039 资料历史和 UC040 主动退出均已完成 App 后端/API 验收。UC033/036 的真实 Auth OAuth 专项也已于 2026-10-20 在固定镜像下通过完整门禁，见[验收记录](implements/2026-10-20-uc033-036-oauth-fixture.md)。不再把这些能力列作后续设计或待实现事项。
+平台暂停与恢复、Test clear、Tester 查询、资料历史及主动退出的设计见 UC028、UC036–040。
 
 后续仍保持原范围：
 

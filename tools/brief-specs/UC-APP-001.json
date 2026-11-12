@@ -1,6 +1,6 @@
 {
   "uc": "UC-APP-001",
-  "note": "Scope mirrors the UC-APP-001 API Transport work package declaration. Domain, UseCase and MongoDB behavior are already CORE_COMPLETE, so this transport brief deliberately does not repeat their full BR blocks or implementation ports. It keeps the identity input, stable failures, public API and acceptance surface needed by the adapter; omitted core rules remain reachable through the source index. ADR-006 is capability-specific to transport packages and is selected here; ADR-005 is already in the engineering baseline. Cross-system identity and routing formats come from platform/ contracts selected in shared_sections.",
+  "note": "Scope mirrors the UC-APP-001 API Transport work package declaration. This transport brief references the core Domain, UseCase and MongoDB rules through the source index. It keeps the identity input, stable failures, public API and acceptance surface needed by the adapter; omitted core rules remain reachable through the source index. ADR-006 is capability-specific to transport packages and is selected here; ADR-005 is already in the engineering baseline. Cross-system identity and routing formats come from platform/ contracts selected in shared_sections.",
   "uc_sections": [
     "输入与身份",
     "异常流程",

@@ -157,9 +157,7 @@ Filter 结果只影响客户端展示。服务端的身份鉴权、Tester 资格
 | Catalog & Resolution | `UC-APP-012`、`UC-APP-022`–`UC-APP-024`、`UC-APP-038` | —（当前目录/解析后端范围） |
 | OAuth Client Integration | `UC-APP-018`–`UC-APP-021` | TEST/STABLE/GREY 后端、API、Auth-only provider 及固定 Auth 镜像联合验收已完成；grant/code/token 的实现所有权仍在 Auth |
 
-2026-10-22 核对：38 个 ACCEPTED UC 的 App 后端均为 COMPLETE；最近固定输入的完整跨服务验收为 28/28 PASS，见[实现入口](implements/README.md#当前实现覆盖)。
-
-“已有设计证据”只表示存在相应设计文档；应沿链接查看其设计状态，并到 `implements/` 查看独立的实现状态。`ACCEPTED` 不等于实现 `COMPLETE`。
+“已有设计证据”指存在相应的设计文档。用例的设计状态见[注册表](design-registry.md)。
 
 ## 对后续设计的约束方式
 

@@ -1,6 +1,6 @@
 # Console 管理动态 V1：设计草案
 
-状态：方案方向已获用户认可（2026-11-09）；具体正文已收敛为 [UC052](../use-cases/UC-APP-052-query-application-management-activity.md)及[读契约](../query-contracts/application-management-activity.md)，App正文已于2026-11-09获接受并授权实施，状态 `ACCEPTED`、App后端实现 `COMPLETE`（完整backend24/24通过），详见[实施记录](../implements/UC-APP-052-management-activity-readiness.md)。本文件保留设计推导与范围选择，不作为第二权威；下文旧计划为历史说明。
+状态：2026-11-09 用户接受 [UC052](../use-cases/UC-APP-052-query-application-management-activity.md)及其[读契约](../query-contracts/application-management-activity.md)。本文保留设计推导与范围选择。
 
 2026-11-11 状态更新：[Console UC023](../../console/use-cases/UC-CONSOLE-023-query-application-management-activity.md)已于2026-11-10获接受，实现与验收由Console owner维护。App功能分支已推送`db01313`、API为`241d56de6f8a3f68ed91969a4239a8c9fe32baad`；本轮master合入与CNB镜像发布仍在核验，尚不记录为成功。个人通知、自动加载、long polling与WebSocket均未进入本轮。
 

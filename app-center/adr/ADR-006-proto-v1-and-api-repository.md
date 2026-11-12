@@ -90,4 +90,4 @@ HTTP annotation 和 gRPC service 共享同一 Proto 语义。HTTP API 使用 [AD
 ## 关联文档
 
 - [ADR-005：领域错误与 Transport 映射](ADR-005-domain-errors-and-transport-mapping.md)
-- [统一实现约定](../implements/implementation-conventions.md)
+- [统一实现约定](../implementation-conventions.md)

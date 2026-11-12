@@ -4,26 +4,24 @@
 
 <a id="current-delivery-and-followups"></a>
 
-## 当前交付与后续目标（2026-11-11 更新）
+## 当前设计范围与后续目标
 
-既有后端交付和验收基线保留；提交时固定审核政策的六份 UC004/005/015/016/030/031 已完成App/API实现及完整backend验收。它替代旧“决定必须使用最新 ACTIVE、切换打断待审”的工作方向；不新增补审、整改期限或撤销旧批准。见[已接受提案](implements/2026-11-03-submission-bound-review-policy-proposal.md)与[实现导航](implements/README.md#当前实现覆盖)。UC028 时间一致性修复及其两轮 backend 24/24 属于独立已交付基线，不被本轮设计取代。
+UC004/005/015/016/030/031 定义提交时绑定审核策略及其初始化、决定和查询语义。设计取舍见[已接受提案](design-notes/2026-11-03-submission-bound-review-policy-proposal.md)。
 
-系统尚未上线，本轮直接采用已接受的新审核策略。A→B 迁移验收及另造 Version v4/Profile v2 候选政策已退出本轮，不作为接口接入、合入或镜像发布的前置。App 功能分支 `auto/script-review-uc043` 已推送至 `db01313`，API 引用为 `241d56de6f8a3f68ed91969a4239a8c9fe32baad`。本轮 `master` 已快进至 `db01313` 并推送，GitHub 同步与 CNB 镜像发布均成功；提交标签与 `latest` 的 digest 及验证边界见[发布记录](implements/2026-11-11-accepted-backend-release.md)。下列日期、SHA 和测试结果保留各轮固定输入的历史含义。
-
-| 后续目标 | 当前边界与状态 |
+| 范围 | 设计边界 |
 | --- | --- |
-| 提交时绑定审核政策、新模型初始化与查询协议切换 | App/API后端及完整backend已完成；直接采用已接受新策略，按现有契约接入和验收，不要求 A→B 或新增候选政策；Console消费与发布状态由其owner记录 |
-| 爬虫脚本/配置 UC041–049 | 本人上传与归属修订已完成本地后端验收，见[实现记录](implements/README.md#平台爬虫配置) |
-| 本人待接收转让 UC050 | App/API、Gateway、固定三镜像及完整backend24/24完成，见[实施记录](implements/UC-APP-050-incoming-transfer-readiness.md) |
-| 平台应用目录 UC051 | App/API、Gateway、固定三镜像及最终完整backend24/24完成，见[实施记录](implements/UC-APP-051-platform-application-directory-readiness.md) |
-| 单应用管理动态 UC052 | 2026-11-09 用户接受App范围并授权实现；[UC正文](use-cases/UC-APP-052-query-application-management-activity.md)与[读契约](query-contracts/application-management-activity.md)为ACCEPTED，App后端COMPLETE，完整backend24/24通过，见[实施记录](implements/UC-APP-052-management-activity-readiness.md)；Gateway165路由与固定镜像三协议联验完成，当轮四后端已commit/push；[Console UC023](../console/use-cases/UC-CONSOLE-023-query-application-management-activity.md)已ACCEPTED，实现与发布由Console owner维护 |
+| 提交时绑定审核政策、新模型初始化与查询协议切换 | 按已接受的策略与接口设计接入 |
+| 爬虫脚本/配置 UC041–049 | 本人上传、独立审核与分发。见 [UC041](use-cases/UC-APP-041-manage-script-resource.md) |
+| 本人待接收转让 UC050 | [本人待接收列表](use-cases/UC-APP-050-query-incoming-application-admin-transfers.md) |
+| 平台应用目录 UC051 | [按权限查询平台应用](use-cases/UC-APP-051-query-platform-application-directory.md) |
+| 单应用管理动态 UC052 | [用例](use-cases/UC-APP-052-query-application-management-activity.md)、[查询契约](query-contracts/application-management-activity.md)与 [Console UC023](../console/use-cases/UC-CONSOLE-023-query-application-management-activity.md) |
 | 版本批准资格撤销、决定纠错 | 此前明确暂缓；现有决定不可原地改写，未来能力需独立设计 |
 | 可靠告警投递 | 已有日志、审计和告警 outbox；可靠投递闭环暂缓 |
 | 受控 icon 资产 | 目前只有不透明字符串；上传、所有权、内容版本和失效生命周期暂缓 |
 | 客户端目录与 Filter 求值 | 客户端工作暂缓；App 的目录查询、Filter 管理与分发已完成 |
 | 团队角色、平台接管、审核工作流、AI 审核、SemVer/release notes 等 | 仅为后续设计方向，不是已接受但漏实现的 UC，见[愿景](vision.md#当前尚未设计或明确后置的能力) |
 
-Console 的实现与发布状态由其自身记录维护。其未完成内容不计为 App 后端未实现；相邻服务接入和上线验收也不由本页推定完成。UC017/032 已被替代，不再进入待实现清单。此前暂缓范围见[串行工作边界](implements/2026-10-14-backlog-audit.md#执行边界)。
+UC017/032 已被替代，见[设计注册表](design-registry.md)。
 
 本目录从业务用例出发设计 App Center 的首个正式版本。旧实现已经雪藏，只作为历史需求证据，不是迁移来源，也不是当前模型的规范。
 
@@ -31,13 +29,11 @@ Console 的实现与发布状态由其自身记录维护。其未完成内容不
 
 爬虫脚本由具备有效 Developer 资格的用户上传，脚本归本人。App Center 同服务、同库管理独立资源、版本、审核和发布。当前支持 JSON 文本，客户端本地执行。应用可引用正在审核的精确脚本版本，应用批准要求脚本获批。脚本拒绝后按 UC049 处理引用该版本的待审应用。作者与平台治理的职责见 [UC041](use-cases/UC-APP-041-manage-script-resource.md)。
 
-2026-11-06 用户接受 UC-APP-041–049 与 ADR-008，并要求按顺序实施。2026-11-08已完成全部九项App后端范围，包含查询、拒绝级联、独立发布/暂停/恢复、分发以及应用精确依赖门禁；完整backend和固定三镜像验收均通过。见[串行工作清单](design-notes/2026-11-05-crawler-script-use-case-review.md)和 [UC045 实施记录](implements/UC-APP-045-script-query-readiness.md)。
+2026-11-06 接受 UC-APP-041–049 与 ADR-008。设计审核顺序见[工作清单](design-notes/2026-11-05-crawler-script-use-case-review.md)。
 
-## 当前迭代
+## 用例导航
 
-2026-11-09 [UC052 管理动态](use-cases/UC-APP-052-query-application-management-activity.md)App正文获接受，App后端已完成，完整backend24/24通过。当轮共享App Proto由API agent提交为7651f96，后续接入与四后端推送已完成；当前统一API与本轮发布状态见上节。[UC-CONSOLE-023](../console/use-cases/UC-CONSOLE-023-query-application-management-activity.md)已于2026-11-10获接受，其实现、验收及发布由Console owner独立维护。本轮不新增个人通知、自动加载、long polling或WebSocket。
-
-既有三十八个已接受纵切片和九个脚本用例的后端交付已完成。UC050已完成后端验收；UC051也已串行完成App/API、固定镜像及完整backend验收。UC-APP-017 与 UC-APP-032 已被否决并归档，除上述六份规则修订已于 2026-11-04 接受外，原 UC-APP-001–016、UC-APP-018–031、UC-APP-033–040 的已接受/交付历史保留：
+以下用例覆盖应用、版本、审核、发布与 Tester 流程。所有用例及其状态见[设计注册表](design-registry.md)。
 
 - `UC-APP-001`：开发者新建一个最小应用。
 - `UC-APP-002`：当前管理员创建一个 DRAFT 应用版本。
@@ -108,8 +104,7 @@ UC-APP-002 为 Application 的持久化投影增加 nextVersionSequence 技术�
 
 ## 文档入口
 
-- [implements/README.md](implements/README.md)：新实现参与者和 agent 的首个阅读入口、当前工作范围与完成标准。
-- [implementation-conventions.md](implements/implementation-conventions.md)：新实现的统一代码、测试、持久化、API 与 commit message 约定。
+- [工程约定](implementation-conventions.md)涵盖代码组织、测试、持久化及 API。
 - [product-scope.md](product-scope.md)：首版端到端用户旅程、能力边界、Filter 含义和明确非目标。
 - [capability-map.md](capability-map.md)：一级业务能力、事实流向、当前覆盖度和首版缺口。
 - [domain-model.md](domain-model.md)：聚合、实体、值对象、领域服务及其关系。
@@ -170,8 +165,8 @@ UC-APP-002 为 Application 的持久化投影增加 nextVersionSequence 技术�
 - [ADR-005-domain-errors-and-transport-mapping.md](adr/ADR-005-domain-errors-and-transport-mapping.md)：协议无关领域错误及 HTTP/gRPC 映射。
 - [ADR-006-proto-v1-and-api-repository.md](adr/ADR-006-proto-v1-and-api-repository.md)：Proto v1 命名空间与独立 API 仓库协作方式。
 
-## 当前已接受与实现覆盖
+## 已接受用例
 
-UC-APP-001 至 UC-APP-016、UC-APP-018 至 UC-APP-031 及 UC-APP-033 至 UC-APP-040 均为 `ACCEPTED`；UC-APP-017、UC-APP-032 为 `SUPERSEDED`。设计状态不代表实现状态，逐项实现证据以 [implements/README.md](implements/README.md) 为准。
+当前设计状态和权威位置见[设计注册表](design-registry.md)。运行行为可按具体版本核对[服务代码](https://github.com/TokenTeam/iwut-app-center)和对应测试。
 
 OAuth/OIDC 的 App Center TEST 范围已经由 UC-APP-018/019 及 UC-APP-002 至 UC-APP-007 的 Version OAuth 扩展交付，UC-APP-020/021 已启用 STABLE/GREY。Auth 的 consent、code、token、grant、sector 和 sub 继续由 Auth Center 拥有。

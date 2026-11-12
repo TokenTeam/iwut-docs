@@ -16,7 +16,7 @@
 
 ## 代码组织
 
-目录遵循 [ADR-003](../adr/ADR-003-go-package-and-dependency-boundaries.md)，按业务能力组织：
+目录遵循 [ADR-003](adr/ADR-003-go-package-and-dependency-boundaries.md)，按业务能力组织：
 
 ```text
 cmd/app-center/                   composition root
@@ -77,7 +77,7 @@ Adapter：
 - 配置加载负责格式、范围与必填关系校验。变量未设置时可以使用文档声明的默认值；变量显式存在但非法时必须阻止进程组装，不得静默回退。
 - 经过校验的标量配置通过构造参数注入消费方，不能把通用配置对象传入 Domain。
 - 改变“初始值”配置只影响之后新建的持久化记录，除非对应 UC 明确授权修改已有业务事实。
-- 当前变量为 `APP_CENTER_INITIAL_APPLICATION_QUOTA`（默认 `10`）和 `APP_CENTER_SCOPE_CATALOG_CACHE_TTL`（默认 `5m`）。Tester 加入 URL 前缀 `APP_CENTER_TESTER_JOIN_URL_PREFIX` 的默认值和校验规则见 [UC-APP-008](../use-cases/UC-APP-008-create-or-rotate-tester-join-link.md#配置与临时入口)。新增变量时必须同步更新其所属 UC/ADR 与测试。
+- 当前变量为 `APP_CENTER_INITIAL_APPLICATION_QUOTA`（默认 `10`）和 `APP_CENTER_SCOPE_CATALOG_CACHE_TTL`（默认 `5m`）。Tester 加入 URL 前缀 `APP_CENTER_TESTER_JOIN_URL_PREFIX` 的默认值和校验规则见 [UC-APP-008](use-cases/UC-APP-008-create-or-rotate-tester-join-link.md#配置与临时入口)。新增变量时必须同步更新其所属 UC/ADR 与测试。
 
 ## 类型与命名
 
@@ -107,7 +107,7 @@ Adapter：
 
 ## 错误
 
-- Domain 和 UseCase 使用 [ADR-005](../adr/ADR-005-domain-errors-and-transport-mapping.md) 定义的稳定错误分类。
+- Domain 和 UseCase 使用 [ADR-005](adr/ADR-005-domain-errors-and-transport-mapping.md) 定义的稳定错误分类。
 - 预期业务错误必须可用 `errors.Is` 或等价的类型判断稳定识别。
 - 错误文本用于诊断，不作为客户端分支条件。
 - 基础设施错误必须保留 cause 供日志和追踪使用，但不能把数据库、网络或密钥信息暴露给客户端。
@@ -118,7 +118,7 @@ Adapter：
 
 - MongoDB document 与领域实体使用显式 mapper，相互转换时重新验证不变量。
 - collection 名、字段名、索引和 validator 属于 adapter/schema 层，不进入 Domain。
-- 跨文档业务不变量遵循 [ADR-004](../adr/ADR-004-mongodb-transactions-and-schema-management.md)。
+- 跨文档业务不变量遵循 [ADR-004](adr/ADR-004-mongodb-transactions-and-schema-management.md)。
 - 每个事务只包含本地持久化，不在事务内调用 Auth、HTTP、消息系统或其他远程服务。
 - 事务重试必须重放整个业务原子操作；不能只重试其中一次写入。
 - 唯一索引和条件写入是业务并发保护的一部分，不能只依赖进程内锁。
@@ -127,7 +127,7 @@ Adapter：
 
 ## API 与生成代码
 
-- Proto 协作遵循 [ADR-006](../adr/ADR-006-proto-v1-and-api-repository.md)；首个正式命名空间为 `app_center.v1`。
+- Proto 协作遵循 [ADR-006](adr/ADR-006-proto-v1-and-api-repository.md)；首个正式命名空间为 `app_center.v1`。
 - Proto message 不是领域对象；transport 必须显式映射。
 - API 不暴露内部 sequence、comparison key、配额计数器或持久化 revision，除非 Query/UC 明确要求。
 - 请求不能覆盖服务端生成的 ID、可信身份、状态或审计字段。

@@ -82,5 +82,5 @@ Transport adapter 在一个集中映射表中把领域错误转换为：
 
 ## 关联文档
 
-- [统一实现约定](../implements/implementation-conventions.md)
+- [统一实现约定](../implementation-conventions.md)
 - [文档规范](../document-conventions.md)

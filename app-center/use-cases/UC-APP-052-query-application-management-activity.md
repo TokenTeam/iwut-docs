@@ -1,6 +1,6 @@
 # UC-APP-052：查询 Application 管理动态与历史记录
 
-状态：`ACCEPTED`（2026-11-09 用户要求开始实现，仅实施 App Center 部分）。App实施状态见[实施记录](../implements/UC-APP-052-management-activity-readiness.md)。
+状态：`ACCEPTED`（2026-11-09 用户要求开始实现，仅实施 App Center 部分）。
 
 ## 目标与范围
 

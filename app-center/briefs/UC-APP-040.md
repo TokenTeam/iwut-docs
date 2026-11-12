@@ -400,6 +400,6 @@ UC-APP-005 审核决定命令遵循同一映射规则：
 | `use-cases/UC-APP-025-coordinate-account-owner-exit.md` | 69 | `830ba8fcb45d` |
 | `use-cases/UC-APP-009-join-application-as-tester.md` | 413 | `71b19b545669` |
 | `use-cases/UC-APP-010-remove-application-tester.md` | 337 | `4804d0a44f36` |
-| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `6ac581622139` |
+| `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |
