@@ -229,4 +229,4 @@ Version、major 或 Publication 变化不删除 G，不因当前 D 变小写回 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md` | 166 | `968399601864` |
-| `use-cases/UC-AUTH-014-authorize-application.md` | 160 | `1a066be25bd9` |
+| `use-cases/UC-AUTH-014-authorize-application.md` | 162 | `f92bb3e61079` |

@@ -640,7 +640,7 @@ Auth 启用非空业务路由时，部署须明确声明资源委托验证已就
 | --- | --- | --- |
 | `use-cases/UC-AUTH-019-issue-delegation-context.md` | 69 | `a5b03f3faa4f` |
 | `use-cases/UC-AUTH-025-close-own-account.md` | 167 | `f85a12915bf5` |
-| `use-cases/UC-AUTH-014-authorize-application.md` | 160 | `1a066be25bd9` |
+| `use-cases/UC-AUTH-014-authorize-application.md` | 162 | `f92bb3e61079` |
 | `platform/contracts/app-oauth-client-v1.md` | 98 | `38d735de91e1` |
 | `platform/contracts/auth-scope-catalog-v1.md` | 95 | `d7e2b937c86e` |
 | `platform/contracts/oauth-delegation-v1.md` | 97 | `1f431b468864` |

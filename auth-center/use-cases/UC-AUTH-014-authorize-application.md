@@ -116,6 +116,8 @@ scriptReferences、脚本审核快照及反向依赖由服务端从同一类型�
 
 App 授权 provider 需在当前批准 ApplicationVersion 的同一运行 snapshot 中提供从该受审声明派生的精确脚本描述符，至少包含 scopeName、resourceId、versionId、contentFormat、contentDigest、required/optional 分类和受审依据，并与派生 scriptReferences/审核快照一一核对。Auth 验证来源绑定及已登记的不可变内容身份，不能接收第三方 client/浏览器/RPC 直接声称的 digest 或“已审核”字段作为权威。批准与运行继续核验派生精确依赖，动态 scope 不跟随 resource head。
 
+可信 App 可用 `unavailable=true` 表示正常不可用的 optional 脚本。该项仍须完整携带资源、精确版本、format/digest/byteLength，来源确认固定为 `sourceRevision=0`、`targetDigest=""`。Auth 保留原始请求、完整受审声明和该项展示证据，从本次可选择、同意、code/access/refresh、委托及执行集合中排除它，其他权限继续按原规则处理。required 标记不可用、缺失内容身份或标记与来源确认矛盾时拒绝上下文。不可用项恢复时重新核验当前来源、历史同意和原凭据内容上限，不能因恢复自动扩大旧凭据。
+
 本次所需内容集合记为 B，来自当前上下文中本次申请的脚本 scope 对应的精确依赖。每个资源最多一个版本，继续沿用 App 每应用最多 16 项脚本引用及单应用 required∪optional/单次 OAuth scope 总数最多 32 的预算；全目录解除 32 项上限不扩大这些请求预算。该约束及 required/optional 声明由 App UC048 与平台契约对齐。若批准依赖与声明缺项、跨资源、多版本或描述符冲突，Auth 拒绝，不静默删除或换另一版本。
 
 首次和新增内容确认只把本次用户选择且属于 B 的绑定加入 H。可静默复用必须同时满足 name 已在 G、B 已在当前有效 H，以及原 prompt/offline_access、用户、App、渠道和 C 的全部检查。新内容不因 name 已在 G 就被忽略。用户已确认脚本 Scope 与普通权限一样支持 required/optional。required 脚本未获得本次内容同意时，用户可拒绝整次授权；optional 未选则不进入本次 code/token，不因此拒绝整个应用授权。应用与可信宿主只能执行实际获准内容，并处理可选功能不可用；可选性不豁免脚本依赖的精确受审引用及批准事实。

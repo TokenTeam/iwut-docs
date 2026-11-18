@@ -570,7 +570,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-AUTH-036-release-scope-enablement-changes.md` | 260 | `b464ced7e9ac` |
-| `use-cases/UC-AUTH-014-authorize-application.md` | 160 | `1a066be25bd9` |
+| `use-cases/UC-AUTH-014-authorize-application.md` | 162 | `f92bb3e61079` |
 | `use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md` | 166 | `968399601864` |
 | `use-cases/UC-AUTH-005-edit-own-user-profile.md` | 340 | `a2e87a33efad` |
 | `use-cases/UC-AUTH-028-disclose-user-profile-to-applications.md` | 147 | `b50a252bf8ae` |
