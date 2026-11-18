@@ -53,6 +53,16 @@
 - Reviewer 获得完整政策文本和精确受审字节，可看到自身冲突但不能绕过决定门禁。
 - 终态记录退出 PENDING 队列、历史仍可查询；同时间分页与过滤变更 cursor 有明确行为。
 
+<a id="proposed-script-scope"></a>
+
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+本人及治理查询按原职责附资源和有权内容的 scopeName、sourceRevision、confirmedSourceRevision、PENDING/CONFIRMED/BLOCKED 及安全失败类别。来源确认、版本批准/发布和用户同意分别表达。
+
+管理读可在暂停、同步失败及用户未同意时进行，正文披露沿原角色，不返回内部凭据、回执原文、其他作者来源或用户 grant。
+
 ## 业务规则（UC-APP-045 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-045-query-script-management-and-reviews.md#br-scr-013 -->
@@ -131,12 +141,12 @@ Proto 不直接复用 Domain struct，也不把生成 message 传入 Domain。�
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、协议演进、考虑过的替代方案、结果、关联文档
-- `ADR-008`（adr/ADR-008-script-dependency-transactions-and-cascade.md）：背景、替代方案与后果
+- `ADR-008`（adr/ADR-008-script-dependency-transactions-and-cascade.md）：背景、替代方案与后果、脚本 Scope 与内容授权待审增量
 
 ## 溯源
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-045-query-script-management-and-reviews.md` | 42 | `deb5f31b4fbd` |
+| `use-cases/UC-APP-045-query-script-management-and-reviews.md` | 53 | `aa099df6bbf7` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
-| `adr/ADR-008-script-dependency-transactions-and-cascade.md` | 27 | `f86c4e6d9c1d` |
+| `adr/ADR-008-script-dependency-transactions-and-cascade.md` | 40 | `04e601aff70d` |

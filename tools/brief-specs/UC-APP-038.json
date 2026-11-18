@@ -1,6 +1,6 @@
 {
   "uc": "UC-APP-038",
-  "note": "Implement authenticated self ACTIVE test participation list/detail with approved Profile, unavailable cards and pure Test target, no Filter, stable-backed and test-only membership candidates, online gates, signed runtime-bound scan cursors, bounded pages and strict batch snapshots.",
+  "note": "Includes a PROPOSED 2026-11-18 amendment. Whole-design acceptance is required before implementing that amendment. Implement authenticated self ACTIVE test participation list/detail with approved Profile, unavailable cards and pure Test target, no Filter, stable-backed and test-only membership candidates, online gates, signed runtime-bound scan cursors, bounded pages and strict batch snapshots.",
   "include_own_brs": true,
   "include_external_brs": true,
   "adr_sections": {

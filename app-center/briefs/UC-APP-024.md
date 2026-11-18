@@ -308,6 +308,12 @@ Proto 可以复用 `app_center.v1.runtime_resolution.LaunchTargetDescriptor` 和
 4. 读取到任一内部不变量异常时整页 500/INTERNAL，不返回部分结果。
 5. pageSize 默认 20、最大 100，并使用建议 3 MiB 响应预算及内部扫描预算允许短页。
 
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+目录沿原 Stable 基线、最终目标和公开资料组合。required 脚本不可用按原隐藏规则处理；optional 正常不可用不隐藏整个应用，其功能取决于授权子集。精确声明损坏仍整次失败，不能伪造无脚本应用。
+
 ## 业务规则（UC-APP-024 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-024-query-public-application-catalog.md#br-cat-001 -->
@@ -698,7 +704,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 - `UC-APP-024`（use-cases/UC-APP-024-query-public-application-catalog.md）：后续设计顺序、UC047 发布与运行联合门禁、变更记录
 - `UC-APP-022`（use-cases/UC-APP-022-manage-application-filter.md）：目标与范围、已确认的设计选择、输入与身份、规则结构、客户端求值契约、设置主流程、清空主流程、读取主流程、异常流程、最小领域模型变化、API 草图、验收场景、依赖与实现边界、后续设计顺序、变更记录
-- `UC-APP-047`（use-cases/UC-APP-047-resolve-application-script-content.md）：目标与范围、正式分发接口、内容与传输预算、事实一致性与写入排序、既有入口的稳定映射、新接口错误、验收
+- `UC-APP-047`（use-cases/UC-APP-047-resolve-application-script-content.md）：目标与范围、正式分发接口、内容与传输预算、事实一致性与写入排序、既有入口的稳定映射、新接口错误、验收、脚本 Scope 与内容授权待审增量
 - `ADR-003`（adr/ADR-003-go-package-and-dependency-boundaries.md）：背景、考虑过的替代方案、结果、关联文档
 - `ADR-004`（adr/ADR-004-mongodb-transactions-and-schema-management.md）：背景、Schema 与索引、政策发布回执与恢复、考虑过的替代方案、结果、关联文档
 - `ADR-005`（adr/ADR-005-domain-errors-and-transport-mapping.md）：背景、考虑过的替代方案、结果、关联文档
@@ -710,9 +716,9 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-024-query-public-application-catalog.md` | 344 | `6baf8e7d5fb8` |
+| `use-cases/UC-APP-024-query-public-application-catalog.md` | 353 | `6bda11464d70` |
 | `use-cases/UC-APP-022-manage-application-filter.md` | 314 | `385fb67364de` |
-| `use-cases/UC-APP-047-resolve-application-script-content.md` | 112 | `eb7fc45df935` |
+| `use-cases/UC-APP-047-resolve-application-script-content.md` | 125 | `7057ee30cce7` |
 | `adr/ADR-003-go-package-and-dependency-boundaries.md` | 116 | `b527b510a412` |
 | `adr/ADR-004-mongodb-transactions-and-schema-management.md` | 95 | `e5b3c28706bc` |
 | `adr/ADR-005-domain-errors-and-transport-mapping.md` | 86 | `e41140b4e0bc` |

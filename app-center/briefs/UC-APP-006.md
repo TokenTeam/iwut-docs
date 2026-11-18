@@ -277,6 +277,12 @@ API 测试：
 
 服务从未上线，不迁移旧通用 Version status 更新入口。新的恢复行为必须同时写入 draftRestoration 和 Version 状态，不能通过数据库脚本只改一边。
 
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+恢复草稿保留被拒 attempt 的类型化 Scope 声明、required/optional 分类及派生精确引用。后续编辑和重新送审重核声明，不能重写历史快照、反向依赖或内容同意；不恢复客户端独立脚本输入。
+
 ## 业务规则（UC-APP-006 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-006-restore-rejected-version-to-draft.md#br-rev-021 -->
@@ -562,7 +568,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-APP-006`（use-cases/UC-APP-006-restore-rejected-version-to-draft.md）：为什么需要显式恢复、旧实现观察、后续方向、变更记录
-- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收
+- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收、脚本 Scope 与内容授权待审增量
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、考虑过的替代方案、结果、关联文档
 - `platform/contracts/app-center-api-routing.md`（docs 根级共享文档）：目的与范围、关联文档
 - `platform/contracts/trusted-identity-v1.md`（docs 根级共享文档）：JOSE Header、时间与有效期、校验顺序、密钥与轮换、Gateway 义务、旧未签名 JSON Header 不兼容的原因、关联文档、账号终止与资格退出
@@ -571,8 +577,8 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-006-restore-rejected-version-to-draft.md` | 418 | `4a534a20d9cb` |
-| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 62 | `b525385463a4` |
+| `use-cases/UC-APP-006-restore-rejected-version-to-draft.md` | 427 | `a04866699152` |
+| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 75 | `a4d397f5f7de` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

@@ -134,6 +134,12 @@ ApplicationReview 队列索引、Version、Application 和版本审核 policy �
 
 API 定义/生成、App、Console/BFF 严格解码和夹具按新契约配套更新，再运行新模型的端到端验收；严格解码只接受新形状，不 fallback currentPolicy。Gateway 不新增路由或权限，只核对新 descriptor、三协议与错误透传。本次未修改 Proto 或业务代码。
 
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+审核详情展示冻结的类型化 Scope 声明及派生精确脚本引用。optional 具有相同脚本审核前置，实时来源确认不修改审核快照、policyBinding 或终态。关联正文读取继续按 UC048，用户同意由 Auth 处理。
+
 ## 业务规则（UC-APP-030 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-030-query-application-version-reviews.md#br-rev-029 -->
@@ -496,7 +502,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-APP-030`（use-cases/UC-APP-030-query-application-version-reviews.md）：变更记录
-- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收
+- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收、脚本 Scope 与内容授权待审增量
 - `ADR-003`（adr/ADR-003-go-package-and-dependency-boundaries.md）：背景、考虑过的替代方案、结果、关联文档
 - `ADR-004`（adr/ADR-004-mongodb-transactions-and-schema-management.md）：背景、Schema 与索引、政策发布回执与恢复、考虑过的替代方案、结果、关联文档
 - `ADR-005`（adr/ADR-005-domain-errors-and-transport-mapping.md）：背景、考虑过的替代方案、结果、关联文档
@@ -508,8 +514,8 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-030-query-application-version-reviews.md` | 148 | `c4ec4179b01b` |
-| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 62 | `b525385463a4` |
+| `use-cases/UC-APP-030-query-application-version-reviews.md` | 157 | `73304ad761b2` |
+| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 75 | `a4d397f5f7de` |
 | `adr/ADR-003-go-package-and-dependency-boundaries.md` | 116 | `b527b510a412` |
 | `adr/ADR-004-mongodb-transactions-and-schema-management.md` | 95 | `e5b3c28706bc` |
 | `adr/ADR-005-domain-errors-and-transport-mapping.md` | 86 | `e41140b4e0bc` |

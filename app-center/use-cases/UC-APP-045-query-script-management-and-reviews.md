@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与查询
 
 作者读取本人的脚本、版本和审核结果。平台 Reviewer、发布人员和分发运维人员使用各自的管理视图。客户端独立分发与应用关联读取见 [UC047](UC-APP-047-resolve-application-script-content.md)，应用选取与 App Reviewer 的关联视图见 [UC048](UC-APP-048-manage-application-script-dependencies.md)。
@@ -40,3 +42,12 @@ limit 默认 20、最大 100，按 createdAt 和唯一 ID 稳定倒序。本人�
 - 审核、发布和分发运维入口隐藏未送审草稿，角色组合也不得扩大到他人的草稿。
 - Reviewer 获得完整政策文本和精确受审字节，可看到自身冲突但不能绕过决定门禁。
 - 终态记录退出 PENDING 队列、历史仍可查询；同时间分页与过滤变更 cursor 有明确行为。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+本人及治理查询按原职责附资源和有权内容的 scopeName、sourceRevision、confirmedSourceRevision、PENDING/CONFIRMED/BLOCKED 及安全失败类别。来源确认、版本批准/发布和用户同意分别表达。
+
+管理读可在暂停、同步失败及用户未同意时进行，正文披露沿原角色，不返回内部凭据、回执原文、其他作者来源或用户 grant。

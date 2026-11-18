@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 设计结论
 
 > 已认证用户可以分页查询自己拥有 ACTIVE Tester Membership 的在线 Application，并读取其中一个的测试详情。结果展示当前已批准公开资料和 Test 可用性；有兼容 Test 时只返回 Test 启动目标，暂时无目标时保留参与卡片并说明原因。
@@ -216,3 +218,10 @@ application_tester_memberships:
 - 2026-10-12：在 UC036/037 提案完成后建立本人测试参与查询提案；建议在线 ACTIVE Membership 保留暂不可用卡片，门禁隐藏、纯 Test 目标和无 Filter。
 - 2026-10-12：产品审核通过，状态转为 ACCEPTED；按本人资格、正常不可用卡片、在线门禁隐藏和纯 Test 解析边界交付。
 - 2026-10-12：开工复核明确规范小写持久化 UUID 的读取边界，保持索引 keyset 与 UUID 二进制顺序一致，不改变 API UUID 解析行为。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+Tester 卡片保留参与事实。required 脚本不可用或来源未就绪可阻止启动；optional 未同意或正常不可用只影响对应功能，不使整个卡片不可启动。独立下载成功不能代替应用授权。

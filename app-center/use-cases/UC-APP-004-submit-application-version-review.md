@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 修订范围与审核状态
 
 2026-11-04 用户已接受本次修订并要求开始更新。提交时固定政策、未上线不做旧模型/数据/接口兼容，均为当前实施依据；旧已交付基线和历史记录保留，本次接受不表示新增实现已完成。实施范围与依赖见[已接受提案](../design-notes/2026-11-03-submission-bound-review-policy-proposal.md)。
@@ -543,3 +545,12 @@ UC-APP-005：审核 ApplicationVersion
 - 2026-09-15：UC-APP-006 引入拒绝后的 draftRestoration；UC-APP-004 创建 Review 时将其初始化为 null。
 - 2026-09-27：审核 snapshot 增加 oauthRedirects，并在提交时复查 BR-VER-018。
 - 2026-09-27：审核 snapshot 改为冻结 Version 依附的 pkce/confidential 双数组配置。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+送审冻结类型化 Scope 声明的 required/optional 分类，派生精确脚本引用、format/digest 和对应 Scope。所有脚本声明（含 optional）在同一事务保存不可变快照并登记反向依赖。待审脚本及其来源同步延迟不阻止本地合法应用待审。
+
+其它 Scope 校验改为按名称的 scopeValidation 证据集合，每项保存实际 Auth revision 及必要状态，不以一个全目录 scopeCatalogRevision 代表所有名称。待同步脚本项记录真实本地来源状态，不伪造 Auth revision。人工政策绑定和技术校验版本继续独立保存。

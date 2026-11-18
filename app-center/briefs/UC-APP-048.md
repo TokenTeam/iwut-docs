@@ -54,6 +54,18 @@
 - 编辑引用与送审 OCC 正确；恢复后换引用不改旧快照；空列表与16项边界明确。
 - 直接 API 调用也执行依赖检查；App Reviewer 可以读相关正文但无脚本权限不能决定，管理员不能借候选接口读待审正文。
 
+<a id="proposed-script-scope"></a>
+
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+应用版本的类型化 Scope 声明作为唯一写输入。脚本项在 required/optional 中声明稳定 Scope name、结构化 resourceId 和精确 versionId；App 核对权威 format/digest，并派生 scriptReferences、审核快照和反向依赖，客户端不再维护第二份可编辑脚本列表。具体 DTO 名由 API 实施确定。
+
+每个资源至多一个版本，仍最多 16 份脚本，总 Scope 最多 32。分类改变属于受审内容并受 OCC/冻结约束。optional 仍须合法候选、精确审核、同事务反向登记、批准前全部获批及拒绝级联。单个 Scope name 或相同摘要的用户同意不能替代本 versionId 审核/发布事实。
+
+运行时 optional 可不选，未同意不使整个应用授权失败。执行清单取受审声明与凭据允许内容交集，不能改写原声明或用个人下载证明应用授权。
+
 ## 业务规则（UC-APP-048 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-048-manage-application-script-dependencies.md#br-sdp-001 -->
@@ -172,17 +184,17 @@ Proto 不直接复用 Domain struct，也不把生成 message 传入 Domain。�
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
-- `UC-APP-044`（use-cases/UC-APP-044-decide-script-version-review.md）：目标与输入、验收与失败
-- `UC-APP-045`（use-cases/UC-APP-045-query-script-management-and-reviews.md）：目标与查询、验收
+- `UC-APP-044`（use-cases/UC-APP-044-decide-script-version-review.md）：目标与输入、验收与失败、脚本 Scope 与内容授权待审增量
+- `UC-APP-045`（use-cases/UC-APP-045-query-script-management-and-reviews.md）：目标与查询、验收、脚本 Scope 与内容授权待审增量
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、协议演进、考虑过的替代方案、结果、关联文档
-- `ADR-008`（adr/ADR-008-script-dependency-transactions-and-cascade.md）：背景、替代方案与后果
+- `ADR-008`（adr/ADR-008-script-dependency-transactions-and-cascade.md）：背景、替代方案与后果、脚本 Scope 与内容授权待审增量
 
 ## 溯源
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 62 | `b525385463a4` |
-| `use-cases/UC-APP-044-decide-script-version-review.md` | 35 | `720c59eb37aa` |
-| `use-cases/UC-APP-045-query-script-management-and-reviews.md` | 42 | `deb5f31b4fbd` |
+| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 75 | `a4d397f5f7de` |
+| `use-cases/UC-APP-044-decide-script-version-review.md` | 46 | `7233a03d713e` |
+| `use-cases/UC-APP-045-query-script-management-and-reviews.md` | 53 | `aa099df6bbf7` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
-| `adr/ADR-008-script-dependency-transactions-and-cascade.md` | 27 | `f86c4e6d9c1d` |
+| `adr/ADR-008-script-dependency-transactions-and-cascade.md` | 40 | `04e601aff70d` |

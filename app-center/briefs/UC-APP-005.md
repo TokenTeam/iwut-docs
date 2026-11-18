@@ -515,6 +515,14 @@ Version 和 Profile 各覆盖：A 下成功提交→发布 B→A attempt 仍按 
 
 初始化与协议测试只创建完整的新模型数据，覆盖缺绑定/坏定义/错版本的失败关闭、统一字段与严格解码；不编写旧数据升级、旧客户端、新旧形状双读或维护切换验收。以上仍为待实施验收设计，不是本轮已运行的业务测试。
 
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+批准前核对所有精确脚本声明的获批事实，包含 optional，并核对 UC053 的资源与内容登记确认。任一待审或拒绝不能批准应用，optional 不豁免依赖审核。未确认时保留 PENDING Review，返回可重试依赖未就绪；拒绝和资格自动拒绝仍沿原规则。
+
+批准 Scope 证据改为按项 name/revision。脚本的受审声明资格与运行可用性分别核对，未发布或暂停不因 sourceAvailable=false 自动阻断审核。用户在实际应用使用时同意所需内容，Reviewer 不代用户授权。
+
 ## 业务规则（UC-APP-005 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-005-decide-application-version-review.md#br-rev-010 -->
@@ -802,6 +810,18 @@ App Center 的 ScopeCatalog adapter 使用每进程 read-through cache：
 Scope 启用状态和兼容投影按 [UC-AUTH-001 / BR-SCP-004](../../auth-center/use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md#br-scp-004) 执行：App 继续消费 requestable，Auth 自己在 OAuth 运行阶段检查当前 enabled。缓存仍可能在 TTL 内使管理操作按旧目录通过；这些结果不保证后续 OAuth 可用，也不阻止 Auth 排除已停用 scope。App 不新增独立 runtimeEnabled 状态或同步修改已批准 snapshot。
 
 因此短暂缓存不构成实际用户授权依据。
+
+#### 脚本 Scope 与内容授权待审增量
+
+本节为 PROPOSED，替代范围是完整目录快照、全目录 revision 审计及全量缓存依赖。Auth 提供方见 [UC001 增量](../../auth-center/use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read)，App 来源和内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+ScopeCatalog 按精确名称批读，每批最多 32 个名称，成功结果覆盖每个请求项且在同一次 Auth snapshot 中读取，每项有独立 revision。目录总容量解除 32 项限制，单应用总 Scope 32、批预算 32、脚本引用 16 分别执行。故障整批失败，不能截断完整目录、把错误当缺项或自动加入额外名称。
+
+校验证据采用逐项 scopeValidation，保存本次 name/revision 及必要状态，不能取不同项最大 revision 冒充目录版本。创建、编辑、提交、批准和发布的接口/审计统一转为逐项证据，旧全目录字段不作为新契约的兼容分支。
+
+缓存按名称及单项 revision 保存并沿用 TTL，有限容量与淘汰防止目录增长形成无限缓存。singleflight 合并同项/相同请求，冷项不触发全目录加载。缺项和停用不得永久缓存，同项 revision 回退或相同 revision 异内容失败关闭。自身来源 ACK 后使对应缓存失效，需要当前来源确认的操作重读并核对该来源版本。
+
+允许待审精确脚本的声明准备、Auth 平台停用和运行内容授权分别按 UC053 核对。App 缓存不作为用户授权证明。来源通过本地事务待办与内部 native gRPC 同步，RESOURCE_STATE 与 CONTENT_REGISTRATION 的版本、操作及确认分别按聚合处理；来源请求不携带 Auth expectedRevision，Auth 只合并 App-owned 字段。管理员仍用单项 expectedRevision，平台停用不能被来源回写覆盖。
 
 ### ADR-004：MongoDB 事务与 Schema 管理（`ACCEPTED`）
 
@@ -1250,9 +1270,9 @@ token 不携带 permission。提供方先用未验签的 `iss + kid` 只做本�
 - `UC-APP-005`（use-cases/UC-APP-005-decide-application-version-review.md）：旧实现观察、数据模型变化/v3 正式人工检查定义、数据模型变化/初始正式策略、策略正式发布与运维读回/主体与必要输入、策略正式发布与运维读回/原子切换与提交栅栏、策略正式发布与运维读回/最小恢复与读回、策略正式发布与运维读回/设计验收与真实联合证据、后续用例、新模型初始化与运行门禁/初始数据与约束、新模型初始化与运行门禁/独立实时门禁、新模型初始化与运行门禁/新语义设计验收、初始化说明、变更记录
 - `UC-APP-025`（use-cases/UC-APP-025-coordinate-account-owner-exit.md）：目标与范围、主流程与 API、数据与验收、交付依赖
 - `UC-APP-016`（use-cases/UC-APP-016-decide-application-profile-revision-review.md）：修订范围与审核状态、目标与边界、参与者与输入、成功结果、主流程、失败结果、领域模型影响、初始化与实时门禁、验收场景、后续方向、实现依赖与交付边界、API 实现契约、变更记录
-- `UC-APP-004`（use-cases/UC-APP-004-submit-application-version-review.md）：修订范围与审核状态、目标与范围、提交结果、旧实现观察、输入与身份、主流程、异常流程、策略绑定与提交并发、最小领域模型、用例端口、数据模型、API 草图、测试与验收、后续用例、迁移说明、变更记录
-- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收
-- `UC-APP-002`（use-cases/UC-APP-002-create-application-version.md）：目标与范围、当前 ApplicationVersion、旧实现观察、输入与身份、主流程、异常流程、最小领域模型、用例端口、数据模型、对 Application 持久化模型的影响、API 草图、测试与验收、后续接口工作、迁移说明、变更记录
+- `UC-APP-004`（use-cases/UC-APP-004-submit-application-version-review.md）：修订范围与审核状态、目标与范围、提交结果、旧实现观察、输入与身份、主流程、异常流程、策略绑定与提交并发、最小领域模型、用例端口、数据模型、API 草图、测试与验收、后续用例、迁移说明、变更记录、脚本 Scope 与内容授权待审增量
+- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收、脚本 Scope 与内容授权待审增量
+- `UC-APP-002`（use-cases/UC-APP-002-create-application-version.md）：目标与范围、当前 ApplicationVersion、旧实现观察、输入与身份、主流程、异常流程、最小领域模型、用例端口、数据模型、对 Application 持久化模型的影响、API 草图、测试与验收、后续接口工作、迁移说明、变更记录、脚本 Scope 与内容授权待审增量
 - `ADR-001`（adr/ADR-001-scope-catalog-cache.md）：背景、决定、为什么现在不上 RabbitMQ、未来何时引入事件、结果、参考
 - `ADR-004`（adr/ADR-004-mongodb-transactions-and-schema-management.md）：背景、决定、Schema 与索引、测试环境、考虑过的替代方案、结果、关联文档
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、考虑过的替代方案、结果、关联文档
@@ -1266,13 +1286,13 @@ token 不携带 permission。提供方先用未验签的 `iss + kid` 只做本�
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-005-decide-application-version-review.md` | 674 | `131e80144bc5` |
+| `use-cases/UC-APP-005-decide-application-version-review.md` | 685 | `984d5fcf2c2d` |
 | `use-cases/UC-APP-025-coordinate-account-owner-exit.md` | 69 | `830ba8fcb45d` |
 | `use-cases/UC-APP-016-decide-application-profile-revision-review.md` | 355 | `3accba97b741` |
-| `use-cases/UC-APP-004-submit-application-version-review.md` | 545 | `68a3d36062f4` |
-| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 62 | `b525385463a4` |
-| `use-cases/UC-APP-002-create-application-version.md` | 482 | `36cd857b840a` |
-| `adr/ADR-001-scope-catalog-cache.md` | 114 | `bfe9459ac5d6` |
+| `use-cases/UC-APP-004-submit-application-version-review.md` | 556 | `d19aaf1d2d78` |
+| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 75 | `a4d397f5f7de` |
+| `use-cases/UC-APP-002-create-application-version.md` | 495 | `f17d821703db` |
+| `adr/ADR-001-scope-catalog-cache.md` | 129 | `49015ece4b7e` |
 | `adr/ADR-004-mongodb-transactions-and-schema-management.md` | 95 | `e5b3c28706bc` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |

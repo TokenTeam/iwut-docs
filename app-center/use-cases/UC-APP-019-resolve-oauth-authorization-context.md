@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与范围
 
 向 Auth 提供稳定 OAuth client 元数据、confidential secret 验证、用户登录前可验证的当前运行配置，以及特定用户的授权资格快照。当前实现以 TEST 为基础，[UC-APP-020 / BR-OAC-012](UC-APP-020-manage-stable-publication-slot.md#br-oac-012) 在同一接口上增加 STABLE，[UC-APP-021 / BR-OAC-013](UC-APP-021-manage-grey-rollout.md#br-oac-013) 增加 GREY 和服务端 cohort 复算。Auth 不依赖客户端上报的 redirect URI、scope、Version、批准状态或 Grey 命中结果；App Center 不签发用户 token。
@@ -91,3 +93,14 @@ GetApplicationPublishedRedirects 仅向授权 Auth 服务返回单个应用当�
 - 2026-09-30：明确 Version 审核与三个发布槽位解耦；TEST 仍要求已审核 Version、当前已批准公开资料和 Tester 资格，运行 tuple 纳入 profileRevisionId 并删除技术名 fallback。
 - 2026-10-03：接受 UC019；确认 Auth→App 使用 App Center 本地 caller registry、固定 audience、短时 service JWS 与五个方法级权限，并开始 provider 实现。
 - 2026-10-03：完成 App Center TEST 范围 provider 实现与完整 cross-service 验收。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+Auth provider 从同一次 App snapshot 返回完整类型化受审声明及精确内容绑定，包括 scopeName、resourceId、versionId、contentFormat/digest、required/optional 和资源/内容同步状态。输入声明来自批准快照，不从 head、标签或客户端摘要拼装。
+
+required 脚本保留资格和就绪门禁，optional 未同意或正常不可用不使其它必需授权失败；provider 区分已知不可用和关系损坏，后者失败关闭。Auth 负责实际请求、同意和凭据 ceiling，App 不签发用户 token。授权、兑换及访问重核内容绑定与运行 tuple，旧 token/refresh 不随 grant 新增内容扩大。
+
+个人独立下载不产生应用同意。专用内容能力的资源/宿主消费、Session 四接口和未完成 Host consent/Bridge 边界见 UC053。sector 回调并集不承担内容授权。

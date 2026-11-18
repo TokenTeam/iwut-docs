@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与范围
 
 > App Center 根据可信的可选用户身份、宿主实际 RPC API major 与 capabilities，在一个 Application 的 Test、Grey、Stable 运行配置中解析唯一启动目标；显式 Tester 优先使用兼容 Test，已登录用户随后按服务端 Grey cohort 选择，其他情况使用兼容 Stable。
@@ -307,3 +309,12 @@ Cache-Control: private, no-store
 
 - 2026-10-04：设计接受；进入 brief 生成与后端实现。
 - 2026-10-04：建立 UC-APP-023 提案；统一 Test/Grey/Stable 单 Application 解析，并固定可选可信身份、能力回退、损坏状态失败关闭及 Catalog 复用边界。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+统一解析按原渠道、Tester、cohort 和能力规则选择版本，再按 UC053 区分 required/optional 脚本就绪。optional 未同意或正常不可用只影响功能，不触发换版或删改受审声明。声明损坏仍失败关闭。
+
+运行 descriptor 不替代内容凭据；受信执行端只能使用实际获准内容，并核验实际正文字节指纹。

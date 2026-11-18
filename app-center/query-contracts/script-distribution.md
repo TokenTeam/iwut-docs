@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`。2026-11-07 用户接受，2026-11-08 落实。
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 定位与权威
 
 本文定义 [UC047](../use-cases/UC-APP-047-resolve-application-script-content.md) 四个查询的投影、分页和组合语义。资格及固定依赖以 BR-SCR-019–022 为唯一权威；HTTP/RPC、错误、文本与传输预算见该 UC 的正式分发接口及后续章节。查询不写访问事实、业务 revision 或审计，不构成运行租约。
@@ -54,3 +56,12 @@ scripts 的精确来源、0..16上限、明确空列表及规范排序以 [BR-SC
 [UC047 稳定映射](../use-cases/UC-APP-047-resolve-application-script-content.md#既有入口的稳定映射)固定各入口的业务不可用、损坏及故障分类。UC012/023 保留原运行资格和能力分支；UC024 独立验证 Stable 基线并消费最终目标；UC038 保留本人的参与事实，增加 SCRIPT_DEPENDENCY_UNAVAILABLE 卡片状态；UC019 两个运行查询复核 gate，sector 回调查询不承担运行授权。
 
 脚本 gate 不省略固定依赖、不替换版本、不把存储失败伪装成无候选、不返回部分“可运行”结果。对应管理/审核历史继续按各自权限读取。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 PROPOSED，与 [UC047 增量](../use-cases/UC-APP-047-resolve-application-script-content.md#proposed-script-scope)和 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)一并审核。独立推荐和普通登录用户正文获取保留现行发布/资源 gate 条件，响应不产生对第三方应用的同意。
+
+应用相关描述符保留完整受审声明及每项 required/optional 分类、精确版本和权威内容指纹。scriptReferences 由类型化 Scope 声明派生，不再接受客户端另一份独立输入。运行时从完整声明中核对实际凭据获准的内容子集，optional 未选择或正常不可用时只影响对应功能；缺失审核事实或关系损坏仍失败关闭。
+
+面向受信执行端的内容描述符按共享待审契约携带 scopeName、resourceId、versionId、contentFormat、digest、byteLength，并绑定实际应用运行上下文及凭据上限。manifest、个人下载和普通 Session 均不能代替应用内容能力。原 Session 四方法不自动切换为 Bearer，新执行保护边界及 Host consent/Bridge 依赖按 UC053 和共享契约确认。

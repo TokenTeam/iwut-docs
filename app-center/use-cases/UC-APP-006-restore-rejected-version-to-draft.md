@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与范围
 
 > developerStatus 为 `APPROVED` 的当前应用管理员，以自己读取到的 Version revision 为前提，把最新一次被拒绝的 ApplicationVersion 显式恢复为可编辑 DRAFT，并留下不可覆盖的恢复审计。
@@ -416,3 +418,10 @@ UC-APP-007：将 APPROVED ApplicationVersion 放入 test 发布槽位
 - 2026-09-21：完成设计检查；确认本用例只依赖已有可信 DeveloperIdentity 和 App
   Center 本地事务边界，不依赖在线 Auth、Scope Catalog、URL 预检或审核策略，设计进入
   `ACCEPTED`。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+恢复草稿保留被拒 attempt 的类型化 Scope 声明、required/optional 分类及派生精确引用。后续编辑和重新送审重核声明，不能重写历史快照、反向依赖或内容同意；不恢复客户端独立脚本输入。

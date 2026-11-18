@@ -48,6 +48,16 @@ Create 输入为 resourceId、versionLabel、contentFormat、contentText。Repla
 - 两个编辑及编辑与提交竞争，最多一个消费指定 revision；失败无部分内容更新。
 - 非本人目标与不存在目标统一 NotFound。资格失效或退出栅栏禁止写入。已 SUBMITTED/APPROVED/REJECTED 的版本禁止改稿，历史标签禁止复用。
 
+<a id="proposed-script-scope"></a>
+
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+原文字节 SHA-256 与 contentFormat 定义内容身份，文本受理继续沿本 UC，不解析脚本或推断授权。相同资源/格式/正文的新 versionId 可复用有效同意，但仍须本版本自身审核和发布事实。
+
+草稿内容不登记 Auth，也不让用户提前授权。首次获批时按 UC044 产生 CONTENT_REGISTRATION。未来 Lua 属不同格式身份，不能按相同文本跨格式复用同意。
+
 ## 业务规则（UC-APP-042 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-042-manage-script-version-draft.md#br-scr-004 -->
@@ -127,13 +137,13 @@ Proto 不直接复用 Domain struct，也不把生成 message 传入 Domain。�
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
-- `UC-APP-041`（use-cases/UC-APP-041-manage-script-resource.md）：目标与范围、参与者与操作、失败与验收
+- `UC-APP-041`（use-cases/UC-APP-041-manage-script-resource.md）：目标与范围、参与者与操作、失败与验收、脚本 Scope 与内容授权待审增量
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、协议演进、考虑过的替代方案、结果、关联文档
 
 ## 溯源
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-042-manage-script-version-draft.md` | 38 | `7e9b905d0081` |
-| `use-cases/UC-APP-041-manage-script-resource.md` | 42 | `260106d12ddb` |
+| `use-cases/UC-APP-042-manage-script-version-draft.md` | 49 | `95d2d1478e1a` |
+| `use-cases/UC-APP-041-manage-script-resource.md` | 53 | `7ef96f7dcd42` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |

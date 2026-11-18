@@ -1,8 +1,20 @@
 {
   "uc": "UC-APP-045",
-  "note": "Expose owner-scoped script and review reads, plus reviewer, publication and distribution views. Filter private drafts before paging, and verify consistent details and redaction for each caller scope.",
-  "uc_sections": ["目标与查询", "验收"],
+  "note": "Includes a PROPOSED 2026-11-18 amendment. Whole-design acceptance is required before implementing that amendment. Expose owner-scoped script and review reads, plus reviewer, publication and distribution views. Filter private drafts before paging, and verify consistent details and redaction for each caller scope.",
+  "uc_sections": [
+    "目标与查询",
+    "验收",
+    "脚本 Scope 与内容授权待审增量"
+  ],
   "include_own_brs": true,
   "include_external_brs": true,
-  "adr_sections": {"ADR-006": ["决定", "子模块与构建"], "ADR-008": ["决定"]}
+  "adr_sections": {
+    "ADR-006": [
+      "决定",
+      "子模块与构建"
+    ],
+    "ADR-008": [
+      "决定"
+    ]
+  }
 }

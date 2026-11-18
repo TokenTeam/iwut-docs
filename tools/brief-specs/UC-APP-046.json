@@ -1,9 +1,10 @@
 {
   "uc": "UC-APP-046",
-  "note": "Implement the accepted single release head, permanent exact-version publication facts, resource distribution availability gate and role-separated publication commands. Preserve immutable approvals, OCC, no-op semantics, durable audit and the shared publication/availability write fence. Application runtime consumers remain in UC047.",
+  "note": "Includes a PROPOSED 2026-11-18 amendment. Whole-design acceptance is required before implementing that amendment. Implement the accepted single release head, permanent exact-version publication facts, resource distribution availability gate and role-separated publication commands. Preserve immutable approvals, OCC, no-op semantics, durable audit and the shared publication/availability write fence. Application runtime consumers remain in UC047.",
   "uc_sections": [
     "目标与发布模型",
-    "验收"
+    "验收",
+    "脚本 Scope 与内容授权待审增量"
   ],
   "include_own_brs": true,
   "include_external_brs": true,

@@ -415,6 +415,14 @@ API 测试：
 
 既有 UC-APP-007 实现需要在稳定 registration 落地时加入非空 redirect 对应 identity/credential 的存在性检查及竞争测试；在此之前其原有发布能力仍有效，但不覆盖 OAuth 扩展。旧 Application.betaVersion、Version.status=TEST 或内嵌 tester 数组不迁移。
 
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+首次设置/替换槽位复核所有已声明脚本（含 optional）的本版本批准、曾发布资格、资源 gate 和 UC053 资源/内容确认。校验失败原事务回滚，用户是否同意 optional 不豁免发布者应履行的精确审核前置。
+
+外部 Scope 预检按所需名称批读，历史审计保存单项校验证据集合，替换全目录 revision。事务末端继续通过原资源 gate fence 排序。
+
 ## 业务规则（UC-APP-007 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-007-place-approved-version-in-test-slot.md#br-pub-001 -->
@@ -682,6 +690,18 @@ App Center 的 ScopeCatalog adapter 使用每进程 read-through cache：
 Scope 启用状态和兼容投影按 [UC-AUTH-001 / BR-SCP-004](../../auth-center/use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md#br-scp-004) 执行：App 继续消费 requestable，Auth 自己在 OAuth 运行阶段检查当前 enabled。缓存仍可能在 TTL 内使管理操作按旧目录通过；这些结果不保证后续 OAuth 可用，也不阻止 Auth 排除已停用 scope。App 不新增独立 runtimeEnabled 状态或同步修改已批准 snapshot。
 
 因此短暂缓存不构成实际用户授权依据。
+
+#### 脚本 Scope 与内容授权待审增量
+
+本节为 PROPOSED，替代范围是完整目录快照、全目录 revision 审计及全量缓存依赖。Auth 提供方见 [UC001 增量](../../auth-center/use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read)，App 来源和内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+ScopeCatalog 按精确名称批读，每批最多 32 个名称，成功结果覆盖每个请求项且在同一次 Auth snapshot 中读取，每项有独立 revision。目录总容量解除 32 项限制，单应用总 Scope 32、批预算 32、脚本引用 16 分别执行。故障整批失败，不能截断完整目录、把错误当缺项或自动加入额外名称。
+
+校验证据采用逐项 scopeValidation，保存本次 name/revision 及必要状态，不能取不同项最大 revision 冒充目录版本。创建、编辑、提交、批准和发布的接口/审计统一转为逐项证据，旧全目录字段不作为新契约的兼容分支。
+
+缓存按名称及单项 revision 保存并沿用 TTL，有限容量与淘汰防止目录增长形成无限缓存。singleflight 合并同项/相同请求，冷项不触发全目录加载。缺项和停用不得永久缓存，同项 revision 回退或相同 revision 异内容失败关闭。自身来源 ACK 后使对应缓存失效，需要当前来源确认的操作重读并核对该来源版本。
+
+允许待审精确脚本的声明准备、Auth 平台停用和运行内容授权分别按 UC053 核对。App 缓存不作为用户授权证明。来源通过本地事务待办与内部 native gRPC 同步，RESOURCE_STATE 与 CONTENT_REGISTRATION 的版本、操作及确认分别按聚合处理；来源请求不携带 Auth expectedRevision，Auth 只合并 App-owned 字段。管理员仍用单项 expectedRevision，平台停用不能被来源回写覆盖。
 
 ### ADR-002：ApplicationPublication 按 RPC API major 分区（`ACCEPTED`）
 
@@ -1004,9 +1024,9 @@ token 不携带 permission。提供方先用未验签的 `iss + kid` 只做本�
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-APP-007`（use-cases/UC-APP-007-place-approved-version-in-test-slot.md）：旧实现观察、数据模型/application_publications、数据模型/application_publication_history、后续用例、UC047 发布与运行联合门禁、变更记录
-- `UC-APP-004`（use-cases/UC-APP-004-submit-application-version-review.md）：修订范围与审核状态、目标与范围、提交结果、旧实现观察、输入与身份、主流程、异常流程、策略绑定与提交并发、最小领域模型、用例端口、数据模型、API 草图、测试与验收、后续用例、迁移说明、变更记录
-- `UC-APP-005`（use-cases/UC-APP-005-decide-application-version-review.md）：修订范围与审核状态、目标与范围、参与者、决定结果、旧实现观察、输入、主流程、异常流程、最小领域行为、用例端口、数据模型变化、策略正式发布与运维读回、API 草图、测试与验收、已确认的实现边界、后续用例、新模型初始化与运行门禁、初始化说明、变更记录
-- `UC-APP-047`（use-cases/UC-APP-047-resolve-application-script-content.md）：目标与范围、正式分发接口、内容与传输预算、事实一致性与写入排序、既有入口的稳定映射、新接口错误、验收
+- `UC-APP-004`（use-cases/UC-APP-004-submit-application-version-review.md）：修订范围与审核状态、目标与范围、提交结果、旧实现观察、输入与身份、主流程、异常流程、策略绑定与提交并发、最小领域模型、用例端口、数据模型、API 草图、测试与验收、后续用例、迁移说明、变更记录、脚本 Scope 与内容授权待审增量
+- `UC-APP-005`（use-cases/UC-APP-005-decide-application-version-review.md）：修订范围与审核状态、目标与范围、参与者、决定结果、旧实现观察、输入、主流程、异常流程、最小领域行为、用例端口、数据模型变化、策略正式发布与运维读回、API 草图、测试与验收、已确认的实现边界、后续用例、新模型初始化与运行门禁、初始化说明、变更记录、脚本 Scope 与内容授权待审增量
+- `UC-APP-047`（use-cases/UC-APP-047-resolve-application-script-content.md）：目标与范围、正式分发接口、内容与传输预算、事实一致性与写入排序、既有入口的稳定映射、新接口错误、验收、脚本 Scope 与内容授权待审增量
 - `ADR-001`（adr/ADR-001-scope-catalog-cache.md）：背景、决定、为什么现在不上 RabbitMQ、未来何时引入事件、结果、参考
 - `ADR-002`（adr/ADR-002-partition-publication-by-rpc-api-major.md）：背景、为什么不使用 platform/target、考虑过的替代方案、结果、关联用例、变更记录
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、考虑过的替代方案、结果、关联文档
@@ -1019,11 +1039,11 @@ token 不携带 permission。提供方先用未验签的 `iss + kid` 只做本�
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-007-place-approved-version-in-test-slot.md` | 572 | `2ebe99f6dfff` |
-| `use-cases/UC-APP-004-submit-application-version-review.md` | 545 | `68a3d36062f4` |
-| `use-cases/UC-APP-005-decide-application-version-review.md` | 674 | `131e80144bc5` |
-| `use-cases/UC-APP-047-resolve-application-script-content.md` | 112 | `eb7fc45df935` |
-| `adr/ADR-001-scope-catalog-cache.md` | 114 | `bfe9459ac5d6` |
+| `use-cases/UC-APP-007-place-approved-version-in-test-slot.md` | 583 | `a69ff0b1233b` |
+| `use-cases/UC-APP-004-submit-application-version-review.md` | 556 | `d19aaf1d2d78` |
+| `use-cases/UC-APP-005-decide-application-version-review.md` | 685 | `984d5fcf2c2d` |
+| `use-cases/UC-APP-047-resolve-application-script-content.md` | 125 | `7057ee30cce7` |
+| `adr/ADR-001-scope-catalog-cache.md` | 129 | `49015ece4b7e` |
 | `adr/ADR-002-partition-publication-by-rpc-api-major.md` | 84 | `ce434a38d0d1` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |

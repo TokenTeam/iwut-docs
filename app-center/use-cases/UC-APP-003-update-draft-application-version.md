@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与范围
 
 > developerStatus 为 `APPROVED` 的当前应用管理员，以自己读取到的 revision 为前提，完整替换一个 DRAFT ApplicationVersion 的可编辑内容。
@@ -380,3 +382,12 @@ UC-APP-004：提交 ApplicationVersion 审核
 - 2026-09-15：UC-APP-006 明确 REJECTED 不能直接编辑，必须先显式恢复为 DRAFT。
 - 2026-09-27：oauthRedirects 加入完整替换内容并复用 BR-VER-018。
 - 2026-09-27：oauthRedirects 改为 Version 依附的 pkce/confidential 双数组配置。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+完整替换同一次 required/optional 类型化 Scope 声明，脚本项带结构化资源及精确 versionId，由服务校验并派生 scriptReferences 和内容指纹。普通 Scope 与脚本项共同消费同一个 Version/OAuth 配置 revision；不接受另一份独立可编辑脚本列表。
+
+分类或脚本版本改变属于受审内容。ScopeCatalog 对本次所需名称批读，不因其它名称更新产生草稿 OCC 冲突。暂停、未发布或来源待同步不禁止本地合法脚本声明的准备，执行门禁另按 UC053。

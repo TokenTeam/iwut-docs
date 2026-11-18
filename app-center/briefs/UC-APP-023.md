@@ -273,6 +273,14 @@ Cache-Control: private, no-store
 - Application disable/suspension 尚未建模，不阻塞当前 UC；该能力建立后必须在统一 resolver 的共同资格入口扩展。
 - 本 UC 接受后再生成实现 brief、切换 App Center 工作包和实现 API/服务；普通列表/详情另建后续 UC。
 
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+统一解析按原渠道、Tester、cohort 和能力规则选择版本，再按 UC053 区分 required/optional 脚本就绪。optional 未同意或正常不可用只影响功能，不触发换版或删改受审声明。声明损坏仍失败关闭。
+
+运行 descriptor 不替代内容凭据；受信执行端只能使用实际获准内容，并核验实际正文字节指纹。
+
 ## 业务规则（UC-APP-023 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-023-resolve-unified-launch-target.md#br-run-011 -->
@@ -675,9 +683,9 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-APP-023`（use-cases/UC-APP-023-resolve-unified-launch-target.md）：后续设计顺序、UC047 发布与运行联合门禁、变更记录
-- `UC-APP-021`（use-cases/UC-APP-021-manage-grey-rollout.md）：目标与范围、已确认的设计选择、输入与身份、建立、调整或替换主流程、清空主流程、确定性分桶、异常流程、最小领域模型变化、API 草图、验收场景、依赖与实现边界、后续设计顺序、UC047 发布与运行联合门禁、变更记录
-- `UC-APP-012`（use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md）：目标与范围、业务边界、输入与身份、主流程、异常流程、最小查询模型、用例端口、API 草图、测试与验收、实现依赖与交付边界、后续用例、UC047 发布与运行联合门禁、变更记录
-- `UC-APP-047`（use-cases/UC-APP-047-resolve-application-script-content.md）：目标与范围、正式分发接口、内容与传输预算、事实一致性与写入排序、既有入口的稳定映射、新接口错误、验收
+- `UC-APP-021`（use-cases/UC-APP-021-manage-grey-rollout.md）：目标与范围、已确认的设计选择、输入与身份、建立、调整或替换主流程、清空主流程、确定性分桶、异常流程、最小领域模型变化、API 草图、验收场景、依赖与实现边界、后续设计顺序、UC047 发布与运行联合门禁、变更记录、脚本 Scope 与内容授权待审增量
+- `UC-APP-012`（use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md）：目标与范围、业务边界、输入与身份、主流程、异常流程、最小查询模型、用例端口、API 草图、测试与验收、实现依赖与交付边界、后续用例、UC047 发布与运行联合门禁、变更记录、脚本 Scope 与内容授权待审增量
+- `UC-APP-047`（use-cases/UC-APP-047-resolve-application-script-content.md）：目标与范围、正式分发接口、内容与传输预算、事实一致性与写入排序、既有入口的稳定映射、新接口错误、验收、脚本 Scope 与内容授权待审增量
 - `ADR-003`（adr/ADR-003-go-package-and-dependency-boundaries.md）：背景、考虑过的替代方案、结果、关联文档
 - `ADR-004`（adr/ADR-004-mongodb-transactions-and-schema-management.md）：背景、Schema 与索引、政策发布回执与恢复、考虑过的替代方案、结果、关联文档
 - `ADR-005`（adr/ADR-005-domain-errors-and-transport-mapping.md）：背景、考虑过的替代方案、结果、关联文档
@@ -689,10 +697,10 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-023-resolve-unified-launch-target.md` | 309 | `6a9f66b9a639` |
-| `use-cases/UC-APP-021-manage-grey-rollout.md` | 356 | `2797477b11db` |
-| `use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md` | 407 | `d5101bb5e28d` |
-| `use-cases/UC-APP-047-resolve-application-script-content.md` | 112 | `eb7fc45df935` |
+| `use-cases/UC-APP-023-resolve-unified-launch-target.md` | 320 | `c8d3c5719be4` |
+| `use-cases/UC-APP-021-manage-grey-rollout.md` | 367 | `c1c1bcb3e486` |
+| `use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md` | 418 | `8c7ce6f32184` |
+| `use-cases/UC-APP-047-resolve-application-script-content.md` | 125 | `7057ee30cce7` |
 | `adr/ADR-003-go-package-and-dependency-boundaries.md` | 116 | `b527b510a412` |
 | `adr/ADR-004-mongodb-transactions-and-schema-management.md` | 95 | `e5b3c28706bc` |
 | `adr/ADR-005-domain-errors-and-transport-mapping.md` | 86 | `e41140b4e0bc` |

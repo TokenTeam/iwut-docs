@@ -309,6 +309,12 @@ ApplicationVersion 与其 OAuth 配置共用 revision 和审核生命周期。�
 
 本用例不生成新的领域状态，不需要跨服务写协调。若实现发现必须调用 Auth 才能判断读取权，说明授权边界偏离 UC029 的当前管理员模型，应先返回设计层修正，不能在 adapter 中隐式扩权。
 
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+版本详情显示唯一类型化声明、required/optional 和派生精确引用。历史声明不随当前 head、grant 或同步状态变化，查询中的 scriptReferences 保持派生只读；内容披露沿 UC045/048。
+
 ## 业务规则（UC-APP-034 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-034-query-owned-application-versions.md#br-ver-019 -->
@@ -689,7 +695,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-APP-034`（use-cases/UC-APP-034-query-owned-application-versions.md）：变更记录
-- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收
+- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收、脚本 Scope 与内容授权待审增量
 - `ADR-003`（adr/ADR-003-go-package-and-dependency-boundaries.md）：背景、考虑过的替代方案、结果、关联文档
 - `ADR-004`（adr/ADR-004-mongodb-transactions-and-schema-management.md）：背景、政策发布回执与恢复、考虑过的替代方案、结果、关联文档
 - `ADR-005`（adr/ADR-005-domain-errors-and-transport-mapping.md）：背景、考虑过的替代方案、结果、关联文档
@@ -701,8 +707,8 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-034-query-owned-application-versions.md` | 320 | `20c8aed52453` |
-| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 62 | `b525385463a4` |
+| `use-cases/UC-APP-034-query-owned-application-versions.md` | 329 | `80ab012aa190` |
+| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 75 | `a4d397f5f7de` |
 | `adr/ADR-003-go-package-and-dependency-boundaries.md` | 116 | `b527b510a412` |
 | `adr/ADR-004-mongodb-transactions-and-schema-management.md` | 95 | `e5b3c28706bc` |
 | `adr/ADR-005-domain-errors-and-transport-mapping.md` | 86 | `e41140b4e0bc` |

@@ -53,6 +53,16 @@
 - 两个相同 revision 的不同元数据更新最多一项成功；更新不改变已提交版本及摘要。
 - 验证 Auth 的真实 Developer 签发与资格变更、跨作者隐藏、账号退出竞争，以及旧维护权限无法通过作者鉴权。
 
+<a id="proposed-script-scope"></a>
+
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+仅创建资源或保存私有草稿不登记 Auth Scope。首次版本送审在同一事务产生 RESOURCE_STATE；已有来源的资源名称/用途变化同时保存完整目标、sourceRevision 和持久待办，业务 OCC 与来源版本独立。
+
+稳定 Scope 与结构化资源绑定由服务生成，App 只写来源字段，不能覆盖 Auth 平台停用。名称/说明改变本身不改变同内容的用户同意。
+
 ## 业务规则（UC-APP-041 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-041-manage-script-resource.md#br-scr-001 -->
@@ -232,7 +242,7 @@ UC-APP-005 审核决定命令遵循同一映射规则：
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-APP-025`（use-cases/UC-APP-025-coordinate-account-owner-exit.md）：目标与范围、主流程与 API、数据与验收、交付依赖
-- `UC-APP-045`（use-cases/UC-APP-045-query-script-management-and-reviews.md）：目标与查询、验收
+- `UC-APP-045`（use-cases/UC-APP-045-query-script-management-and-reviews.md）：目标与查询、验收、脚本 Scope 与内容授权待审增量
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、协议演进、考虑过的替代方案、结果、关联文档
 - `platform/contracts/app-center-api-routing.md`（docs 根级共享文档）：目的与范围、gRPC-Web 终止、关联文档
 - `platform/contracts/trusted-identity-v1.md`（docs 根级共享文档）：目的与范围、JOSE Header、Claims、时间与有效期、密钥与轮换、Gateway 义务、旧未签名 JSON Header 不兼容的原因、关联文档、账号终止与资格退出
@@ -241,9 +251,9 @@ UC-APP-005 审核决定命令遵循同一映射规则：
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-041-manage-script-resource.md` | 42 | `260106d12ddb` |
+| `use-cases/UC-APP-041-manage-script-resource.md` | 53 | `7ef96f7dcd42` |
 | `use-cases/UC-APP-025-coordinate-account-owner-exit.md` | 69 | `830ba8fcb45d` |
-| `use-cases/UC-APP-045-query-script-management-and-reviews.md` | 42 | `deb5f31b4fbd` |
+| `use-cases/UC-APP-045-query-script-management-and-reviews.md` | 53 | `aa099df6bbf7` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

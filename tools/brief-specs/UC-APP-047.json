@@ -1,6 +1,6 @@
 {
   "uc": "UC-APP-047",
-  "note": "Implement accepted independent ACTIVE USER script distribution, exact approved application manifests/content and atomic publication/runtime dependency gates. Preserve eligibility/capability branches, no script-induced version fallback, original error/hiding semantics, pure Test cards, immutable bytes and permanent publication proofs. No compatibility, runner or offline cache design.",
+  "note": "Includes a PROPOSED 2026-11-18 amendment. Whole-design acceptance is required before implementing that amendment. Implement accepted independent ACTIVE USER script distribution, exact approved application manifests/content and atomic publication/runtime dependency gates. Preserve eligibility/capability branches, no script-induced version fallback, original error/hiding semantics, pure Test cards, immutable bytes and permanent publication proofs. No compatibility, runner or offline cache design.",
   "uc_sections": [
     "目标与范围",
     "正式分发接口",
@@ -8,7 +8,8 @@
     "事实一致性与写入排序",
     "既有入口的稳定映射",
     "新接口错误",
-    "验收"
+    "验收",
+    "脚本 Scope 与内容授权待审增量"
   ],
   "include_own_brs": true,
   "include_external_brs": true,
@@ -28,7 +29,8 @@
       "独立推荐列表",
       "应用 manifest",
       "单份精确内容",
-      "既有消费入口"
+      "既有消费入口",
+      "脚本 Scope 与内容授权待审增量"
     ]
   }
 }

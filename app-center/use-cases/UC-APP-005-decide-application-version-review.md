@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 修订范围与审核状态
 
 2026-11-04 用户已接受本次修订并要求开始更新。提交时固定政策、未上线不做旧模型/数据/接口兼容，均为当前实施依据；旧已交付基线和历史记录保留，本次接受不表示新增实现已完成。实施范围与依赖见[已接受提案](../design-notes/2026-11-03-submission-bound-review-policy-proposal.md)。
@@ -672,3 +674,12 @@ Version 和 Profile 各覆盖：A 下成功提交→发布 B→A attempt 仍按 
 - 2026-09-22：使用 caller-signed service JWS 调用 Auth；自动拒绝的 SYSTEM principal
   改为按 purpose 延迟解析并缓存，移除静态 System Auth ID 启动依赖。
 - 2026-09-27：增加 OAuth 回调复检和 `app-version-review-v2`；v1 仅保留用于解释历史决定。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+批准前核对所有精确脚本声明的获批事实，包含 optional，并核对 UC053 的资源与内容登记确认。任一待审或拒绝不能批准应用，optional 不豁免依赖审核。未确认时保留 PENDING Review，返回可重试依赖未就绪；拒绝和资格自动拒绝仍沿原规则。
+
+批准 Scope 证据改为按项 name/revision。脚本的受审声明资格与运行可用性分别核对，未发布或暂停不因 sourceAvailable=false 自动阻断审核。用户在实际应用使用时同意所需内容，Reviewer 不代用户授权。

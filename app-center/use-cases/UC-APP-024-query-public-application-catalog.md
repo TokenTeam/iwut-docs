@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与范围
 
 > 官方客户端使用实际宿主 RPC API major、capabilities 和可选可信用户身份，查询由 Stable 支撑的普通公开 Application 列表或单项详情；App Center 为每个结果组合当前公开 Profile、UC-APP-023 解析的唯一启动目标和当前 Application Filter，客户端随后使用本地用户信息执行 Filter。
@@ -342,3 +344,10 @@ Proto 可以复用 `app_center.v1.runtime_resolution.LaunchTargetDescriptor` 和
 
 - 2026-10-04：接受首版设计；确认 Stable-backed 普通候选、普通目录中 TEST 目标仍分发 Filter、ApplicationId keyset、整页不变量失败关闭和有界短页策略，进入 brief 与后端实现。
 - 2026-10-04：建立 UC-APP-024 提案；定义 Stable-backed 普通列表/详情、公开 Profile、UC023 唯一目标、Filter 分发、keyset 分页与批量快照边界。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+目录沿原 Stable 基线、最终目标和公开资料组合。required 脚本不可用按原隐藏规则处理；optional 正常不可用不隐藏整个应用，其功能取决于授权子集。精确声明损坏仍整次失败，不能伪造无脚本应用。

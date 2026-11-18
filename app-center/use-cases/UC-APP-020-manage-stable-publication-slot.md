@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与范围
 
 > developerStatus 为 `APPROVED` 的 Application 当前管理员，在一个明确的 rpcApiMajor 分区中设置、替换或清空 stable 发布槽位，使普通用户后续能够通过统一运行解析取得一个经过审核的默认启动目标。
@@ -355,3 +357,10 @@ Mongo migration 固定为 `0016_stable_publication`：
 
 - 2026-10-04：建立 UC-APP-020 提案；定义 stable set/replace/clear、EMPTY Publication、直接稳定发布和 STABLE OAuth channel 激活方向。
 - 2026-10-04：接受设计；固定 API/field presence、错误映射、0016 migration、STABLE provider 与完整验收边界，允许开始实现。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+Stable 设置/替换复用 UC007 待审增量，检查全部受审脚本及资源/内容确认，写入逐项 Scope 证据。Clear 保持减少可用性的语义。UC019 返回 STABLE 精确内容及 required/optional，不能混用 Test/Grey 或个人下载上下文。

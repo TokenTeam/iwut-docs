@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 设计结论
 
 > Application 当前管理员可以分页查询该 Application 下的全部 ApplicationVersion，并按稳定 versionId 读取任意审核状态 Version 的当前详情。这里的“任意”只表示当前所管理 Application 内的任意 Version 和任意审核状态，不表示跨 Application 查询，也不授予平台系统管理员或 Reviewer 通用读取权。
@@ -318,3 +320,10 @@ Version、OAuth 配置和最新 Review 的归属、状态、revision、attempt �
 - 2026-10-10：建立当前 Application 管理员的 Version 列表与详情提案；明确 Reviewer 使用 UC030，平台跨 Application 运维读取不属于本用例。
 - 2026-10-10：产品确认权限与查询边界；接受当前管理员私有列表、当前详情、最小最新审核摘要和历史生命周期可见性，进入 brief 与实现。
 - 2026-10-10：实现审查确认 UC005 会把 Reviewer/SYSTEM authId 写入 Version.updatedBy；为落实 Reviewer 身份最小披露，UC034 列表与详情明确不返回 updatedBy。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+版本详情显示唯一类型化声明、required/optional 和派生精确引用。历史声明不随当前 head、grant 或同步状态变化，查询中的 scriptReferences 保持派生只读；内容披露沿 UC045/048。

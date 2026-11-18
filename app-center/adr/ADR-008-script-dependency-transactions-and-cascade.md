@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 背景
 
 脚本正式纳入 App Center，同服务同库已由用户确认。[UC048](../use-cases/UC-APP-048-manage-application-script-dependencies.md) 要求允许待审引用但禁止拒绝后新登记待审依赖；[UC049](../use-cases/UC-APP-049-cascade-script-rejection.md) 要求可靠处理所有依赖。MongoDB 快照事务中只读脚本再写不同文档，不能阻止写偏斜。
@@ -25,3 +27,14 @@
 - 拆 Resource Hub 与分布式补偿：不符合已确认服务归属，当前不采用。
 
 收益是安全 gate 立即生效且级联可恢复；代价是同一脚本的并发送审争用、额外写索引/任务运维，以及短暂的“脚本已拒绝、应用待自动拒绝”状态。须通过真实 MongoDB 两种提交胜序、崩溃恢复、重复与终态竞争证明，不以 mock 代替并发证据。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 PROPOSED。现行精确审核快照、反向依赖、拒绝级联和关闭豁免继续沿 UC048/049 核对。
+
+首个资源送审事务建立 RESOURCE_STATE 和待办，首次精确内容获批事务独立建立不可变 CONTENT_REGISTRATION 和待办；资源元数据或 gate/首次发布引起来源变化时与业务事务同成同败。网络调用在本地事务外，复用 lease、有界分页与条件写恢复。失败不产生半个决定，Auth 不可用不阻断已提交拒绝的本地级联。
+
+资源和每个资源/格式/digest 内容分别同步，新资源状态不能使迟到历史内容登记过时，历史内容不能存成可覆盖的 latestDigest。来源写按 sourceRevision 和完整目标处理 APPLIED/NO_CHANGE/SUPERSEDED，管理员用 Auth revision 独立 CAS，跨库不声明原子提交。精确 ACK 与对账见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+应用类型化 Scope 声明唯一可写，scriptReferences 与反向依赖由其派生。所有声明（含 optional）在审核和应用发布阶段执行精确版本门禁；运行按 Auth 内容能力使用子集，optional 未选不触发换版或删除审核关系。

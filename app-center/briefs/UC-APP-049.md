@@ -48,6 +48,16 @@
 - 与人工/资格拒绝竞争保留赢家；已批准历史不被改写；等待 SYSTEM 时任务可见且应用不能批准。
 - 拒绝后应用恢复草稿并改用新脚本，旧任务不能拒绝新的 Review attempt。
 
+<a id="proposed-script-scope"></a>
+
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+拒绝级联继续覆盖所有引用该精确版本的待审应用，包括从 optional 声明派生的依赖。分类、用户同意和来源同步不改变源决定、两个提交胜序、关闭豁免或 COMPLETE 判据。
+
+RESOURCE_STATE 与 CONTENT_REGISTRATION 具有独立同步聚合。Auth 故障不阻断本地拒绝及级联，也不删除其它获批历史内容。来源任务完成不能冒充级联完成。
+
 ## 业务规则（UC-APP-049 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-049-cascade-script-rejection.md#br-sdp-006 -->
@@ -180,19 +190,19 @@ Provider/consumer 必须验证 full method、字段号、purpose 枚举、稳定
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
-- `UC-APP-044`（use-cases/UC-APP-044-decide-script-version-review.md）：目标与输入、验收与失败
-- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收
+- `UC-APP-044`（use-cases/UC-APP-044-decide-script-version-review.md）：目标与输入、验收与失败、脚本 Scope 与内容授权待审增量
+- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收、脚本 Scope 与内容授权待审增量
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、协议演进、考虑过的替代方案、结果、关联文档
-- `ADR-008`（adr/ADR-008-script-dependency-transactions-and-cascade.md）：背景、替代方案与后果
+- `ADR-008`（adr/ADR-008-script-dependency-transactions-and-cascade.md）：背景、替代方案与后果、脚本 Scope 与内容授权待审增量
 - `platform/contracts/auth-system-principal-v1.md`（docs 根级共享文档）：目的与所有权、gRPC 方法、错误边界
 
 ## 溯源
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-049-cascade-script-rejection.md` | 48 | `6d31ee0e3b68` |
-| `use-cases/UC-APP-044-decide-script-version-review.md` | 35 | `720c59eb37aa` |
-| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 62 | `b525385463a4` |
+| `use-cases/UC-APP-049-cascade-script-rejection.md` | 59 | `8968e2d6146f` |
+| `use-cases/UC-APP-044-decide-script-version-review.md` | 46 | `7233a03d713e` |
+| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 75 | `a4d397f5f7de` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
-| `adr/ADR-008-script-dependency-transactions-and-cascade.md` | 27 | `f86c4e6d9c1d` |
+| `adr/ADR-008-script-dependency-transactions-and-cascade.md` | 40 | `04e601aff70d` |
 | `platform/contracts/auth-system-principal-v1.md` | 60 | `7d4081b9bf90` |

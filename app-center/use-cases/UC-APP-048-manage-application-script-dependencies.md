@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与既有用例关系
 
 这是一份对现有创建、编辑、送审、决定和查询链路的增量设计，不另造平行 App 工作流。允许引用待审脚本并要求依赖先审核。本用例已接受；进入各受影响的串行工作包时同步既有 UC 及其生成 brief。
@@ -60,3 +62,14 @@ ScriptVersion APPROVED/REJECTED 相斥且不可改写；脚本发布 head 移动
 - 脚本拒绝与应用送审的两个胜序均无遗漏；多脚本任一待审/拒绝均不能批准应用。
 - 编辑引用与送审 OCC 正确；恢复后换引用不改旧快照；空列表与16项边界明确。
 - 直接 API 调用也执行依赖检查；App Reviewer 可以读相关正文但无脚本权限不能决定，管理员不能借候选接口读待审正文。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+应用版本的类型化 Scope 声明作为唯一写输入。脚本项在 required/optional 中声明稳定 Scope name、结构化 resourceId 和精确 versionId；App 核对权威 format/digest，并派生 scriptReferences、审核快照和反向依赖，客户端不再维护第二份可编辑脚本列表。具体 DTO 名由 API 实施确定。
+
+每个资源至多一个版本，仍最多 16 份脚本，总 Scope 最多 32。分类改变属于受审内容并受 OCC/冻结约束。optional 仍须合法候选、精确审核、同事务反向登记、批准前全部获批及拒绝级联。单个 Scope name 或相同摘要的用户同意不能替代本 versionId 审核/发布事实。
+
+运行时 optional 可不选，未同意不使整个应用授权失败。执行清单取受审声明与凭据允许内容交集，不能改写原声明或用个人下载证明应用授权。

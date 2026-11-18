@@ -278,6 +278,14 @@ Mongo migration 预留为 `0017_grey_rollout`：
 - 统一启动解析、Catalog、Filter、test clear、Application disable、Auth grant/code/token/sector/sub 和前端不属于本工作包。
 - 实现必须使用生成 brief，并保持 API 子模块先提交、服务随后更新 gitlink 的交付顺序。
 
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+Grey 首次建立、换版和实际比例调整继续复核全部精确脚本及本地资源/内容确认。扩大按 UC007 执行逐项 Scope 预检，缩小不新增外部依赖，Clear 不受同步失败阻断。
+
+cohort 选择只确定版本，实际可执行脚本由 Auth 内容授权决定。optional 未同意不触发 Grey/Stable 换版，旧凭据不因 rollout 变化取得新内容。
+
 ## 业务规则（UC-APP-021 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-021-manage-grey-rollout.md#br-oac-013 -->
@@ -449,6 +457,18 @@ App Center 的 ScopeCatalog adapter 使用每进程 read-through cache：
 Scope 启用状态和兼容投影按 [UC-AUTH-001 / BR-SCP-004](../../auth-center/use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md#br-scp-004) 执行：App 继续消费 requestable，Auth 自己在 OAuth 运行阶段检查当前 enabled。缓存仍可能在 TTL 内使管理操作按旧目录通过；这些结果不保证后续 OAuth 可用，也不阻止 Auth 排除已停用 scope。App 不新增独立 runtimeEnabled 状态或同步修改已批准 snapshot。
 
 因此短暂缓存不构成实际用户授权依据。
+
+#### 脚本 Scope 与内容授权待审增量
+
+本节为 PROPOSED，替代范围是完整目录快照、全目录 revision 审计及全量缓存依赖。Auth 提供方见 [UC001 增量](../../auth-center/use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read)，App 来源和内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+ScopeCatalog 按精确名称批读，每批最多 32 个名称，成功结果覆盖每个请求项且在同一次 Auth snapshot 中读取，每项有独立 revision。目录总容量解除 32 项限制，单应用总 Scope 32、批预算 32、脚本引用 16 分别执行。故障整批失败，不能截断完整目录、把错误当缺项或自动加入额外名称。
+
+校验证据采用逐项 scopeValidation，保存本次 name/revision 及必要状态，不能取不同项最大 revision 冒充目录版本。创建、编辑、提交、批准和发布的接口/审计统一转为逐项证据，旧全目录字段不作为新契约的兼容分支。
+
+缓存按名称及单项 revision 保存并沿用 TTL，有限容量与淘汰防止目录增长形成无限缓存。singleflight 合并同项/相同请求，冷项不触发全目录加载。缺项和停用不得永久缓存，同项 revision 回退或相同 revision 异内容失败关闭。自身来源 ACK 后使对应缓存失效，需要当前来源确认的操作重读并核对该来源版本。
+
+允许待审精确脚本的声明准备、Auth 平台停用和运行内容授权分别按 UC053 核对。App 缓存不作为用户授权证明。来源通过本地事务待办与内部 native gRPC 同步，RESOURCE_STATE 与 CONTENT_REGISTRATION 的版本、操作及确认分别按聚合处理；来源请求不携带 Auth expectedRevision，Auth 只合并 App-owned 字段。管理员仍用单项 expectedRevision，平台停用不能被来源回写覆盖。
 
 ### ADR-002：ApplicationPublication 按 RPC API major 分区（`ACCEPTED`）
 
@@ -845,8 +865,8 @@ App Center registry 中 `iwut-auth-center` 允许上述五个 `app.oauth.*` perm
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-APP-021`（use-cases/UC-APP-021-manage-grey-rollout.md）：后续设计顺序、UC047 发布与运行联合门禁、变更记录
-- `UC-APP-020`（use-cases/UC-APP-020-manage-stable-publication-slot.md）：目标与范围、已确认的设计选择、输入与身份、设置或替换主流程、清空主流程、异常流程、最小领域模型变化、API 草图、验收场景、依赖与实现边界、后续设计顺序、UC047 发布与运行联合门禁、变更记录
-- `UC-APP-047`（use-cases/UC-APP-047-resolve-application-script-content.md）：目标与范围、正式分发接口、内容与传输预算、事实一致性与写入排序、既有入口的稳定映射、新接口错误、验收
+- `UC-APP-020`（use-cases/UC-APP-020-manage-stable-publication-slot.md）：目标与范围、已确认的设计选择、输入与身份、设置或替换主流程、清空主流程、异常流程、最小领域模型变化、API 草图、验收场景、依赖与实现边界、后续设计顺序、UC047 发布与运行联合门禁、变更记录、脚本 Scope 与内容授权待审增量
+- `UC-APP-047`（use-cases/UC-APP-047-resolve-application-script-content.md）：目标与范围、正式分发接口、内容与传输预算、事实一致性与写入排序、既有入口的稳定映射、新接口错误、验收、脚本 Scope 与内容授权待审增量
 - `ADR-001`（adr/ADR-001-scope-catalog-cache.md）：背景、决定、为什么现在不上 RabbitMQ、未来何时引入事件、结果、参考
 - `ADR-002`（adr/ADR-002-partition-publication-by-rpc-api-major.md）：背景、为什么不使用 platform/target、考虑过的替代方案、结果、关联用例、变更记录
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、考虑过的替代方案、结果、关联文档
@@ -858,10 +878,10 @@ App Center registry 中 `iwut-auth-center` 允许上述五个 `app.oauth.*` perm
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-021-manage-grey-rollout.md` | 356 | `2797477b11db` |
-| `use-cases/UC-APP-020-manage-stable-publication-slot.md` | 357 | `cedac12b66d4` |
-| `use-cases/UC-APP-047-resolve-application-script-content.md` | 112 | `eb7fc45df935` |
-| `adr/ADR-001-scope-catalog-cache.md` | 114 | `bfe9459ac5d6` |
+| `use-cases/UC-APP-021-manage-grey-rollout.md` | 367 | `c1c1bcb3e486` |
+| `use-cases/UC-APP-020-manage-stable-publication-slot.md` | 366 | `98d2d2cefd30` |
+| `use-cases/UC-APP-047-resolve-application-script-content.md` | 125 | `7057ee30cce7` |
+| `adr/ADR-001-scope-catalog-cache.md` | 129 | `49015ece4b7e` |
 | `adr/ADR-002-partition-publication-by-rpc-api-major.md` | 84 | `ce434a38d0d1` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |

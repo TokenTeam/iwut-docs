@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与范围
 
 > 已认证用户查询自己当前记录为管理员的 Application 列表，并读取一个 Application 的管理概览。结果服务 Developer Console，不复用普通用户 Catalog，也不改变任何领域状态。
@@ -151,3 +153,10 @@ SUSPENDED Application 始终保留管理可见性；CLOSED 只在显式筛选或
 ## 变更记录
 
 - 2026-10-07：确认公开 Catalog 不能替代 Developer Console 管理读取；设计进入 `ACCEPTED`。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+管理读取从版本类型化声明返回 required/optional、精确资源/versionId、权威 format/digest 及来源同步状态。scriptReferences 为派生只读投影，不重新开放独立写入。同步状态、用户是否同意和受审内容各按实际事实表达，内部回执与其他作者资料隐藏。

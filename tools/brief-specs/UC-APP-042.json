@@ -1,8 +1,17 @@
 {
   "uc": "UC-APP-042",
-  "note": "Implement developer-owned script draft creation and replacement. Apply the account exit fence and resource ownership in the write transaction. Preserve accepted UTF-8 bytes, permanent labels, revisions and audit.",
-  "uc_sections": ["目标与输入", "流程与验收"],
+  "note": "Includes a PROPOSED 2026-11-18 amendment. Whole-design acceptance is required before implementing that amendment. Implement developer-owned script draft creation and replacement. Apply the account exit fence and resource ownership in the write transaction. Preserve accepted UTF-8 bytes, permanent labels, revisions and audit.",
+  "uc_sections": [
+    "目标与输入",
+    "流程与验收",
+    "脚本 Scope 与内容授权待审增量"
+  ],
   "include_own_brs": true,
   "include_external_brs": true,
-  "adr_sections": {"ADR-006": ["决定", "子模块与构建"]}
+  "adr_sections": {
+    "ADR-006": [
+      "决定",
+      "子模块与构建"
+    ]
+  }
 }

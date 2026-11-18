@@ -288,6 +288,14 @@ API 与安全测试：
 - 保持本 UC 的错误语义：缺少能力返回 HTTP422，内部 Publication/Version/Review 不一致返回 HTTP503/gRPC UNAVAILABLE 与安全告警；不套用 UC010/011 写命令的一致性异常 HTTP500 分类。成功及敏感错误响应遵守 private, no-store，不在授权前泄露版本细节。
 - 前端/WebView、RPC bridge、Auth consent/token、Gateway 生产登录链路及后续公开资料用例均独立交付，不阻塞当前后端工作包。
 
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+目标选择沿原 Tester、major 和能力规则。全部声明先核对结构和精确受审关联，再区分 required/optional 的执行就绪；required 不可用按原规则处理，optional 未同意或正常不可用只影响相应功能，不改选另一应用版本。
+
+启动 descriptor 和 Session 不证明用户同意。受信执行端按 Auth 的精确内容能力形成可执行子集，损坏关系不能当作用户未选 optional。
+
 ## 业务规则（UC-APP-012 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md#br-run-001 -->
@@ -697,11 +705,11 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-APP-012`（use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md）：后续用例、UC047 发布与运行联合门禁、变更记录
-- `UC-APP-007`（use-cases/UC-APP-007-place-approved-version-in-test-slot.md）：目标与范围、发布边界、旧实现观察、输入与身份、主流程、异常流程、最小领域模型、用例端口、数据模型、API 草图、测试与验收、实现依赖与交付边界、后续用例、迁移说明、UC047 发布与运行联合门禁、变更记录
-- `UC-APP-004`（use-cases/UC-APP-004-submit-application-version-review.md）：修订范围与审核状态、目标与范围、提交结果、旧实现观察、输入与身份、主流程、异常流程、策略绑定与提交并发、最小领域模型、用例端口、数据模型、API 草图、测试与验收、后续用例、迁移说明、变更记录
-- `UC-APP-005`（use-cases/UC-APP-005-decide-application-version-review.md）：修订范围与审核状态、目标与范围、参与者、决定结果、旧实现观察、输入、主流程、异常流程、最小领域行为、用例端口、数据模型变化、策略正式发布与运维读回、API 草图、测试与验收、已确认的实现边界、后续用例、新模型初始化与运行门禁、初始化说明、变更记录
-- `UC-APP-047`（use-cases/UC-APP-047-resolve-application-script-content.md）：目标与范围、正式分发接口、内容与传输预算、事实一致性与写入排序、既有入口的稳定映射、新接口错误、验收
-- `UC-APP-002`（use-cases/UC-APP-002-create-application-version.md）：目标与范围、当前 ApplicationVersion、旧实现观察、输入与身份、主流程、异常流程、最小领域模型、用例端口、数据模型、对 Application 持久化模型的影响、API 草图、测试与验收、后续接口工作、迁移说明、变更记录
+- `UC-APP-007`（use-cases/UC-APP-007-place-approved-version-in-test-slot.md）：目标与范围、发布边界、旧实现观察、输入与身份、主流程、异常流程、最小领域模型、用例端口、数据模型、API 草图、测试与验收、实现依赖与交付边界、后续用例、迁移说明、UC047 发布与运行联合门禁、变更记录、脚本 Scope 与内容授权待审增量
+- `UC-APP-004`（use-cases/UC-APP-004-submit-application-version-review.md）：修订范围与审核状态、目标与范围、提交结果、旧实现观察、输入与身份、主流程、异常流程、策略绑定与提交并发、最小领域模型、用例端口、数据模型、API 草图、测试与验收、后续用例、迁移说明、变更记录、脚本 Scope 与内容授权待审增量
+- `UC-APP-005`（use-cases/UC-APP-005-decide-application-version-review.md）：修订范围与审核状态、目标与范围、参与者、决定结果、旧实现观察、输入、主流程、异常流程、最小领域行为、用例端口、数据模型变化、策略正式发布与运维读回、API 草图、测试与验收、已确认的实现边界、后续用例、新模型初始化与运行门禁、初始化说明、变更记录、脚本 Scope 与内容授权待审增量
+- `UC-APP-047`（use-cases/UC-APP-047-resolve-application-script-content.md）：目标与范围、正式分发接口、内容与传输预算、事实一致性与写入排序、既有入口的稳定映射、新接口错误、验收、脚本 Scope 与内容授权待审增量
+- `UC-APP-002`（use-cases/UC-APP-002-create-application-version.md）：目标与范围、当前 ApplicationVersion、旧实现观察、输入与身份、主流程、异常流程、最小领域模型、用例端口、数据模型、对 Application 持久化模型的影响、API 草图、测试与验收、后续接口工作、迁移说明、变更记录、脚本 Scope 与内容授权待审增量
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、考虑过的替代方案、结果、关联文档
 - `platform/contracts/app-center-api-routing.md`（docs 根级共享文档）：目的与范围、关联文档
 - `platform/contracts/trusted-identity-v1.md`（docs 根级共享文档）：JOSE Header、时间与有效期、校验顺序、密钥与轮换、Gateway 义务、旧未签名 JSON Header 不兼容的原因、关联文档、账号终止与资格退出
@@ -710,12 +718,12 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md` | 407 | `d5101bb5e28d` |
-| `use-cases/UC-APP-007-place-approved-version-in-test-slot.md` | 572 | `2ebe99f6dfff` |
-| `use-cases/UC-APP-004-submit-application-version-review.md` | 545 | `68a3d36062f4` |
-| `use-cases/UC-APP-005-decide-application-version-review.md` | 674 | `131e80144bc5` |
-| `use-cases/UC-APP-047-resolve-application-script-content.md` | 112 | `eb7fc45df935` |
-| `use-cases/UC-APP-002-create-application-version.md` | 482 | `36cd857b840a` |
+| `use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md` | 418 | `8c7ce6f32184` |
+| `use-cases/UC-APP-007-place-approved-version-in-test-slot.md` | 583 | `a69ff0b1233b` |
+| `use-cases/UC-APP-004-submit-application-version-review.md` | 556 | `d19aaf1d2d78` |
+| `use-cases/UC-APP-005-decide-application-version-review.md` | 685 | `984d5fcf2c2d` |
+| `use-cases/UC-APP-047-resolve-application-script-content.md` | 125 | `7057ee30cce7` |
+| `use-cases/UC-APP-002-create-application-version.md` | 495 | `f17d821703db` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

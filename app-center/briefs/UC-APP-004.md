@@ -400,6 +400,14 @@ API 测试：
 
 拒绝后 Version 经 UC006 恢复/编辑/重提形成新 attempt，Profile 经 UC013 新建修订再提交，两者均重新选择当时有效政策。旧 attempt 保留原绑定与终态。验收覆盖两种提交胜序、重试、发布回滚、重复 source revision 与无部分绑定；以上方案已接受；实现与验证状态以实施导航为准。
 
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+送审冻结类型化 Scope 声明的 required/optional 分类，派生精确脚本引用、format/digest 和对应 Scope。所有脚本声明（含 optional）在同一事务保存不可变快照并登记反向依赖。待审脚本及其来源同步延迟不阻止本地合法应用待审。
+
+其它 Scope 校验改为按名称的 scopeValidation 证据集合，每项保存实际 Auth revision 及必要状态，不以一个全目录 scopeCatalogRevision 代表所有名称。待同步脚本项记录真实本地来源状态，不伪造 Auth revision。人工政策绑定和技术校验版本继续独立保存。
+
 ## 业务规则（UC-APP-004 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-004-submit-application-version-review.md#br-rev-001 -->
@@ -619,6 +627,18 @@ Scope 启用状态和兼容投影按 [UC-AUTH-001 / BR-SCP-004](../../auth-cente
 
 因此短暂缓存不构成实际用户授权依据。
 
+#### 脚本 Scope 与内容授权待审增量
+
+本节为 PROPOSED，替代范围是完整目录快照、全目录 revision 审计及全量缓存依赖。Auth 提供方见 [UC001 增量](../../auth-center/use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read)，App 来源和内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+ScopeCatalog 按精确名称批读，每批最多 32 个名称，成功结果覆盖每个请求项且在同一次 Auth snapshot 中读取，每项有独立 revision。目录总容量解除 32 项限制，单应用总 Scope 32、批预算 32、脚本引用 16 分别执行。故障整批失败，不能截断完整目录、把错误当缺项或自动加入额外名称。
+
+校验证据采用逐项 scopeValidation，保存本次 name/revision 及必要状态，不能取不同项最大 revision 冒充目录版本。创建、编辑、提交、批准和发布的接口/审计统一转为逐项证据，旧全目录字段不作为新契约的兼容分支。
+
+缓存按名称及单项 revision 保存并沿用 TTL，有限容量与淘汰防止目录增长形成无限缓存。singleflight 合并同项/相同请求，冷项不触发全目录加载。缺项和停用不得永久缓存，同项 revision 回退或相同 revision 异内容失败关闭。自身来源 ACK 后使对应缓存失效，需要当前来源确认的操作重读并核对该来源版本。
+
+允许待审精确脚本的声明准备、Auth 平台停用和运行内容授权分别按 UC053 核对。App 缓存不作为用户授权证明。来源通过本地事务待办与内部 native gRPC 同步，RESOURCE_STATE 与 CONTENT_REGISTRATION 的版本、操作及确认分别按聚合处理；来源请求不携带 Auth expectedRevision，Auth 只合并 App-owned 字段。管理员仍用单项 expectedRevision，平台停用不能被来源回写覆盖。
+
 ### ADR-006：Proto v1 与独立 API 仓库协作（`ACCEPTED`）
 
 #### 决定
@@ -809,8 +829,8 @@ Provider 与 Consumer 至少共同验证：
 
 - `UC-APP-004`（use-cases/UC-APP-004-submit-application-version-review.md）：旧实现观察、后续用例、迁移说明、变更记录
 - `UC-APP-015`（use-cases/UC-APP-015-submit-application-profile-revision-review.md）：修订范围与审核状态、目标与边界、参与者与输入、成功结果、主流程、失败结果、领域模型影响、验收场景、后续方向、实现依赖与交付边界、API 实现契约、变更记录
-- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收
-- `UC-APP-002`（use-cases/UC-APP-002-create-application-version.md）：目标与范围、当前 ApplicationVersion、旧实现观察、输入与身份、主流程、异常流程、最小领域模型、用例端口、数据模型、对 Application 持久化模型的影响、API 草图、测试与验收、后续接口工作、迁移说明、变更记录
+- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收、脚本 Scope 与内容授权待审增量
+- `UC-APP-002`（use-cases/UC-APP-002-create-application-version.md）：目标与范围、当前 ApplicationVersion、旧实现观察、输入与身份、主流程、异常流程、最小领域模型、用例端口、数据模型、对 Application 持久化模型的影响、API 草图、测试与验收、后续接口工作、迁移说明、变更记录、脚本 Scope 与内容授权待审增量
 - `ADR-001`（adr/ADR-001-scope-catalog-cache.md）：背景、决定、为什么现在不上 RabbitMQ、未来何时引入事件、结果、参考
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、考虑过的替代方案、结果、关联文档
 - `platform/contracts/app-center-api-routing.md`（docs 根级共享文档）：目的与范围、关联文档
@@ -820,11 +840,11 @@ Provider 与 Consumer 至少共同验证：
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-004-submit-application-version-review.md` | 545 | `68a3d36062f4` |
+| `use-cases/UC-APP-004-submit-application-version-review.md` | 556 | `d19aaf1d2d78` |
 | `use-cases/UC-APP-015-submit-application-profile-revision-review.md` | 273 | `033ac391216f` |
-| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 62 | `b525385463a4` |
-| `use-cases/UC-APP-002-create-application-version.md` | 482 | `36cd857b840a` |
-| `adr/ADR-001-scope-catalog-cache.md` | 114 | `bfe9459ac5d6` |
+| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 75 | `a4d397f5f7de` |
+| `use-cases/UC-APP-002-create-application-version.md` | 495 | `f17d821703db` |
+| `adr/ADR-001-scope-catalog-cache.md` | 129 | `49015ece4b7e` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |
 | `platform/contracts/auth-scope-catalog-v1.md` | 95 | `d7e2b937c86e` |

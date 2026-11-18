@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与范围
 
 提供两个明确入口：独立查询/获取已经发布的脚本，以及为已通过既有 App 运行资格校验的客户端返回目标 ApplicationVersion 的精确脚本依赖。脚本不以必须关联应用作为独立发布与获取前提。客户端本地执行；本文只设计 App 后端，不实现客户端 Runner、本地权限、凭据、沙箱或离线缓存协议。
@@ -110,3 +112,14 @@ UC019 的 GetClientConfiguration、VerifyClientSecret 和 GetApplicationPublishe
 - Test、Stable、Grey 新发布和 Grey 实际比例调整复核全部依赖，任一失败整体回滚；清空与匹配 no-op 保持既有语义。
 - 原候选仅因 capability 不足时仍可按原规则选择；已选择候选因脚本不可分发不能降级，普通目录隐藏、本人的纯 Test 参与卡片保留。
 - 近1 MiB 高转义密度文本经 HTTP、原生 gRPC、gRPC-Web 恢复原字节；同时间分页、调用者绑定和空依赖明确返回。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+普通登录用户继续独立发现、获取合法已发布正文，按现行精确发布与 gate 条件检查。个人读取不修改应用 grant，不产生应用执行能力，作者/审核员管理读沿职责进行。
+
+应用上下文区分完整受审声明和实际可执行子集。全部精确引用保留审核/版本关联，required 内容须就绪并获授权；optional 未同意或正常不可用只影响功能，不返回替代脚本、另一版本或伪造空声明。受信执行端核验专用内容能力、凭据上限及实际正文格式/摘要。
+
+Session 四接口不自动变更为 Bearer。应用执行所需的新保护协议及 Host consent/Bridge 依赖见 UC053，Gateway 静态 Scope 名或 JS 参数不能补足内容证明。其它运行入口随 UC012/019/023/024/038 的本轮增量一起收敛。

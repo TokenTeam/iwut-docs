@@ -47,6 +47,16 @@
 - 政策切换的两个提交胜序各绑定一个完整政策，不能取到两个版本的混合检查。
 - 已提交文本不能再编辑；政策定义缺失使读取/决定失败关闭，不临时套用新政策。
 
+<a id="proposed-script-scope"></a>
+
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+资源首次成功送审时，与退出栅栏、版本迁移及固定 Review 同事务建立 RESOURCE_STATE 和待办。来源可用于受审声明，不代表精确版本批准、曾发布或用户已同意。
+
+响应及本人查询显示 PENDING/CONFIRMED/BLOCKED。Auth 暂不可用不回滚本地已提交审核，应用继续按 UC048 待审；后续批准、发布和运行分别消费 UC053 门禁。
+
 ## 业务规则（UC-APP-043 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-043-submit-script-version-review.md#br-scr-007 -->
@@ -131,13 +141,13 @@ Proto 不直接复用 Domain struct，也不把生成 message 传入 Domain。�
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
-- `UC-APP-041`（use-cases/UC-APP-041-manage-script-resource.md）：目标与范围、参与者与操作、失败与验收
+- `UC-APP-041`（use-cases/UC-APP-041-manage-script-resource.md）：目标与范围、参与者与操作、失败与验收、脚本 Scope 与内容授权待审增量
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、协议演进、考虑过的替代方案、结果、关联文档
 
 ## 溯源
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-043-submit-script-version-review.md` | 42 | `762062591a0c` |
-| `use-cases/UC-APP-041-manage-script-resource.md` | 42 | `260106d12ddb` |
+| `use-cases/UC-APP-043-submit-script-version-review.md` | 53 | `f9cee3402c27` |
+| `use-cases/UC-APP-041-manage-script-resource.md` | 53 | `7ef96f7dcd42` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |

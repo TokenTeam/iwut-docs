@@ -1,0 +1,20 @@
+{
+  "uc": "UC-APP-053",
+  "note": "Accepted on 2026-11-18. Synchronize RESOURCE_STATE and immutable CONTENT_REGISTRATION separately. Use typed Scope declarations as the sole editable application input. Content-bound consent, required/optional and independent personal downloads follow confirmed product choices.",
+  "uc_sections": [
+    "目标与评审范围",
+    "参与者与事实",
+    "故障与联合验收",
+    "整体验收范围"
+  ],
+  "include_own_brs": true,
+  "include_external_brs": false,
+  "adr_sections": {
+    "ADR-001": [
+      "脚本 Scope 与内容授权待审增量"
+    ],
+    "ADR-008": [
+      "脚本 Scope 与内容授权待审增量"
+    ]
+  }
+}

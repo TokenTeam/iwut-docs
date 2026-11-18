@@ -149,6 +149,12 @@ rpc GetMyApplication(GetMyApplicationRequest)
 
 Application、Profile、Version、Publication、Filter、OAuth、Transfer、Closure 和 Tester 集合均已存在；本用例不依赖 Auth 新接口。需要新增 Proto、Mongo 查询适配器、列表索引、HTTP/gRPC transport、composition wiring 和真实 MongoDB 验收。
 
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+管理读取从版本类型化声明返回 required/optional、精确资源/versionId、权威 format/digest 及来源同步状态。scriptReferences 为派生只读投影，不重新开放独立写入。同步状态、用户是否同意和受审内容各按实际事实表达，内部回执与其他作者资料隐藏。
+
 ## 业务规则（UC-APP-029 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-029-query-owned-application-management.md#br-app-038 -->
@@ -524,7 +530,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-APP-029`（use-cases/UC-APP-029-query-owned-application-management.md）：变更记录
-- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收
+- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收、脚本 Scope 与内容授权待审增量
 - `ADR-003`（adr/ADR-003-go-package-and-dependency-boundaries.md）：背景、考虑过的替代方案、结果、关联文档
 - `ADR-004`（adr/ADR-004-mongodb-transactions-and-schema-management.md）：背景、政策发布回执与恢复、考虑过的替代方案、结果、关联文档
 - `ADR-005`（adr/ADR-005-domain-errors-and-transport-mapping.md）：背景、考虑过的替代方案、结果、关联文档
@@ -536,8 +542,8 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-029-query-owned-application-management.md` | 153 | `143bc85de8b9` |
-| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 62 | `b525385463a4` |
+| `use-cases/UC-APP-029-query-owned-application-management.md` | 162 | `ff6abec6abdc` |
+| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 75 | `a4d397f5f7de` |
 | `adr/ADR-003-go-package-and-dependency-boundaries.md` | 116 | `b527b510a412` |
 | `adr/ADR-004-mongodb-transactions-and-schema-management.md` | 95 | `e5b3c28706bc` |
 | `adr/ADR-005-domain-errors-and-transport-mapping.md` | 86 | `e41140b4e0bc` |

@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与发布模型
 
 首期只有一个独立 release head，不引入脚本 Test/Grey/Stable 三套渠道。发布 head 表示当前推荐版本，历史精确版本的分发资格单独保存。
@@ -38,3 +40,12 @@ Suspend 仅将 AVAILABLE 改为 SUSPENDED；Restore 仅解除该 gate，不改�
 - ClearHead 不让历史精确引用失效；暂停阻断所有版本，恢复只解除 gate。
 - Publish 与 Suspend、两个发布的竞争按真实存储序列提交，不产生暂停后错误发放的新资格；App 发布/运行消费详见 UC047。
 - 无 publish 不能发布，无 suspend/restore 不能相互替代；审计重试不制造重复实际变更。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+RESOURCE_STATE 的 sourceRequestable 由成功送审派生，sourceAvailable 由 AVAILABLE 且至少一个历史版本曾发布派生。首次 Publish、Suspend、Restore 改变完整目标时，原发布/gate 事务同时递增来源版本并保存待办。ClearHead 保留历史资格，Restore 不能覆盖 Auth 平台停用。
+
+本地 Publish/Restore 响应显示当前资源和内容确认，面向应用执行未就绪时明确不可用。Suspend 先本地阻断再同步。普通登录用户独立读取沿原发布/gate 条件，不生成应用内容授权。

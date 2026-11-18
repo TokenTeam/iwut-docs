@@ -1,8 +1,20 @@
 {
   "uc": "UC-APP-048",
-  "note": "Extend the existing application draft, submission, decision, restoration and management reads with exact script dependencies. Verify atomic registration and the approval gate. Distribution remains in UC047.",
-  "uc_sections": ["目标与既有用例关系", "联合验收"],
+  "note": "Includes a PROPOSED 2026-11-18 amendment. Whole-design acceptance is required before implementing that amendment. Extend the existing application draft, submission, decision, restoration and management reads with exact script dependencies. Verify atomic registration and the approval gate. Distribution remains in UC047.",
+  "uc_sections": [
+    "目标与既有用例关系",
+    "联合验收",
+    "脚本 Scope 与内容授权待审增量"
+  ],
   "include_own_brs": true,
   "include_external_brs": true,
-  "adr_sections": {"ADR-006": ["决定", "子模块与构建"], "ADR-008": ["决定"]}
+  "adr_sections": {
+    "ADR-006": [
+      "决定",
+      "子模块与构建"
+    ],
+    "ADR-008": [
+      "决定"
+    ]
+  }
 }

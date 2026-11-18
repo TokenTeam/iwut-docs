@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与范围
 
 > App Center 根据已认证用户的 ACTIVE Tester Membership、宿主实际 RPC API major 与 capabilities，为一个 Application 返回当前可运行的 test ApplicationVersion 启动描述。
@@ -405,3 +407,12 @@ test 闭环到此完成。后续发布设计可以进入：
 
 - 2026-09-26：开工检查确认依赖具备；选定只读 snapshot 事务，明确 PublicationHistory/批准 Review 校验路径、宿主输入边界及 Catalog & Resolution 归属。
 - 2026-09-26：UC011 实现及当前基线复核通过，UC012 状态改为 ACCEPTED，生成 brief 并激活后端查询工作包。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+目标选择沿原 Tester、major 和能力规则。全部声明先核对结构和精确受审关联，再区分 required/optional 的执行就绪；required 不可用按原规则处理，optional 未同意或正常不可用只影响相应功能，不改选另一应用版本。
+
+启动 descriptor 和 Session 不证明用户同意。受信执行端按 Auth 的精确内容能力形成可执行子集，损坏关系不能当作用户未选 optional。

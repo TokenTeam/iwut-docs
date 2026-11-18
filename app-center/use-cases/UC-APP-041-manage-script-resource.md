@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与范围
 
 具备有效 Developer 资格的用户创建本人 ScriptResource，维护名称与用途。所有脚本均由用户上传。平台开发者也使用自己的用户账号和同一套作者规则。2026-11-11 用户确认此归属和创作模式。
@@ -40,3 +42,12 @@ name 去除首尾空白后为 1..128 UTF-8 bytes，purpose 为 1..2048 UTF-8 byt
 - 无脚本权限的 APPROVED Developer 可以创建和修改本人的资源。跨作者或仅持有平台治理权限的调用者不能写入其他人的资源。
 - 两个相同 revision 的不同元数据更新最多一项成功；更新不改变已提交版本及摘要。
 - 验证 Auth 的真实 Developer 签发与资格变更、跨作者隐藏、账号退出竞争，以及旧维护权限无法通过作者鉴权。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+仅创建资源或保存私有草稿不登记 Auth Scope。首次版本送审在同一事务产生 RESOURCE_STATE；已有来源的资源名称/用途变化同时保存完整目标、sourceRevision 和持久待办，业务 OCC 与来源版本独立。
+
+稳定 Scope 与结构化资源绑定由服务生成，App 只写来源字段，不能覆盖 Auth 平台停用。名称/说明改变本身不改变同内容的用户同意。

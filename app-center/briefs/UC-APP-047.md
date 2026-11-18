@@ -112,6 +112,18 @@ UC019 的 GetClientConfiguration、VerifyClientSecret 和 GetApplicationPublishe
 - 原候选仅因 capability 不足时仍可按原规则选择；已选择候选因脚本不可分发不能降级，普通目录隐藏、本人的纯 Test 参与卡片保留。
 - 近1 MiB 高转义密度文本经 HTTP、原生 gRPC、gRPC-Web 恢复原字节；同时间分页、调用者绑定和空依赖明确返回。
 
+<a id="proposed-script-scope"></a>
+
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+普通登录用户继续独立发现、获取合法已发布正文，按现行精确发布与 gate 条件检查。个人读取不修改应用 grant，不产生应用执行能力，作者/审核员管理读沿职责进行。
+
+应用上下文区分完整受审声明和实际可执行子集。全部精确引用保留审核/版本关联，required 内容须就绪并获授权；optional 未同意或正常不可用只影响功能，不返回替代脚本、另一版本或伪造空声明。受信执行端核验专用内容能力、凭据上限及实际正文格式/摘要。
+
+Session 四接口不自动变更为 Bearer。应用执行所需的新保护协议及 Host consent/Bridge 依赖见 UC053，Gateway 静态 Scope 名或 JS 参数不能补足内容证明。其它运行入口随 UC012/019/023/024/038 的本轮增量一起收敛。
+
 ## 业务规则（UC-APP-047 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-047-resolve-application-script-content.md#br-scr-019 -->
@@ -281,22 +293,32 @@ scripts 的精确来源、0..16上限、明确空列表及规范排序以 [BR-SC
 
 脚本 gate 不省略固定依赖、不替换版本、不把存储失败伪装成无候选、不返回部分“可运行”结果。对应管理/审核历史继续按各自权限读取。
 
+<a id="proposed-script-scope"></a>
+
+#### 脚本 Scope 与内容授权待审增量
+
+本节为 PROPOSED，与 [UC047 增量](../use-cases/UC-APP-047-resolve-application-script-content.md#proposed-script-scope)和 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)一并审核。独立推荐和普通登录用户正文获取保留现行发布/资源 gate 条件，响应不产生对第三方应用的同意。
+
+应用相关描述符保留完整受审声明及每项 required/optional 分类、精确版本和权威内容指纹。scriptReferences 由类型化 Scope 声明派生，不再接受客户端另一份独立输入。运行时从完整声明中核对实际凭据获准的内容子集，optional 未选择或正常不可用时只影响对应功能；缺失审核事实或关系损坏仍失败关闭。
+
+面向受信执行端的内容描述符按共享待审契约携带 scopeName、resourceId、versionId、contentFormat、digest、byteLength，并绑定实际应用运行上下文及凭据上限。manifest、个人下载和普通 Session 均不能代替应用内容能力。原 Session 四方法不自动切换为 Bearer，新执行保护边界及 Host consent/Bridge 依赖按 UC053 和共享契约确认。
+
 ## 未纳入本 brief 的源小节
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
-- `UC-APP-042`（use-cases/UC-APP-042-manage-script-version-draft.md）：目标与输入、流程与验收
-- `UC-APP-045`（use-cases/UC-APP-045-query-script-management-and-reviews.md）：目标与查询、验收
+- `UC-APP-042`（use-cases/UC-APP-042-manage-script-version-draft.md）：目标与输入、流程与验收、脚本 Scope 与内容授权待审增量
+- `UC-APP-045`（use-cases/UC-APP-045-query-script-management-and-reviews.md）：目标与查询、验收、脚本 Scope 与内容授权待审增量
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、协议演进、考虑过的替代方案、结果、关联文档
-- `ADR-008`（adr/ADR-008-script-dependency-transactions-and-cascade.md）：背景、替代方案与后果
+- `ADR-008`（adr/ADR-008-script-dependency-transactions-and-cascade.md）：背景、替代方案与后果、脚本 Scope 与内容授权待审增量
 
 ## 溯源
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-047-resolve-application-script-content.md` | 112 | `eb7fc45df935` |
-| `use-cases/UC-APP-042-manage-script-version-draft.md` | 38 | `7e9b905d0081` |
-| `use-cases/UC-APP-045-query-script-management-and-reviews.md` | 42 | `deb5f31b4fbd` |
+| `use-cases/UC-APP-047-resolve-application-script-content.md` | 125 | `7057ee30cce7` |
+| `use-cases/UC-APP-042-manage-script-version-draft.md` | 49 | `95d2d1478e1a` |
+| `use-cases/UC-APP-045-query-script-management-and-reviews.md` | 53 | `aa099df6bbf7` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
-| `adr/ADR-008-script-dependency-transactions-and-cascade.md` | 27 | `f86c4e6d9c1d` |
-| `app-center/query-contracts/script-distribution.md` | 56 | `db08be9f7cb0` |
+| `adr/ADR-008-script-dependency-transactions-and-cascade.md` | 40 | `04e601aff70d` |
+| `app-center/query-contracts/script-distribution.md` | 67 | `45e37e5362c0` |

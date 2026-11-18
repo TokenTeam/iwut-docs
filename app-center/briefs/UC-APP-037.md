@@ -708,7 +708,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 - `UC-APP-025`（use-cases/UC-APP-025-coordinate-account-owner-exit.md）：目标与范围、主流程与 API、数据与验收、交付依赖
 - `UC-APP-026`（use-cases/UC-APP-026-transfer-application-administration.md）：目标与范围、参与者与依赖、输入与身份、生命周期、发起流程、接受流程、拒绝与取消、领域与数据模型、API 草图、错误边界、并发验收场景、实现依赖与交付边界、变更记录
-- `UC-APP-029`（use-cases/UC-APP-029-query-owned-application-management.md）：目标与范围、身份、授权与存在性隐藏、列表语义、管理详情、一致性与损坏状态、最小查询模型与索引、API 草图、验收场景、实现依赖与交付边界、变更记录
+- `UC-APP-029`（use-cases/UC-APP-029-query-owned-application-management.md）：目标与范围、身份、授权与存在性隐藏、列表语义、管理详情、一致性与损坏状态、最小查询模型与索引、API 草图、验收场景、实现依赖与交付边界、变更记录、脚本 Scope 与内容授权待审增量
 - `UC-APP-008`（use-cases/UC-APP-008-create-or-rotate-tester-join-link.md）：目标与范围、业务边界、前端扫码与加入边界、配置与临时入口、输入与身份、主流程、异常流程、最小领域模型、用例端口、数据模型、API 草图、测试与验收、实现依赖与交付边界、后续用例、变更记录
 - `UC-APP-009`（use-cases/UC-APP-009-join-application-as-tester.md）：目标与范围、业务边界、输入与身份、主流程、异常流程、最小领域模型、用例端口、数据模型、API 草图、测试与验收、实现依赖与交付边界、后续用例、变更记录
 - `UC-APP-010`（use-cases/UC-APP-010-remove-application-tester.md）：目标与范围、输入与身份、主流程、异常流程、最小领域模型、用例端口、数据模型、API 草图、测试与验收、实现依赖与交付边界、后续用例、变更记录
@@ -727,7 +727,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 | `use-cases/UC-APP-037-query-application-tester-management.md` | 219 | `a3f5c7f757cc` |
 | `use-cases/UC-APP-025-coordinate-account-owner-exit.md` | 69 | `830ba8fcb45d` |
 | `use-cases/UC-APP-026-transfer-application-administration.md` | 324 | `4e2569e985b2` |
-| `use-cases/UC-APP-029-query-owned-application-management.md` | 153 | `143bc85de8b9` |
+| `use-cases/UC-APP-029-query-owned-application-management.md` | 162 | `ff6abec6abdc` |
 | `use-cases/UC-APP-008-create-or-rotate-tester-join-link.md` | 414 | `9a39e6856efb` |
 | `use-cases/UC-APP-009-join-application-as-tester.md` | 413 | `71b19b545669` |
 | `use-cases/UC-APP-010-remove-application-tester.md` | 337 | `4804d0a44f36` |

@@ -1,6 +1,6 @@
 {
   "uc": "UC-APP-007",
-  "note": "Complete UC-APP-007 App Center consumer delivery: per-RPC-major test publication, approval snapshot eligibility, scope and DNS URL revalidation, optimistic concurrency, atomic append-only history, explicit migration, Proto/HTTP/gRPC, Wire and real MongoDB E2E. Reuse existing infrastructure through capability-owned ports. Auth authoritative MongoDB Scope Catalog and production-equivalent end-to-end identity remain external delivery obligations; tester and other publication slots are out of scope.",
+  "note": "Includes a PROPOSED 2026-11-18 amendment. Whole-design acceptance is required before implementing that amendment. Complete UC-APP-007 App Center consumer delivery: per-RPC-major test publication, approval snapshot eligibility, scope and DNS URL revalidation, optimistic concurrency, atomic append-only history, explicit migration, Proto/HTTP/gRPC, Wire and real MongoDB E2E. Reuse existing infrastructure through capability-owned ports. Auth authoritative MongoDB Scope Catalog and production-equivalent end-to-end identity remain external delivery obligations; tester and other publication slots are out of scope.",
   "uc_sections": [
     "目标与范围",
     "发布边界",
@@ -13,7 +13,8 @@
     "API 草图",
     "测试与验收",
     "实现依赖与交付边界",
-    "迁移说明"
+    "迁移说明",
+    "脚本 Scope 与内容授权待审增量"
   ],
   "include_own_brs": true,
   "include_external_brs": true,
@@ -21,7 +22,8 @@
     "ADR-001": [
       "决定/权威来源",
       "决定/第一阶段缓存",
-      "决定/多阶段校验"
+      "决定/多阶段校验",
+      "脚本 Scope 与内容授权待审增量"
     ],
     "ADR-006": [
       "决定",

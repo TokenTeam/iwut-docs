@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 修订范围与审核状态
 
 2026-11-04 用户已接受本次修订并要求开始更新。提交时固定政策、未上线不做旧模型/数据/接口兼容，均为当前实施依据；旧已交付基线和历史记录保留，本次接受不表示新增实现已完成。实施范围与依赖见[已接受提案](../design-notes/2026-11-03-submission-bound-review-policy-proposal.md)。
@@ -146,3 +148,10 @@ Reviewer 看到和裁决依据的内容来自提交时不可变 snapshot，政�
 - 2026-10-26：关联用户接受的正式策略发布与真实变化验收；保持现有正式定义读模型和字段不变。
 - 2026-10-16：用户接受 v3 正式检查定义及详情输出扩展，保持历史策略语义。
 - 2026-10-07：补足 UC004/005 未交付的 Reviewer 读取面，设计进入 `ACCEPTED`。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+审核详情展示冻结的类型化 Scope 声明及派生精确脚本引用。optional 具有相同脚本审核前置，实时来源确认不修改审核快照、policyBinding 或终态。关联正文读取继续按 UC048，用户同意由 Auth 处理。

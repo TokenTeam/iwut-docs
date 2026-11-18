@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与范围
 
 > developerStatus 为 `APPROVED` 的 Application 当前管理员，在一个已有 stable 基线的 rpcApiMajor 分区中建立、调整、替换或清空 Grey rollout，使已登录用户能够被服务端稳定地分入 Grey 或 Stable。
@@ -354,3 +356,12 @@ Mongo migration 预留为 `0017_grey_rollout`：
 
 - 2026-10-04：建立 UC-APP-021 提案；定义 Stable 基线、万分比分流、连续 rollout cohort、按风险方向复检和 GREY OAuth 扩展。
 - 2026-10-04：设计获接受，进入实现；不改变分桶、cohort 生命周期或按风险方向复检语义。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+Grey 首次建立、换版和实际比例调整继续复核全部精确脚本及本地资源/内容确认。扩大按 UC007 执行逐项 Scope 预检，缩小不新增外部依赖，Clear 不受同步失败阻断。
+
+cohort 选择只确定版本，实际可执行脚本由 Auth 内容授权决定。optional 未同意不触发 Grey/Stable 换版，旧凭据不因 rollout 变化取得新内容。

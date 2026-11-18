@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与参与者
 
 用户已确认：拒绝某一 ScriptVersion 后，自动拒绝所有引用它且所属 Application 仍为 ACTIVE 的待审 ApplicationVersion；已关闭应用按 BR-SDP-006 保存关闭豁免。由 App 内部持久 worker 有界完成；不开放普通用户、Gateway 或外部 SYSTEM 的任意批量拒绝接口。脚本 Reviewer 触发原始拒绝，worker 只执行该既存义务。
@@ -46,3 +48,12 @@
 - 关闭和级联两个提交胜序均覆盖，关闭先提交则保存关联真实关闭事实的 APPLICATION_CLOSED 豁免，级联先提交则保留唯一拒绝决定。完成查询区分实际拒绝、既有终态和关闭豁免，关闭历史中的 PENDING 不阻止合法完成。
 - 与人工/资格拒绝竞争保留赢家；已批准历史不被改写；等待 SYSTEM 时任务可见且应用不能批准。
 - 拒绝后应用恢复草稿并改用新脚本，旧任务不能拒绝新的 Review attempt。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+拒绝级联继续覆盖所有引用该精确版本的待审应用，包括从 optional 声明派生的依赖。分类、用户同意和来源同步不改变源决定、两个提交胜序、关闭豁免或 COMPLETE 判据。
+
+RESOURCE_STATE 与 CONTENT_REGISTRATION 具有独立同步聚合。Auth 故障不阻断本地拒绝及级联，也不删除其它获批历史内容。来源任务完成不能冒充级联完成。

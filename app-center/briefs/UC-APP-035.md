@@ -270,6 +270,12 @@ validator 要求所有字段存在、禁止额外字段，并验证 UUIDv7、正
 
 本用例不需要 Auth schema/API 变化或真实 OAuth 流程，因此不以 `make check-auth-app` 作为最低验收层级。若实现需要删除 Review/Publication 历史、增加 `ABANDONED` reviewStatus、调用 Auth 或清理跨服务 grant/token，说明范围已偏离本用例，必须返回设计层重新评审。
 
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+放弃应用草稿不删除脚本资源、Auth 内容登记、用户同意或其它审核依赖。派生脚本关系随原草稿放弃流程处理，abandonment 幂等与归属检查沿原规则。
+
 ## 业务规则（UC-APP-035 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-035-abandon-unsubmitted-application-version-draft.md#br-ver-026 -->
@@ -651,7 +657,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-APP-035`（use-cases/UC-APP-035-abandon-unsubmitted-application-version-draft.md）：变更记录
-- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收
+- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收、脚本 Scope 与内容授权待审增量
 - `ADR-003`（adr/ADR-003-go-package-and-dependency-boundaries.md）：背景、考虑过的替代方案、结果、关联文档
 - `ADR-004`（adr/ADR-004-mongodb-transactions-and-schema-management.md）：背景、政策发布回执与恢复、考虑过的替代方案、结果、关联文档
 - `ADR-005`（adr/ADR-005-domain-errors-and-transport-mapping.md）：背景、考虑过的替代方案、结果、关联文档
@@ -663,8 +669,8 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-035-abandon-unsubmitted-application-version-draft.md` | 285 | `c1239cb68b8c` |
-| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 62 | `b525385463a4` |
+| `use-cases/UC-APP-035-abandon-unsubmitted-application-version-draft.md` | 294 | `9d0be00151ed` |
+| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 75 | `a4d397f5f7de` |
 | `adr/ADR-003-go-package-and-dependency-boundaries.md` | 116 | `b527b510a412` |
 | `adr/ADR-004-mongodb-transactions-and-schema-management.md` | 95 | `e5b3c28706bc` |
 | `adr/ADR-005-domain-errors-and-transport-mapping.md` | 86 | `e41140b4e0bc` |

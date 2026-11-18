@@ -15,7 +15,7 @@
 
 | 编号空间 | Next ID |
 | --- | --- |
-| Use Case / App Center | `UC-APP-053` |
+| Use Case / App Center | `UC-APP-054` |
 | Business Rule / Application | `BR-APP-072` |
 | Business Rule / Application Profile | `BR-PRF-057` |
 | Business Rule / ApplicationVersion | `BR-VER-034` |
@@ -26,7 +26,7 @@
 | Business Rule / Application Catalog | `BR-CAT-018` |
 | Business Rule / OAuth Client | `BR-OAC-014` |
 | Business Rule / Application Filter | `BR-FLT-011` |
-| Business Rule / Crawler Script | `BR-SCR-023` |
+| Business Rule / Crawler Script | `BR-SCR-031` |
 | Business Rule / Script Dependency | `BR-SDP-010` |
 | Architecture Decision | `ADR-009` |
 
@@ -39,57 +39,58 @@ Next ID 只是分配提示。新增条目前仍须搜索整个文档目录，确
 | ID | 标题 | 状态 | 权威位置 | 替代项 | 备注 |
 | --- | --- | --- | --- | --- | --- |
 | `UC-APP-001` | 开发者新建应用 | `ACCEPTED` | [UC-APP-001-create-application.md](use-cases/UC-APP-001-create-application.md) | — | — |
-| `UC-APP-002` | 创建应用版本 | `ACCEPTED` | [UC-APP-002-create-application-version.md](use-cases/UC-APP-002-create-application-version.md) | — | — |
-| `UC-APP-003` | 更新草稿应用版本 | `ACCEPTED` | [UC-APP-003-update-draft-application-version.md](use-cases/UC-APP-003-update-draft-application-version.md) | — | — |
-| `UC-APP-004` | 提交应用版本审核 | `ACCEPTED` | [UC-APP-004-submit-application-version-review.md](use-cases/UC-APP-004-submit-application-version-review.md) | — | 2026-11-04 接受提交时固定审核策略的修订。 |
-| `UC-APP-005` | 审核应用版本 | `ACCEPTED` | [UC-APP-005-decide-application-version-review.md](use-cases/UC-APP-005-decide-application-version-review.md) | — | 2026-11-04 接受提交时固定审核策略的修订。 |
-| `UC-APP-006` | 将被拒绝的应用版本恢复为草稿 | `ACCEPTED` | [UC-APP-006-restore-rejected-version-to-draft.md](use-cases/UC-APP-006-restore-rejected-version-to-draft.md) | — | — |
-| `UC-APP-007` | 将已批准应用版本放入测试发布槽位 | `ACCEPTED` | [UC-APP-007-place-approved-version-in-test-slot.md](use-cases/UC-APP-007-place-approved-version-in-test-slot.md) | — | — |
+| `UC-APP-002` | 创建应用版本 | `ACCEPTED` | [UC-APP-002-create-application-version.md](use-cases/UC-APP-002-create-application-version.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-003` | 更新草稿应用版本 | `ACCEPTED` | [UC-APP-003-update-draft-application-version.md](use-cases/UC-APP-003-update-draft-application-version.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-004` | 提交应用版本审核 | `ACCEPTED` | [UC-APP-004-submit-application-version-review.md](use-cases/UC-APP-004-submit-application-version-review.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-005` | 审核应用版本 | `ACCEPTED` | [UC-APP-005-decide-application-version-review.md](use-cases/UC-APP-005-decide-application-version-review.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-006` | 将被拒绝的应用版本恢复为草稿 | `ACCEPTED` | [UC-APP-006-restore-rejected-version-to-draft.md](use-cases/UC-APP-006-restore-rejected-version-to-draft.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-007` | 将已批准应用版本放入测试发布槽位 | `ACCEPTED` | [UC-APP-007-place-approved-version-in-test-slot.md](use-cases/UC-APP-007-place-approved-version-in-test-slot.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
 | `UC-APP-008` | 创建或轮换 Tester 加入链接 | `ACCEPTED` | [UC-APP-008-create-or-rotate-tester-join-link.md](use-cases/UC-APP-008-create-or-rotate-tester-join-link.md) | — | — |
 | `UC-APP-009` | 通过有效链接加入 Application Tester 列表 | `ACCEPTED` | [UC-APP-009-join-application-as-tester.md](use-cases/UC-APP-009-join-application-as-tester.md) | — | — |
 | `UC-APP-010` | 管理员移除 Application Tester | `ACCEPTED` | [UC-APP-010-remove-application-tester.md](use-cases/UC-APP-010-remove-application-tester.md) | — | — |
 | `UC-APP-011` | 管理员显式撤销 Tester 加入链接 | `ACCEPTED` | [UC-APP-011-revoke-tester-join-link.md](use-cases/UC-APP-011-revoke-tester-join-link.md) | — | — |
-| `UC-APP-012` | 为 Tester 解析 Application 的 test 启动目标 | `ACCEPTED` | [UC-APP-012-resolve-test-launch-target-for-tester.md](use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md) | — | — |
+| `UC-APP-012` | 为 Tester 解析 Application 的 test 启动目标 | `ACCEPTED` | [UC-APP-012-resolve-test-launch-target-for-tester.md](use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
 | `UC-APP-013` | 创建应用公开资料修订草稿 | `ACCEPTED` | [UC-APP-013-create-application-profile-revision.md](use-cases/UC-APP-013-create-application-profile-revision.md) | — | — |
 | `UC-APP-014` | 更新应用公开资料修订草稿 | `ACCEPTED` | [UC-APP-014-update-draft-application-profile-revision.md](use-cases/UC-APP-014-update-draft-application-profile-revision.md) | — | — |
 | `UC-APP-015` | 提交应用公开资料修订审核 | `ACCEPTED` | [UC-APP-015-submit-application-profile-revision-review.md](use-cases/UC-APP-015-submit-application-profile-revision-review.md) | — | 2026-11-04 接受提交时固定审核策略的修订。 |
 | `UC-APP-016` | 审核应用公开资料修订 | `ACCEPTED` | [UC-APP-016-decide-application-profile-revision-review.md](use-cases/UC-APP-016-decide-application-profile-revision-review.md) | — | 2026-11-04 接受提交时固定审核策略的修订。 |
 | `UC-APP-017` | 将被拒绝的应用公开资料修订恢复为草稿 | `SUPERSEDED` | [归档重建](archive/UC-APP-017-restore-rejected-profile-revision-to-draft.md) | [UC-APP-013](use-cases/UC-APP-013-create-application-profile-revision.md)＋[UC-APP-016 / BR-PRF-031](use-cases/UC-APP-016-decide-application-profile-revision-review.md#br-prf-031) | 提案已废弃，不进入待实现清单；以新建独立修订取代服务端恢复。 |
 | `UC-APP-018` | 管理应用 OAuth Client | `ACCEPTED` | [UC-APP-018](use-cases/UC-APP-018-manage-oauth-client.md) | — | 管理后端及 UC019 provider/runtime 已完成；STABLE/GREY 由 UC020/021 补齐。 |
-| `UC-APP-019` | 为 Auth 解析 OAuth 应用授权上下文 | `ACCEPTED` | [UC-APP-019](use-cases/UC-APP-019-resolve-oauth-authorization-context.md) | — | — |
-| `UC-APP-020` | 管理稳定发布槽位 | `ACCEPTED` | [UC-APP-020](use-cases/UC-APP-020-manage-stable-publication-slot.md) | — | — |
-| `UC-APP-021` | 管理灰度发布 | `ACCEPTED` | [UC-APP-021](use-cases/UC-APP-021-manage-grey-rollout.md) | — | Stable 基线、确定性 cohort、比例调整、清空与 GREY OAuth 已实现；见 implements。 |
+| `UC-APP-019` | 为 Auth 解析 OAuth 应用授权上下文 | `ACCEPTED` | [UC-APP-019](use-cases/UC-APP-019-resolve-oauth-authorization-context.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-020` | 管理稳定发布槽位 | `ACCEPTED` | [UC-APP-020](use-cases/UC-APP-020-manage-stable-publication-slot.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-021` | 管理灰度发布 | `ACCEPTED` | [UC-APP-021](use-cases/UC-APP-021-manage-grey-rollout.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
 | `UC-APP-022` | 管理 Application Filter | `ACCEPTED` | [UC-APP-022](use-cases/UC-APP-022-manage-application-filter.md) | — | 无审核的 Application 级不可变 Revision、类型化规则和客户端求值契约；后端管理纵切片已交付。 |
-| `UC-APP-023` | 解析 Application 的统一启动目标 | `ACCEPTED` | [UC-APP-023](use-cases/UC-APP-023-resolve-unified-launch-target.md) | — | 统一 Test/Grey/Stable 单 Application 解析；后续 Catalog 列表与详情复用。 |
-| `UC-APP-024` | 查询普通 Application Catalog 列表与详情 | `ACCEPTED` | [UC-APP-024](use-cases/UC-APP-024-query-public-application-catalog.md) | — | Stable-backed 普通目录，组合公开 Profile、UC023 唯一目标与 Filter。 |
+| `UC-APP-023` | 解析 Application 的统一启动目标 | `ACCEPTED` | [UC-APP-023](use-cases/UC-APP-023-resolve-unified-launch-target.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-024` | 查询普通 Application Catalog 列表与详情 | `ACCEPTED` | [UC-APP-024](use-cases/UC-APP-024-query-public-application-catalog.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
 | `UC-APP-025` | 协调账号归属退出与个人状态清理 | `ACCEPTED` | [UC-APP-025](use-cases/UC-APP-025-coordinate-account-owner-exit.md) | — | Auth 治理交付依赖，零归属屏障与注销个人状态清理。 |
 | `UC-APP-026` | 转让 Application 管理权 | `ACCEPTED` | [UC-APP-026](use-cases/UC-APP-026-transfer-application-administration.md) | — | 发起—接受转让、配额原子移动、账号退出屏障及可选 CONFIDENTIAL secret 轮换。 |
 | `UC-APP-027` | 关闭 Application | `ACCEPTED` | [UC-APP-027](use-cases/UC-APP-027-close-application.md) | — | 不可逆 CLOSING/CLOSED、本地即时隔离、配额释放和持久 Auth 授权撤销收敛。 |
 | `UC-APP-028` | 暂停与恢复 Application | `ACCEPTED` | [UC-APP-028](use-cases/UC-APP-028-suspend-and-restore-application.md) | — | 平台运维精确权限、正交可用状态、运行/OAuth 在线门禁与可恢复配置保留。 |
-| `UC-APP-029` | 查询我的 Application 列表与管理详情 | `ACCEPTED` | [UC-APP-029](use-cases/UC-APP-029-query-owned-application-management.md) | — | 当前管理员私有列表与一致管理快照。 |
-| `UC-APP-030` | 查询 ApplicationVersion 审核队列与审核详情 | `ACCEPTED` | [UC-APP-030](use-cases/UC-APP-030-query-application-version-reviews.md) | — | 2026-11-04 接受提交时固定审核策略的修订。 |
+| `UC-APP-029` | 查询我的 Application 列表与管理详情 | `ACCEPTED` | [UC-APP-029](use-cases/UC-APP-029-query-owned-application-management.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-030` | 查询 ApplicationVersion 审核队列与审核详情 | `ACCEPTED` | [UC-APP-030](use-cases/UC-APP-030-query-application-version-reviews.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
 | `UC-APP-031` | 查询 ApplicationProfileRevision 审核队列与审核详情 | `ACCEPTED` | [UC-APP-031](use-cases/UC-APP-031-query-application-profile-reviews.md) | — | 2026-11-04 接受提交时固定审核策略的修订。 |
 | `UC-APP-032` | 修改 Application 技术名称 | `SUPERSEDED` | [归档提案](archive/UC-APP-032-rename-application.md) | [UC-APP-001 / BR-APP-003](use-cases/UC-APP-001-create-application.md#br-app-003) | 提案已废弃，不进入待实现清单；技术名称创建后不可修改，显示名称由 ProfileRevision.displayName 承担。 |
 | `UC-APP-033` | 归档与重新上线 Application | `ACCEPTED` | [UC-APP-033](use-cases/UC-APP-033-archive-and-unarchive-application.md) | — | 已确认采用管理员控制的整 Application 在线门禁；普通 Catalog 隐藏仍使用 Stable clear。 |
-| `UC-APP-034` | 查询我的 ApplicationVersion 列表与详情 | `ACCEPTED` | [UC-APP-034](use-cases/UC-APP-034-query-owned-application-versions.md) | — | 当前管理员私有 Version 历史与当前详情；Reviewer 查询继续使用 UC030。 |
-| `UC-APP-035` | 放弃从未提交审核的 ApplicationVersion 草稿 | `ACCEPTED` | [UC-APP-035](use-cases/UC-APP-035-abandon-unsubmitted-application-version-draft.md) | — | 仅允许放弃无任何 Review attempt 的 DRAFT；通用“未发布版本删除”不在范围内。 |
+| `UC-APP-034` | 查询我的 ApplicationVersion 列表与详情 | `ACCEPTED` | [UC-APP-034](use-cases/UC-APP-034-query-owned-application-versions.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-035` | 放弃从未提交审核的 ApplicationVersion 草稿 | `ACCEPTED` | [UC-APP-035](use-cases/UC-APP-035-abandon-unsubmitted-application-version-draft.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
 | `UC-APP-036` | 清空测试发布槽位 | `ACCEPTED` | [UC-APP-036](use-cases/UC-APP-036-clear-test-publication-slot.md) | — | Test clear、共享 OCC、EMPTY、审计及真实 Auth 在线门禁已实现并验收；见 implements。 |
 | `UC-APP-037` | 查询 Application Tester 管理视图 | `ACCEPTED` | [UC-APP-037](use-cases/UC-APP-037-query-application-tester-management.md) | — | 容量与私有历史查询后端已完成；REMOVED 分页保留、界面可不展示。 |
-| `UC-APP-038` | 查询我参与的测试 Application | `ACCEPTED` | [UC-APP-038](use-cases/UC-APP-038-query-my-test-applications.md) | — | 本人 ACTIVE 参与、暂不可用卡片、门禁隐藏与纯 Test 后端已完成；见 implements。 |
+| `UC-APP-038` | 查询我参与的测试 Application | `ACCEPTED` | [UC-APP-038](use-cases/UC-APP-038-query-my-test-applications.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
 | `UC-APP-039` | 查询我的 ApplicationProfileRevision 列表与详情 | `ACCEPTED` | [UC-APP-039](use-cases/UC-APP-039-query-owned-application-profile-revisions.md) | — | 管理员私有查询后端 COMPLETE；API/完整验收见 implements。 |
 | `UC-APP-040` | Tester 主动退出 Application 测试 | `ACCEPTED` | [UC-APP-040](use-cases/UC-APP-040-leave-application-as-tester.md) | — | 本人指定 episode 退出、历史/幂等/容量与保留状态后端已完成并验收；见 implements。 |
-| `UC-APP-041` | 管理本人爬虫脚本资源 | `ACCEPTED` | [UC-APP-041](use-cases/UC-APP-041-manage-script-resource.md) | — | 2026-11-11 用户确认本人上传与归属。 |
-| `UC-APP-042` | 创建与编辑脚本版本草稿 | `ACCEPTED` | [UC-APP-042](use-cases/UC-APP-042-manage-script-version-draft.md) | — | 2026-11-06 设计接受。 |
-| `UC-APP-043` | 提交脚本版本审核 | `ACCEPTED` | [UC-APP-043](use-cases/UC-APP-043-submit-script-version-review.md) | — | 2026-11-06 设计接受。 |
-| `UC-APP-044` | 审核脚本版本 | `ACCEPTED` | [UC-APP-044](use-cases/UC-APP-044-decide-script-version-review.md) | — | 2026-11-06 设计接受。 |
-| `UC-APP-045` | 查询脚本管理与审核视图 | `ACCEPTED` | [UC-APP-045](use-cases/UC-APP-045-query-script-management-and-reviews.md) | — | 2026-11-06 设计接受。 |
-| `UC-APP-046` | 管理脚本独立发布与分发门禁 | `ACCEPTED` | [UC-APP-046](use-cases/UC-APP-046-manage-script-publication.md) | — | 2026-11-06 设计接受。 |
-| `UC-APP-047` | 查询脚本独立分发与应用精确内容 | `ACCEPTED` | [UC-APP-047](use-cases/UC-APP-047-resolve-application-script-content.md) | — | 2026-11-06 设计接受。 |
-| `UC-APP-048` | 管理应用版本的脚本审核依赖 | `ACCEPTED` | [UC-APP-048](use-cases/UC-APP-048-manage-application-script-dependencies.md) | — | 2026-11-06 设计接受。 |
-| `UC-APP-049` | 因脚本拒绝自动拒绝关联待审应用 | `ACCEPTED` | [UC-APP-049](use-cases/UC-APP-049-cascade-script-rejection.md) | — | 2026-11-06 设计接受。 |
+| `UC-APP-041` | 管理本人爬虫脚本资源 | `ACCEPTED` | [UC-APP-041](use-cases/UC-APP-041-manage-script-resource.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-042` | 创建与编辑脚本版本草稿 | `ACCEPTED` | [UC-APP-042](use-cases/UC-APP-042-manage-script-version-draft.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-043` | 提交脚本版本审核 | `ACCEPTED` | [UC-APP-043](use-cases/UC-APP-043-submit-script-version-review.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-044` | 审核脚本版本 | `ACCEPTED` | [UC-APP-044](use-cases/UC-APP-044-decide-script-version-review.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-045` | 查询脚本管理与审核视图 | `ACCEPTED` | [UC-APP-045](use-cases/UC-APP-045-query-script-management-and-reviews.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-046` | 管理脚本独立发布与分发门禁 | `ACCEPTED` | [UC-APP-046](use-cases/UC-APP-046-manage-script-publication.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-047` | 查询脚本独立分发与应用精确内容 | `ACCEPTED` | [UC-APP-047](use-cases/UC-APP-047-resolve-application-script-content.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-048` | 管理应用版本的脚本审核依赖 | `ACCEPTED` | [UC-APP-048](use-cases/UC-APP-048-manage-application-script-dependencies.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
+| `UC-APP-049` | 因脚本拒绝自动拒绝关联待审应用 | `ACCEPTED` | [UC-APP-049](use-cases/UC-APP-049-cascade-script-rejection.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
 | `UC-APP-050` | 查询我的待接收 Application 管理权转让 | `ACCEPTED` | [UC-APP-050](use-cases/UC-APP-050-query-incoming-application-admin-transfers.md) | — | 2026-11-08 用户接受；先串行实现本人入站只读查询。 |
 | `UC-APP-051` | 查询平台 Application 管理目录与摘要 | `ACCEPTED` | [UC-APP-051](use-cases/UC-APP-051-query-platform-application-directory.md) | — | 2026-11-08 用户接受App范围；Auth权限设计独立交审。 |
 | `UC-APP-052` | 查询 Application 管理动态与历史记录 | `ACCEPTED` | [UC-APP-052](use-cases/UC-APP-052-query-application-management-activity.md) | — | 2026-11-09 App后端COMPLETE，完整backend24/24；Gateway联验及四后端push完成，Console不推进。 |
+| `UC-APP-053` | 同步脚本 Scope 来源与内容授权事实 | `ACCEPTED` | [UC-APP-053](use-cases/UC-APP-053-synchronize-script-scope-source.md) | — | 2026-11-18 用户确认设计并授权实施。 |
 
 ## Business Rules
 
@@ -504,6 +505,15 @@ Next ID 只是分配提示。新增条目前仍须搜索整个文档目录，确
 | `BR-SCR-021` | 内容获取的资格与字节一致性 | Authorization / Content | [UC-APP-047](use-cases/UC-APP-047-resolve-application-script-content.md#br-scr-021) | — | — |
 | `BR-SCR-022` | 独立已发布脚本的查询与获取 | Distribution / Authorization | [UC-APP-047](use-cases/UC-APP-047-resolve-application-script-content.md#br-scr-022) | — | — |
 
+| `BR-SCR-023` | 稳定 Scope 身份与结构化来源 | Consistency / Boundary | [UC-APP-053](use-cases/UC-APP-053-synchronize-script-scope-source.md#br-scr-023) | — | PROPOSED，待整批确认。 |
+| `BR-SCR-024` | 首次登记与完整来源目标 | Consistency / Boundary | [UC-APP-053](use-cases/UC-APP-053-synchronize-script-scope-source.md#br-scr-024) | — | PROPOSED，待整批确认。 |
+| `BR-SCR-025` | 来源变更与待办同事务提交 | Consistency / Boundary | [UC-APP-053](use-cases/UC-APP-053-synchronize-script-scope-source.md#br-scr-025) | — | PROPOSED，待整批确认。 |
+| `BR-SCR-026` | 精确确认与旧回执隔离 | Consistency / Boundary | [UC-APP-053](use-cases/UC-APP-053-synchronize-script-scope-source.md#br-scr-026) | — | PROPOSED，待整批确认。 |
+| `BR-SCR-027` | 恢复、对账与有界处理 | Consistency / Boundary | [UC-APP-053](use-cases/UC-APP-053-synchronize-script-scope-source.md#br-scr-027) | — | PROPOSED，待整批确认。 |
+| `BR-SCR-028` | 本地结果、同步状态与业务门禁 | Consistency / Boundary | [UC-APP-053](use-cases/UC-APP-053-synchronize-script-scope-source.md#br-scr-028) | — | PROPOSED，待整批确认。 |
+| `BR-SCR-029` | 内容指纹与精确运行目标 | Consistency / Boundary | [UC-APP-053](use-cases/UC-APP-053-synchronize-script-scope-source.md#br-scr-029) | — | PROPOSED，待整批确认。 |
+| `BR-SCR-030` | 精确依赖、权限声明与凭据上限 | Consistency / Boundary | [UC-APP-053](use-cases/UC-APP-053-synchronize-script-scope-source.md#br-scr-030) | — | PROPOSED，待整批确认。 |
+
 ### Script Dependency (`BR-SDP`)
 
 | ID | 标题 | 类型 | 权威位置 | 替代项 | 备注 |
@@ -522,14 +532,14 @@ Next ID 只是分配提示。新增条目前仍须搜索整个文档目录，确
 
 | ID | 标题 | 状态 | 权威位置 | 替代项 | 备注 |
 | --- | --- | --- | --- | --- | --- |
-| `ADR-001` | Scope Catalog 权威来源与缓存 | `ACCEPTED` | [ADR-001-scope-catalog-cache.md](adr/ADR-001-scope-catalog-cache.md) | — | App Center 已实现有界缓存、失败关闭和 revision 对账。 |
+| `ADR-001` | Scope Catalog 权威来源与缓存 | `ACCEPTED` | [ADR-001-scope-catalog-cache.md](adr/ADR-001-scope-catalog-cache.md) | — | 含 2026-11-18 PROPOSED 来源/单项 Scope 增量。 |
 | `ADR-002` | ApplicationPublication 按 RPC API major 分区 | `ACCEPTED` | [ADR-002-partition-publication-by-rpc-api-major.md](adr/ADR-002-partition-publication-by-rpc-api-major.md) | — | UC-APP-007/012/019 已按该分区实现并验证。 |
 | `ADR-003` | Go package 与依赖边界 | `ACCEPTED` | [ADR-003-go-package-and-dependency-boundaries.md](adr/ADR-003-go-package-and-dependency-boundaries.md) | — | 代码仓库根目录的 architecture test 自动执行核心边界。 |
 | `ADR-004` | MongoDB 事务与 Schema 管理 | `ACCEPTED` | [ADR-004-mongodb-transactions-and-schema-management.md](adr/ADR-004-mongodb-transactions-and-schema-management.md) | — | 显式 migration、事务重试与真实副本集验证已成为实现基线。 |
 | `ADR-005` | 领域错误与 Transport 映射 | `ACCEPTED` | [ADR-005-domain-errors-and-transport-mapping.md](adr/ADR-005-domain-errors-and-transport-mapping.md) | — | 稳定 reason 与 HTTP/gRPC 映射已在现有纵切片统一使用。 |
 | `ADR-006` | Proto v1 与独立 API 仓库协作 | `ACCEPTED` | [ADR-006-proto-v1-and-api-repository.md](adr/ADR-006-proto-v1-and-api-repository.md) | — | — |
 | `ADR-007` | App Center 可观测性基线 | `ACCEPTED` | [ADR-007-observability-baseline.md](adr/ADR-007-observability-baseline.md) | — | 结构化日志、OTLP trace/metric、低基数标签及 HTTP/gRPC health。 |
-| `ADR-008` | 脚本依赖同库事务与拒绝级联 | `ACCEPTED` | [ADR-008-script-dependency-transactions-and-cascade.md](adr/ADR-008-script-dependency-transactions-and-cascade.md) | — | 2026-11-06 设计接受。 |
+| `ADR-008` | 脚本依赖同库事务与拒绝级联 | `ACCEPTED` | [ADR-008-script-dependency-transactions-and-cascade.md](adr/ADR-008-script-dependency-transactions-and-cascade.md) | — | 含 2026-11-18 PROPOSED 来源/单项 Scope 增量。 |
 
 ## 注册表维护规则
 

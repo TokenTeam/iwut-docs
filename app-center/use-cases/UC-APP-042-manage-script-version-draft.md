@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与输入
 
 符合 [BR-SCR-002](UC-APP-041-manage-script-resource.md#br-scr-002) 的 Developer 为本人资源创建独立版本草稿，或完整替换 DRAFT 内容。上传以保存脚本文本完成。`CreateOwnScriptVersionDraft` 使用 `POST /v1/users/me/script-resources/{resource_id}/versions`。`ReplaceOwnScriptVersionDraft` 使用 `PUT /v1/users/me/script-resources/{resource_id}/versions/{version_id}/draft`。
@@ -36,3 +38,12 @@ ScriptVersion 使用独立 UUIDv7，并永久绑定一个 ScriptResource。versi
 - 空白、超限、非法编码失败；含换行/BOM/不同 JSON 键顺序的受理文本逐字节往返并有对应摘要。
 - 两个编辑及编辑与提交竞争，最多一个消费指定 revision；失败无部分内容更新。
 - 非本人目标与不存在目标统一 NotFound。资格失效或退出栅栏禁止写入。已 SUBMITTED/APPROVED/REJECTED 的版本禁止改稿，历史标签禁止复用。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+原文字节 SHA-256 与 contentFormat 定义内容身份，文本受理继续沿本 UC，不解析脚本或推断授权。相同资源/格式/正文的新 versionId 可复用有效同意，但仍须本版本自身审核和发布事实。
+
+草稿内容不登记 Auth，也不让用户提前授权。首次获批时按 UC044 产生 CONTENT_REGISTRATION。未来 Lua 属不同格式身份，不能按相同文本跨格式复用同意。

@@ -213,6 +213,14 @@ application_tester_memberships:
 - 2026-10-12：产品审核通过，状态转为 ACCEPTED；按本人资格、正常不可用卡片、在线门禁隐藏和纯 Test 解析边界交付。
 - 2026-10-12：开工复核明确规范小写持久化 UUID 的读取边界，保持索引 keyset 与 UUID 二进制顺序一致，不改变 API UUID 解析行为。
 
+<a id="proposed-script-scope"></a>
+
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+Tester 卡片保留参与事实。required 脚本不可用或来源未就绪可阻止启动；optional 未同意或正常不可用只影响对应功能，不使整个卡片不可启动。独立下载成功不能代替应用授权。
+
 ## 业务规则（UC-APP-038 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-038-query-my-test-applications.md#br-cat-011 -->
@@ -757,11 +765,11 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 - `UC-APP-025`（use-cases/UC-APP-025-coordinate-account-owner-exit.md）：目标与范围、主流程与 API、数据与验收、交付依赖
 - `UC-APP-028`（use-cases/UC-APP-028-suspend-and-restore-application.md）：目标与范围、参与者与依赖、输入、输出与 API 草图、正交状态模型、暂停流程、恢复流程、暂停期间的行为、OAuth 在线检查与残余窗口、领域与数据模型、错误语义、并发与验收场景、实现依赖与启用边界、变更记录
 - `UC-APP-033`（use-cases/UC-APP-033-archive-and-unarchive-application.md）：设计结论、目标与范围、参与者与授权、输入、输出与 API 草图、正交状态模型、归档流程、取消归档流程、ARCHIVED 期间的行为、OAuth 在线检查与残余窗口、领域与数据模型、错误语义、并发与验收场景、实现依赖与交付边界、变更记录
-- `UC-APP-024`（use-cases/UC-APP-024-query-public-application-catalog.md）：目标与范围、已有依赖与组合边界、输入与身份、普通公开候选资格、目标解析与 Filter 组合、公开结果模型、列表、排序与分页、列表主流程、详情主流程、错误与部分结果、最小查询模型与持久化影响、API 草图、验收场景、依赖检查与待确认设计选择、后续设计顺序、UC047 发布与运行联合门禁、变更记录
+- `UC-APP-024`（use-cases/UC-APP-024-query-public-application-catalog.md）：目标与范围、已有依赖与组合边界、输入与身份、普通公开候选资格、目标解析与 Filter 组合、公开结果模型、列表、排序与分页、列表主流程、详情主流程、错误与部分结果、最小查询模型与持久化影响、API 草图、验收场景、依赖检查与待确认设计选择、后续设计顺序、UC047 发布与运行联合门禁、变更记录、脚本 Scope 与内容授权待审增量
 - `UC-APP-016`（use-cases/UC-APP-016-decide-application-profile-revision-review.md）：修订范围与审核状态、目标与边界、参与者与输入、成功结果、主流程、失败结果、领域模型影响、初始化与实时门禁、验收场景、后续方向、实现依赖与交付边界、API 实现契约、变更记录
 - `UC-APP-036`（use-cases/UC-APP-036-clear-test-publication-slot.md）：设计结论、目标与范围、参与者与授权、输入与 API 草图、主流程与 no-op、清空前检查的边界、PublicationHistory 与迁移、在线效果与 OAuth 边界、并发与错误、引用规则与实现输入、验收与交付边界、变更记录
-- `UC-APP-012`（use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md）：目标与范围、业务边界、输入与身份、主流程、异常流程、最小查询模型、用例端口、API 草图、测试与验收、实现依赖与交付边界、后续用例、UC047 发布与运行联合门禁、变更记录
-- `UC-APP-047`（use-cases/UC-APP-047-resolve-application-script-content.md）：目标与范围、正式分发接口、内容与传输预算、事实一致性与写入排序、既有入口的稳定映射、新接口错误、验收
+- `UC-APP-012`（use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md）：目标与范围、业务边界、输入与身份、主流程、异常流程、最小查询模型、用例端口、API 草图、测试与验收、实现依赖与交付边界、后续用例、UC047 发布与运行联合门禁、变更记录、脚本 Scope 与内容授权待审增量
+- `UC-APP-047`（use-cases/UC-APP-047-resolve-application-script-content.md）：目标与范围、正式分发接口、内容与传输预算、事实一致性与写入排序、既有入口的稳定映射、新接口错误、验收、脚本 Scope 与内容授权待审增量
 - `ADR-003`（adr/ADR-003-go-package-and-dependency-boundaries.md）：背景、考虑过的替代方案、结果、关联文档
 - `ADR-004`（adr/ADR-004-mongodb-transactions-and-schema-management.md）：背景、政策发布回执与恢复、考虑过的替代方案、结果、关联文档
 - `ADR-005`（adr/ADR-005-domain-errors-and-transport-mapping.md）：背景、考虑过的替代方案、结果、关联文档
@@ -773,15 +781,15 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-038-query-my-test-applications.md` | 218 | `492b7af3c54f` |
+| `use-cases/UC-APP-038-query-my-test-applications.md` | 227 | `ecb3df6f96fc` |
 | `use-cases/UC-APP-025-coordinate-account-owner-exit.md` | 69 | `830ba8fcb45d` |
 | `use-cases/UC-APP-028-suspend-and-restore-application.md` | 273 | `1ada06422863` |
 | `use-cases/UC-APP-033-archive-and-unarchive-application.md` | 283 | `e9e406a93d2d` |
-| `use-cases/UC-APP-024-query-public-application-catalog.md` | 344 | `6baf8e7d5fb8` |
+| `use-cases/UC-APP-024-query-public-application-catalog.md` | 353 | `6bda11464d70` |
 | `use-cases/UC-APP-016-decide-application-profile-revision-review.md` | 355 | `3accba97b741` |
 | `use-cases/UC-APP-036-clear-test-publication-slot.md` | 180 | `e0aa209d3e5f` |
-| `use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md` | 407 | `d5101bb5e28d` |
-| `use-cases/UC-APP-047-resolve-application-script-content.md` | 112 | `eb7fc45df935` |
+| `use-cases/UC-APP-012-resolve-test-launch-target-for-tester.md` | 418 | `8c7ce6f32184` |
+| `use-cases/UC-APP-047-resolve-application-script-content.md` | 125 | `7057ee30cce7` |
 | `adr/ADR-003-go-package-and-dependency-boundaries.md` | 116 | `b527b510a412` |
 | `adr/ADR-004-mongodb-transactions-and-schema-management.md` | 95 | `e5b3c28706bc` |
 | `adr/ADR-005-domain-errors-and-transport-mapping.md` | 86 | `e41140b4e0bc` |

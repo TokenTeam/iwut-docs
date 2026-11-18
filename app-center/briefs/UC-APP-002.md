@@ -213,6 +213,16 @@ API 测试：
 
 Auth Scope Catalog 快照读取已经建立提供方 [UC-AUTH-001](../../auth-center/use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md)、根级 [v1 共享契约](../../platform/contracts/auth-scope-catalog-v1.md)、可执行 Proto，以及使用临时硬编码目录的真实 Kratos gRPC provider 纵切。当前仍未闭合内部服务身份与 allowlist、MongoDB 权威目录及 App Center consumer 跨服务 E2E；在这些工作完成前，测试可以调用该 provider 验证生成接口，但生产组装不得把硬编码目录当作 Auth 权威来源。
 
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+应用版本以 required/optional 分类的类型化 Scope 声明作为唯一写入来源。普通项提供 Scope name；脚本项提供稳定 script.<资源UUID> 名称、结构化资源和精确 versionId 引用。App 校验名称与绑定，取得权威 format/digest。具体 DTO 字段名随统一 API 定稿。
+
+scriptReferences 退出客户端独立输入，改由类型化声明派生并保存，供审核快照、反向依赖和查询消费。不能同时接受可分别编辑的 Scope 与脚本列表。本轮采用统一新输入，不建立缺字段兼容分支。所有已声明脚本仍逐精确版本校验，引用最多 16 项，全部 Scope 合计最多 32 项；两个分类内部唯一且相互不交叉。
+
+ScopeCatalog 按 ADR001 待审方案批读本次所需名称，以单项 revision 保存证据。合法待审脚本及首次登记待同步仍可准备草稿，不能将 Auth 暂时缺项等同脚本不存在。
+
 ## 业务规则（UC-APP-002 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-002-create-application-version.md#br-ver-001 -->
@@ -402,6 +412,18 @@ App Center 的 ScopeCatalog adapter 使用每进程 read-through cache：
 
 环境变量只由 config/composition boundary 读取；Cache adapter 通过构造参数接收已经校验的 TTL、Clock 与 snapshot source，不直接读取进程环境。真实 Auth transport 必须实现共享 gRPC 契约；测试可以使用实现同一生成接口的 Auth Server 或 port fake，不得在生产代码中硬编码目录。
 
+#### 脚本 Scope 与内容授权待审增量
+
+本节为 PROPOSED，替代范围是完整目录快照、全目录 revision 审计及全量缓存依赖。Auth 提供方见 [UC001 增量](../../auth-center/use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read)，App 来源和内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+ScopeCatalog 按精确名称批读，每批最多 32 个名称，成功结果覆盖每个请求项且在同一次 Auth snapshot 中读取，每项有独立 revision。目录总容量解除 32 项限制，单应用总 Scope 32、批预算 32、脚本引用 16 分别执行。故障整批失败，不能截断完整目录、把错误当缺项或自动加入额外名称。
+
+校验证据采用逐项 scopeValidation，保存本次 name/revision 及必要状态，不能取不同项最大 revision 冒充目录版本。创建、编辑、提交、批准和发布的接口/审计统一转为逐项证据，旧全目录字段不作为新契约的兼容分支。
+
+缓存按名称及单项 revision 保存并沿用 TTL，有限容量与淘汰防止目录增长形成无限缓存。singleflight 合并同项/相同请求，冷项不触发全目录加载。缺项和停用不得永久缓存，同项 revision 回退或相同 revision 异内容失败关闭。自身来源 ACK 后使对应缓存失效，需要当前来源确认的操作重读并核对该来源版本。
+
+允许待审精确脚本的声明准备、Auth 平台停用和运行内容授权分别按 UC053 核对。App 缓存不作为用户授权证明。来源通过本地事务待办与内部 native gRPC 同步，RESOURCE_STATE 与 CONTENT_REGISTRATION 的版本、操作及确认分别按聚合处理；来源请求不携带 Auth expectedRevision，Auth 只合并 App-owned 字段。管理员仍用单项 expectedRevision，平台停用不能被来源回写覆盖。
+
 ## 平台共享契约（按 spec 显式抽取）
 
 > 这些是 `docs/` 根下的跨系统共享设计输入，**不进入工程基线**；只有本 spec 显式选择的章节才被抽取。
@@ -487,8 +509,8 @@ Provider 与 Consumer 至少共同验证：
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-APP-002`（use-cases/UC-APP-002-create-application-version.md）：当前 ApplicationVersion、旧实现观察、最小领域模型、用例端口、数据模型、对 Application 持久化模型的影响、迁移说明、变更记录
-- `UC-APP-004`（use-cases/UC-APP-004-submit-application-version-review.md）：修订范围与审核状态、目标与范围、提交结果、旧实现观察、输入与身份、主流程、异常流程、策略绑定与提交并发、最小领域模型、用例端口、数据模型、API 草图、测试与验收、后续用例、迁移说明、变更记录
-- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收
+- `UC-APP-004`（use-cases/UC-APP-004-submit-application-version-review.md）：修订范围与审核状态、目标与范围、提交结果、旧实现观察、输入与身份、主流程、异常流程、策略绑定与提交并发、最小领域模型、用例端口、数据模型、API 草图、测试与验收、后续用例、迁移说明、变更记录、脚本 Scope 与内容授权待审增量
+- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收、脚本 Scope 与内容授权待审增量
 - `ADR-001`（adr/ADR-001-scope-catalog-cache.md）：背景、决定、为什么现在不上 RabbitMQ、未来何时引入事件、结果、参考
 - `platform/contracts/auth-scope-catalog-v1.md`（docs 根级共享文档）：目的与所有权、兼容性、关联文档
 
@@ -496,8 +518,8 @@ Provider 与 Consumer 至少共同验证：
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-002-create-application-version.md` | 482 | `36cd857b840a` |
-| `use-cases/UC-APP-004-submit-application-version-review.md` | 545 | `68a3d36062f4` |
-| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 62 | `b525385463a4` |
-| `adr/ADR-001-scope-catalog-cache.md` | 114 | `bfe9459ac5d6` |
+| `use-cases/UC-APP-002-create-application-version.md` | 495 | `f17d821703db` |
+| `use-cases/UC-APP-004-submit-application-version-review.md` | 556 | `d19aaf1d2d78` |
+| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 75 | `a4d397f5f7de` |
+| `adr/ADR-001-scope-catalog-cache.md` | 129 | `49015ece4b7e` |
 | `platform/contracts/auth-scope-catalog-v1.md` | 95 | `d7e2b937c86e` |

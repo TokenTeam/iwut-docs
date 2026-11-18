@@ -1,6 +1,6 @@
 {
   "uc": "UC-APP-021",
-  "note": "Implement Stable-backed Grey rollout set/adjust/replace/clear, deterministic authenticated-user cohorts, risk-directed revalidation, shared Publication OCC/history, GREY OAuth registration and Auth-provider eligibility. Do not implement unified routing, Catalog, Filter, test clear, Application disable, Auth grants/tokens, analytics, atomic promotion, or frontend behavior.",
+  "note": "Includes a PROPOSED 2026-11-18 amendment. Whole-design acceptance is required before implementing that amendment. Implement Stable-backed Grey rollout set/adjust/replace/clear, deterministic authenticated-user cohorts, risk-directed revalidation, shared Publication OCC/history, GREY OAuth registration and Auth-provider eligibility. Do not implement unified routing, Catalog, Filter, test clear, Application disable, Auth grants/tokens, analytics, atomic promotion, or frontend behavior.",
   "uc_sections": [
     "目标与范围",
     "已确认的设计选择",
@@ -12,7 +12,8 @@
     "最小领域模型变化",
     "API 草图",
     "验收场景",
-    "依赖与实现边界"
+    "依赖与实现边界",
+    "脚本 Scope 与内容授权待审增量"
   ],
   "include_own_brs": true,
   "include_external_brs": true,
@@ -20,7 +21,8 @@
     "ADR-001": [
       "决定/权威来源",
       "决定/第一阶段缓存",
-      "决定/多阶段校验"
+      "决定/多阶段校验",
+      "脚本 Scope 与内容授权待审增量"
     ],
     "ADR-002": [
       "决定",

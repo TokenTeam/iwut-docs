@@ -68,6 +68,16 @@
 
 依赖 UC-APP-018、版本依附的 OAuth redirect 配置、版本审核、渠道发布/Tester 与公开资料读取。STABLE/GREY 由已接受并实现的 UC020/021 扩展；权威 Scope Catalog 与启用检查由现行 Auth 契约承担。运行查询同时依赖 [BR-SCR-020](../use-cases/UC-APP-047-resolve-application-script-content.md#br-scr-020)，不复制 Auth 的 Scope 决策。
 
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+Auth provider 从同一次 App snapshot 返回完整类型化受审声明及精确内容绑定，包括 scopeName、resourceId、versionId、contentFormat/digest、required/optional 和资源/内容同步状态。输入声明来自批准快照，不从 head、标签或客户端摘要拼装。
+
+required 脚本保留资格和就绪门禁，optional 未同意或正常不可用不使其它必需授权失败；provider 区分已知不可用和关系损坏，后者失败关闭。Auth 负责实际请求、同意和凭据 ceiling，App 不签发用户 token。授权、兑换及访问重核内容绑定与运行 tuple，旧 token/refresh 不随 grant 新增内容扩大。
+
+个人独立下载不产生应用同意。专用内容能力的资源/宿主消费、Session 四接口和未完成 Host consent/Bridge 边界见 UC053。sector 回调并集不承担内容授权。
+
 ## 业务规则（UC-APP-019 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-019-resolve-oauth-authorization-context.md#br-oac-006 -->
@@ -392,9 +402,9 @@ App Center registry 中 `iwut-auth-center` 允许上述五个 `app.oauth.*` perm
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-APP-019`（use-cases/UC-APP-019-resolve-oauth-authorization-context.md）：UC047 发布与运行联合门禁、变更记录
-- `UC-APP-020`（use-cases/UC-APP-020-manage-stable-publication-slot.md）：目标与范围、已确认的设计选择、输入与身份、设置或替换主流程、清空主流程、异常流程、最小领域模型变化、API 草图、验收场景、依赖与实现边界、后续设计顺序、UC047 发布与运行联合门禁、变更记录
-- `UC-APP-021`（use-cases/UC-APP-021-manage-grey-rollout.md）：目标与范围、已确认的设计选择、输入与身份、建立、调整或替换主流程、清空主流程、确定性分桶、异常流程、最小领域模型变化、API 草图、验收场景、依赖与实现边界、后续设计顺序、UC047 发布与运行联合门禁、变更记录
-- `UC-APP-047`（use-cases/UC-APP-047-resolve-application-script-content.md）：目标与范围、正式分发接口、内容与传输预算、事实一致性与写入排序、既有入口的稳定映射、新接口错误、验收
+- `UC-APP-020`（use-cases/UC-APP-020-manage-stable-publication-slot.md）：目标与范围、已确认的设计选择、输入与身份、设置或替换主流程、清空主流程、异常流程、最小领域模型变化、API 草图、验收场景、依赖与实现边界、后续设计顺序、UC047 发布与运行联合门禁、变更记录、脚本 Scope 与内容授权待审增量
+- `UC-APP-021`（use-cases/UC-APP-021-manage-grey-rollout.md）：目标与范围、已确认的设计选择、输入与身份、建立、调整或替换主流程、清空主流程、确定性分桶、异常流程、最小领域模型变化、API 草图、验收场景、依赖与实现边界、后续设计顺序、UC047 发布与运行联合门禁、变更记录、脚本 Scope 与内容授权待审增量
+- `UC-APP-047`（use-cases/UC-APP-047-resolve-application-script-content.md）：目标与范围、正式分发接口、内容与传输预算、事实一致性与写入排序、既有入口的稳定映射、新接口错误、验收、脚本 Scope 与内容授权待审增量
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、考虑过的替代方案、结果、关联文档
 - `platform/contracts/app-oauth-client-v1.md`（docs 根级共享文档）：管理接口、STABLE 扩展、GREY 扩展
 - `platform/contracts/trusted-service-identity-v1.md`（docs 根级共享文档）：Auth Center 固定授权映射、账号归属退出方法、Application 关闭方法
@@ -403,10 +413,10 @@ App Center registry 中 `iwut-auth-center` 允许上述五个 `app.oauth.*` perm
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-019-resolve-oauth-authorization-context.md` | 93 | `6a65a18883e1` |
-| `use-cases/UC-APP-020-manage-stable-publication-slot.md` | 357 | `cedac12b66d4` |
-| `use-cases/UC-APP-021-manage-grey-rollout.md` | 356 | `2797477b11db` |
-| `use-cases/UC-APP-047-resolve-application-script-content.md` | 112 | `eb7fc45df935` |
+| `use-cases/UC-APP-019-resolve-oauth-authorization-context.md` | 106 | `a73f5e922b97` |
+| `use-cases/UC-APP-020-manage-stable-publication-slot.md` | 366 | `98d2d2cefd30` |
+| `use-cases/UC-APP-021-manage-grey-rollout.md` | 367 | `c1c1bcb3e486` |
+| `use-cases/UC-APP-047-resolve-application-script-content.md` | 125 | `7057ee30cce7` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
 | `platform/contracts/app-oauth-client-v1.md` | 98 | `38d735de91e1` |
 | `platform/contracts/trusted-service-identity-v1.md` | 124 | `4a64372bc9c0` |

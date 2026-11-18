@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 设计结论
 
 > Application 当前管理员可以永久放弃一份从未提交审核的 DRAFT ApplicationVersion。该命令不是“删除所有未发布版本”：SUBMITTED、APPROVED、REJECTED，以及从 REJECTED 恢复而来并已具有 Review 历史的 DRAFT，都不能通过本用例删除。
@@ -283,3 +285,10 @@ validator 要求所有字段存在、禁止额外字段，并验证 UUIDv7、正
 
 - 2026-10-10：建立 UC-APP-035 提案；产品确认通用“删除未发布版本”应收敛为放弃从未提交审核的 DRAFT，并保留最小不可变放弃记录。
 - 2026-10-10：产品审核通过，状态转为 ACCEPTED；固定仅放弃从未审核 DRAFT、最小 abandonment、身份不复用和标签可再用边界。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+放弃应用草稿不删除脚本资源、Auth 内容登记、用户同意或其它审核依赖。派生脚本关系随原草稿放弃流程处理，abandonment 幂等与归属检查沿原规则。

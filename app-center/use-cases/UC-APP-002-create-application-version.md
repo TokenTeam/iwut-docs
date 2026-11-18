@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与范围
 
 > developerStatus 为 `APPROVED` 的当前应用管理员，登记一个尚未提交审核的网页版本，并取得系统分配的版本 ID 和应用内序号。
@@ -480,3 +482,14 @@ Auth Scope Catalog 快照读取已经建立提供方 [UC-AUTH-001](../../auth-ce
 - 2026-09-21：建立提供方 UC-AUTH-001 与根级 Auth Scope Catalog v1 共享契约；内部服务身份、Proto 与真实 provider 继续单独闭合。
 - 2026-09-27：增加受审核的 oauthRedirects。
 - 2026-09-27：回调改为 Version 依附的双数组配置，允许受审核 hostname 迁移并与稳定 clientId 分离。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+应用版本以 required/optional 分类的类型化 Scope 声明作为唯一写入来源。普通项提供 Scope name；脚本项提供稳定 script.<资源UUID> 名称、结构化资源和精确 versionId 引用。App 校验名称与绑定，取得权威 format/digest。具体 DTO 字段名随统一 API 定稿。
+
+scriptReferences 退出客户端独立输入，改由类型化声明派生并保存，供审核快照、反向依赖和查询消费。不能同时接受可分别编辑的 Scope 与脚本列表。本轮采用统一新输入，不建立缺字段兼容分支。所有已声明脚本仍逐精确版本校验，引用最多 16 项，全部 Scope 合计最多 32 项；两个分类内部唯一且相互不交叉。
+
+ScopeCatalog 按 ADR001 待审方案批读本次所需名称，以单项 revision 保存证据。合法待审脚本及首次登记待同步仍可准备草稿，不能将 Auth 暂时缺项等同脚本不存在。

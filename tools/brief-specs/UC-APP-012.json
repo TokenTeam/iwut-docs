@@ -1,6 +1,6 @@
 {
   "uc": "UC-APP-012",
-  "note": "UC-APP-012 backend query: ACTIVE tester authorization, exact-major test target, immutable publication-history approval evidence and current Version/Review validation in a read-only Mongo snapshot transaction, normalized host capability set, private/no-store descriptor, HTTP422 capability detail and503 inconsistent publication alert. No writes/fences, external Auth/URL/DNS calls, fallbacks, leases, frontend, new collections or permissions.",
+  "note": "Includes a PROPOSED 2026-11-18 amendment. Whole-design acceptance is required before implementing that amendment. UC-APP-012 backend query: ACTIVE tester authorization, exact-major test target, immutable publication-history approval evidence and current Version/Review validation in a read-only Mongo snapshot transaction, normalized host capability set, private/no-store descriptor, HTTP422 capability detail and503 inconsistent publication alert. No writes/fences, external Auth/URL/DNS calls, fallbacks, leases, frontend, new collections or permissions.",
   "uc_sections": [
     "目标与范围",
     "业务边界",
@@ -11,7 +11,8 @@
     "用例端口",
     "API 草图",
     "测试与验收",
-    "实现依赖与交付边界"
+    "实现依赖与交付边界",
+    "脚本 Scope 与内容授权待审增量"
   ],
   "include_own_brs": true,
   "include_external_brs": true,

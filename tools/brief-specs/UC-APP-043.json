@@ -1,8 +1,17 @@
 {
   "uc": "UC-APP-043",
-  "note": "Bind the active complete script review policy and immutable content plus resource metadata snapshot in the same transaction that moves the expected DRAFT revision to SUBMITTED. Verify editor and submitter races and both orders of policy activation.",
-  "uc_sections": ["目标与主流程", "结果与验收"],
+  "note": "Includes a PROPOSED 2026-11-18 amendment. Whole-design acceptance is required before implementing that amendment. Bind the active complete script review policy and immutable content plus resource metadata snapshot in the same transaction that moves the expected DRAFT revision to SUBMITTED. Verify editor and submitter races and both orders of policy activation.",
+  "uc_sections": [
+    "目标与主流程",
+    "结果与验收",
+    "脚本 Scope 与内容授权待审增量"
+  ],
   "include_own_brs": true,
   "include_external_brs": true,
-  "adr_sections": {"ADR-006": ["决定", "子模块与构建"]}
+  "adr_sections": {
+    "ADR-006": [
+      "决定",
+      "子模块与构建"
+    ]
+  }
 }

@@ -46,6 +46,16 @@
 - 拒绝保存或级联任务保存任一失败都回滚；响应丢失后查询既有决定，不制造第二个任务。
 - 脚本拒绝已提交、级联未完成时，应用批准仍被 [BR-SDP-004](../use-cases/UC-APP-048-manage-application-script-dependencies.md#br-sdp-004) 阻止。
 
+<a id="proposed-script-scope"></a>
+
+### 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](../use-cases/UC-APP-053-synchronize-script-scope-source.md)。
+
+某精确内容首次获批时，将 CONTENT_REGISTRATION 及持久待办与本地 APPROVED 决定同事务保存。相同资源/格式/digest 复用既有内容记录，本版本 Review/decision 仍独立。保存义务失败则整体回滚，网络超时不撤销已提交决定。
+
+拒绝保持同事务级联。新批准内容和资源状态不能覆盖其它历史内容，用户在实际使用应用时确认授权。
+
 ## 业务规则（UC-APP-044 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-044-decide-script-version-review.md#br-scr-010 -->
@@ -167,19 +177,19 @@ Provider/consumer 必须验证 full method、字段号、purpose 枚举、稳定
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
-- `UC-APP-043`（use-cases/UC-APP-043-submit-script-version-review.md）：目标与主流程、结果与验收
-- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收
+- `UC-APP-043`（use-cases/UC-APP-043-submit-script-version-review.md）：目标与主流程、结果与验收、脚本 Scope 与内容授权待审增量
+- `UC-APP-048`（use-cases/UC-APP-048-manage-application-script-dependencies.md）：目标与既有用例关系、联合验收、脚本 Scope 与内容授权待审增量
 - `ADR-006`（adr/ADR-006-proto-v1-and-api-repository.md）：背景、协议演进、考虑过的替代方案、结果、关联文档
-- `ADR-008`（adr/ADR-008-script-dependency-transactions-and-cascade.md）：背景、替代方案与后果
+- `ADR-008`（adr/ADR-008-script-dependency-transactions-and-cascade.md）：背景、替代方案与后果、脚本 Scope 与内容授权待审增量
 - `platform/contracts/auth-system-principal-v1.md`（docs 根级共享文档）：目的与所有权、gRPC 方法、错误边界
 
 ## 溯源
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-044-decide-script-version-review.md` | 35 | `720c59eb37aa` |
-| `use-cases/UC-APP-043-submit-script-version-review.md` | 42 | `762062591a0c` |
-| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 62 | `b525385463a4` |
+| `use-cases/UC-APP-044-decide-script-version-review.md` | 46 | `7233a03d713e` |
+| `use-cases/UC-APP-043-submit-script-version-review.md` | 53 | `f9cee3402c27` |
+| `use-cases/UC-APP-048-manage-application-script-dependencies.md` | 75 | `a4d397f5f7de` |
 | `adr/ADR-006-proto-v1-and-api-repository.md` | 93 | `0e5dd81d10aa` |
-| `adr/ADR-008-script-dependency-transactions-and-cascade.md` | 27 | `f86c4e6d9c1d` |
+| `adr/ADR-008-script-dependency-transactions-and-cascade.md` | 40 | `04e601aff70d` |
 | `platform/contracts/auth-system-principal-v1.md` | 60 | `7d4081b9bf90` |

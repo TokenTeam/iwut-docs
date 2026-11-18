@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与输入
 
 独立脚本 Reviewer 对 PENDING ScriptReview 做一次 APPROVE 或 REJECT。输入为 resourceId、versionId、reviewId、expectedVersionRevision、policyVersion、decision、confirmedCheckIds、reason；身份与决定时间不能自报。读取 [UC045](UC-APP-045-query-script-management-and-reviews.md) 的固定原文、摘要、政策和利益冲突后再操作。
@@ -33,3 +35,12 @@
 - 缺必检项、错误政策、并发双决定失败；绑定政策退休不阻止合法决定。
 - 拒绝保存或级联任务保存任一失败都回滚；响应丢失后查询既有决定，不制造第二个任务。
 - 脚本拒绝已提交、级联未完成时，应用批准仍被 [BR-SDP-004](UC-APP-048-manage-application-script-dependencies.md#br-sdp-004) 阻止。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+某精确内容首次获批时，将 CONTENT_REGISTRATION 及持久待办与本地 APPROVED 决定同事务保存。相同资源/格式/digest 复用既有内容记录，本版本 Review/decision 仍独立。保存义务失败则整体回滚，网络超时不撤销已提交决定。
+
+拒绝保持同事务级联。新批准内容和资源状态不能覆盖其它历史内容，用户在实际使用应用时确认授权。

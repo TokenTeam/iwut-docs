@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-18 新增[待审增量](#proposed-script-scope)，状态为 `PROPOSED`。
+
 ## 目标与范围
 
 > developerStatus 为 `APPROVED` 的当前应用管理员，为一个明确的 rpcApiMajor 选择同一 Application 下、与该 major 兼容的 APPROVED ApplicationVersion，作为 test 发布槽位当前指向的版本。
@@ -570,3 +572,12 @@ UC-APP-012：为 Tester 解析 Application 的 test 启动目标
 - 2026-09-27：改为检查非空 Version redirect 数组所需的 Application 级稳定 client identity；hostname 迁移不再更换 clientId。
 
 - 2026-09-27：client/registration 按渠道隔离，同渠道各 major 共享；sector/sub 由 Auth 按 Application 唯一管理。
+
+<a id="proposed-script-scope"></a>
+## 脚本 Scope 与内容授权待审增量
+
+本节为 2026-11-18 的 `PROPOSED` 增量，等待本轮整体验收。来源同步与内容授权见 [UC053](UC-APP-053-synchronize-script-scope-source.md)。
+
+首次设置/替换槽位复核所有已声明脚本（含 optional）的本版本批准、曾发布资格、资源 gate 和 UC053 资源/内容确认。校验失败原事务回滚，用户是否同意 optional 不豁免发布者应履行的精确审核前置。
+
+外部 Scope 预检按所需名称批读，历史审计保存单项校验证据集合，替换全目录 revision。事务末端继续通过原资源 gate fence 排序。
