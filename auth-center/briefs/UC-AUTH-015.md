@@ -71,10 +71,18 @@ POST /token，grant_type=authorization_code、code、redirect_uri；PUBLIC 表�
 
 依赖 UC-AUTH-014、UC-APP-018/019 与 [OAuth/OIDC v1](../../platform/contracts/oauth-oidc-v1.md)。没有 UC-AUTH-016 时不签 refresh token；UC-AUTH-017 提供标准 UserInfo，UC-AUTH-019 为业务资源校验 access token。Mongo unique/TTL 索引与事务写入栅栏在实现工作包落实，不以 TTL 删除代替在线状态判断。
 
+<a id="proposed-script-content-consumer"></a>
+
 ### 变更记录
 
 - 2026-09-27：code 兑换以完整 App runtime/Tester tuple 重新解析，并确认当前批准 Version 仍包含 code 绑定的精确 redirect URI。
 - 2026-09-30：App runtime tuple 纳入 profileRevisionId，code 兑换重新确认当前公开资料未变化。
+
+### 脚本精确内容消费增量（2026-11-18，ACCEPTED）
+
+本节已于 2026-11-18 获用户批准，普通 Scope 继续沿用原协议，脚本内容消费按本增量实现。内容身份、并存同意、required/optional 与凭据上限唯一引用 [UC014 脚本精确内容授权增量](../use-cases/UC-AUTH-014-authorize-application.md#proposed-script-content-consent)，按需定义读取引用 [UC001 增量](../use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read)。
+
+code 兑换需保存并核对本次精确内容，access token 只取得 code 中仍有效的绑定上限。版次/正文不能在兑换时换绑，同名新内容同意不能扩大旧 code。普通 ID Token 仍只提供其已定义的登录证据。
 
 ## 业务规则（UC-AUTH-015 权威正文）
 
@@ -592,7 +600,7 @@ ApplicationUserStorage 对 PUBLIC client 复用同一当前 callback HTTPS origi
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-015-exchange-authorization-code.md` | 81 | `cbaee4baf6fe` |
+| `use-cases/UC-AUTH-015-exchange-authorization-code.md` | 88 | `302e79dfef96` |
 | `use-cases/UC-AUTH-025-close-own-account.md` | 167 | `f85a12915bf5` |
 | `platform/contracts/app-oauth-client-v1.md` | 98 | `38d735de91e1` |
 | `platform/contracts/auth-scope-catalog-v1.md` | 95 | `d7e2b937c86e` |

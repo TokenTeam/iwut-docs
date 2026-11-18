@@ -73,6 +73,17 @@
 | `UC-AUTH-038` | 管理脚本权限 | `ACCEPTED` | [UC-AUTH-038](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md) | — | 四项独立授撤和签发。2026-11-11 退役 maintain。[本人发现增量](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#proposed-own-script-permissions)已于 2026-11-10 接受。 |
 | `UC-AUTH-039` | 管理员搜索用户 | `ACCEPTED` | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md) | — | 仅治理侧 Auth ID/完整邮箱精确定位；2026-11-08 已接受。 |
 
+## 已接受增量（2026-11-18）
+
+本表索引用户 2026-11-18 已整体批准的修订。普通 Scope 规则保持原协议，逐项存储、来源同步和脚本内容授权按下列增量实施。
+
+| 涉及用例 | 已接受内容 |
+| --- | --- |
+| UC001 | [单项 revision、按名有界批量读取与管理/对账分页](use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read) |
+| UC036 | [单项 CAS、App 来源持久同步、不可变内容登记与平台独立停用](use-cases/UC-AUTH-036-release-scope-enablement-changes.md#proposed-item-scope-lifecycle) |
+| UC014 | [精确内容同意、历史绑定并存、required/optional 与执行证明](use-cases/UC-AUTH-014-authorize-application.md#proposed-script-content-consent) |
+| UC015/016/018/019 | 各 UC 的脚本内容消费增量引用 UC014，覆盖 code/token/refresh 上限、撤销及专用执行核验 |
+
 ## Business Rules
 
 ### Managed User Search (`BR-USR`)

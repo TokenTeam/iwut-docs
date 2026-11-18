@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+现行规则继续有效。2026-11-18 的[单项存储与来源同步增量](#proposed-item-scope-lifecycle)已于 2026-11-18 获用户批准，涉及的逐项存储和来源规则以该增量为准。
+
 ## 目标与范围
 
 2026-10-26 用户接受简化方案并授权修订及实现：复用 UC021 完整平台管理员身份，提供 Auth 管理 API、目录版本检查、原子审计与操作结果查询。不建设独立发布身份、专用签名、双人审批、发布控制面或治理 UI；CLI 如将来需要，仅为正常管理 API 客户端，不获得 Mongo 写权限。
@@ -170,7 +172,89 @@ REGISTER 的 contract/providerEvidence 不可变；系统基线保留原定义�
 
 `AUTH_SCOPE_MANAGEMENT_ENABLED` 默认关闭。启用前需要各副本的提供方清单一致，并撤除旧的 SeedCatalog 写入路径。App 缓存刷新和 Console 实际审核按各自的联合验收记录核对。
 
+<a id="proposed-item-scope-lifecycle"></a>
+## 单项存储与来源同步增量（2026-11-18，ACCEPTED）
+
+本节修订现行 BR-SCP-006–012、014–015 的全目录写入、提供方登记及来源边界。静态定义和完整管理员管理的现行设计保留。用户已于 2026-11-18 批准本轮设计并授权实施。App/Auth 后端完成并验证后，统一对齐 API，再推进 Gateway 和前端联调。读方式由 [UC001 增量](UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read)拥有，授权绑定由 [UC014 增量](UC-AUTH-014-authorize-application.md#proposed-script-content-consent)拥有。
+
+跨服务消息、字段名和预算按[脚本来源与内容授权契约](../../platform/contracts/script-scope-content-authorization-v1.md)共同遵循，业务规则以各所属 UC 为准。
+
+### 单项数据和并发控制
+
+Auth 以唯一 name 独立存储定义、正 int64 revision、updatedAt、平台启停、不可变契约与提供方证据。一次修改只携带该项的 `expectedRevision`，不再要求完整目录 revision/digest。新建以 `expectedRevision=0` 明确表示预期不存在，成功从 1 开始，已有项必须提交正 revision。不同名称独立裁决，相同项陈旧版本即使目标碰巧相同也冲突。存储层的事务写竞争可重试，不能据此把其他名称变化当作本项业务冲突。版本溢出拒绝，不回绕。
+
+新增单项命令与单项读取，沿用类型化 REGISTER/CORRECT_TEXT/SET_ENABLED、reason、operationId 和原子审计/回执。管理员仍须在线复核 UC021 完整集合。现行全目录接口在共同切换前保留原语义，动态登记启用时撤除其覆盖写权，避免与单项 writer 并存。管理列表改用 UC001 增量规定的分页，单次操作不扫描或重写全部定义。
+
+定义、不可变审计和终局回执在同一 Auth 事务提交，原编号同身份同完整请求恢复原结果，异参/异身份冲突。回执先于当前 CAS 检查，超时未知继续查询原编号。APPLIED 增加本项 revision，NO_CHANGE 保存回执与审计但不改变本项 revision/updatedAt。保留现行审计保留及不可复用编号规则。全目录摘要不再担任单项写入依赖。
+
+当前代码基线 Auth `b593b07` 的 `AuthenticationRepository.WithAuthTransaction` 会写同一 `auth_runtime` 中 `_id=authentication` 的 fence，Scope 管理和 `OAuthRepository.Transaction` 都复用该事务边界。增量继续保留必要的本地授权/撤销/平台停用序列，事务重试重新检查当前权威项。单项存储与 CAS 消除无关项的业务前置条件冲突，并减少整目录读取/改写，仍可能在全局 fence 上产生存储写竞争与重试。本轮不要求拆分认证事务或承诺完全并行吞吐，联合验收记录来源更新与 OAuth 并发时的等待、重试及延迟，再决定后续优化。按名只读 snapshot 无需借分页扫描取得该写 fence。
+
+### App 来源所有权与动态提供方
+
+脚本定义的稳定 name 为 `script.<canonical lowercase 脚本资源UUID>`，另持久保存结构化 `resourceRef=SCRIPT_RESOURCE{resourceId}` 和验签得到的 sourceServiceId。资源类型为脚本资源，服务身份唯一绑定 App。name 是精确匹配标识，资源归属以结构化绑定校验，同名、跨资源或跨服务重绑均拒绝。人类 actor、开发者、用户 OAuth token 和客户端自报资源都不能取得来源写权。
+
+App 负责脚本资源/版本、审核/发布/暂停事实和来源展示字段，Auth 负责权威定义、管理员停用、用户同意与运行授权。为 App 注册一个精确受控的脚本提供方模板，限定固定权限契约、kind、audience、资源类型、允许来源字段及运行核验方。具体线格式由平台契约确定。模板需与 App 真实脚本 provider/内容访问实现联合验收，不为每个脚本修改启动 manifest，也不允许服务自报任意 audience/kind/profile 映射。
+
+脚本统一采用 RESOURCE 定义，固定契约为访问本资源中用户同意的精确受审内容，资源绑定由 resourceRef 表达。新脚本内容通过 UC014 的内容绑定处理，不通过重命名 Scope 表达。静态权限的语义变更继续遵守 BR-SCP-011/014，新内容绑定规则仅适用于该明确类型。执行格式和原文摘要同属内容身份，不能用脚本名称/说明变更把旧内容同意转成新内容同意。
+
+应用声明沿 [UC014 增量的唯一输入规则](UC-AUTH-014-authorize-application.md#proposed-script-content-consent)扩展为类型化 Scope，脚本项携带稳定名称及资源/精确版本引用并归入 required/optional。App 从同一受审声明派生 scriptReferences、审核快照和反向依赖，Auth 消费其可信 provider 投影。来源登记只建立可声明的权威定义，不替用户或应用选择脚本版本，不形成另一份可编辑的应用脚本关联列表。
+
+平台管理员独立维护 `platformEnabled`，App 只维护来源字段、`sourceRequestable` 与 `sourceAvailable`。首次成功送审后可声明，资源 AVAILABLE 且至少一个版本曾发布时来源可运行。为脚本来源项派生 `requestable = platformEnabled && sourceRequestable` 与 `available = platformEnabled && sourceAvailable`，这是对现行 BR-SCP-004 单一投影的显式增量，静态 Scope 保持原规则。来源派生及暂停门禁引用 [App UC053](../../app-center/use-cases/UC-APP-053-synchronize-script-scope-source.md)。两者都不单独证明某精确版本的批准/曾发布或用户同意。
+
+新来源的 platformEnabled 按已审核提供方模板初始化为 true，App 后续同步永不写该字段。管理员停用与来源更新并发时以 Auth 单项事务及 revision 排序，App 不能覆盖平台停用，也不能通过重登记绕过。平台恢复后仍须来源和当前上下文成立。管理员对来源项仅维护平台启停，来源文案仍由 App 同步，不经 CORRECT_TEXT 越所有权覆盖。
+
+### 持久待办与内部同步
+
+内部方法沿平台草案命名为 `ApplyScopeSourceState`，每次 operation 只更新一个 RESOURCE_STATE 或 CONTENT_REGISTRATION 类型化聚合，包含结构化资源绑定、正 sourceRevision 和来源字段的完整目标状态。请求携带唯一 operationId，Auth 在同一事务提交该聚合、审计和回执。RESOURCE_STATE 的 sourceRevision 承担来源并发控制，单项管理员命令继续使用 expectedRevision。不发送脚本正文，不让 Auth 保存 App 全部历史版本列表。原文/格式/审核/发布证据由当前 App 授权上下文按精确依赖提供。来源 revision 对一个稳定绑定单调递增，不因 worker 重试或进程重启重置。
+
+此处完整目标的聚合边界仅为资源级来源字段，包括展示元数据、sourceRequestable 和 sourceAvailable，不包含历史精确内容集合。Auth 另存不可变 `ScriptContentBinding`，唯一键为 `(sourceServiceId, resourceRef, contentFormat, contentDigest)`，保存首次受审内容依据与登记时间。该记录不保存正文，也不把 scope 指向一个可覆盖的“最新 digest”。多个历史内容可以同时存在，App 当前运行 provider 仍须逐次核对实际 versionId 的审核、发布和资源状态。
+
+App 在每次脚本 APPROVED 的同一事务内保存内容依据与独立的内容登记待办，经同一内部操作的 CONTENT_REGISTRATION 分支登记。命令使用自身 operationId、稳定资源绑定、原文 format/digest/byteLength 和首次批准 versionId/review 决定依据。每个内容 key 的 sourceRevision 固定从 1 登记，不能与资源状态或其他内容 key 的版本比较。Auth 校验服务身份、既有来源绑定和提供方，再原子保存不可变内容记录、审计和回执。同资源同内容的后继版本复用本地已保存的首次内容登记目标和证据，不以新 versionId 替换首次登记依据。同 key 同 revision 异目标必须报冲突，新版本自身的批准事实仍由 App provider 验证。内容格式/digest/资源绑定字段一经登记不可改变。
+
+内容登记独立于资源 sourceRevision 排序，不以资源最新 sourceRevision 丢弃较旧审批事件，也不把某版本未列在最近来源目标中解释为删除。尚未建立来源定义则保留内容待办重试。即使内容 A 的登记晚于 B 或晚于资源暂停同步，仍可登记 A 的不可变身份，但暂停状态继续阻断其授权。App 只有在当前资源来源确认且目标精确内容身份已登记时，才可确认相关执行链路具备同步条件。内容登记接口同样只向受控 App 服务开放，独立限流与有界重试，不开放任意来源的批量内容导入。
+
+App 在自己的同一事务内保存来源变更、sourceRevision 和持久待办，再由 worker 以精确 allowlist 服务身份调用 Auth 内部 native gRPC。跨服务调用在本地事务之外进行，复用现有可信服务身份、持久任务租约和有界重试机制。操作结果通过内部 GetScopeSourceOperation 查询。来源同步不开放 HTTP/Gateway/gRPC-Web，不扩展普通管理员的来源代写权限。服务只获登记该模板、读取自己绑定及查询自己操作结果的权限，其他 Auth 能力仍须既有授权。
+
+Auth 在同一事务内依次校验当前服务资格与绑定、已有 operationId、该来源聚合版本与目标字段，并在当前单项 revision 上原子合并 App-owned 字段，再提交定义、来源快照、审计和回执。回执包含 aggregateKey、requestedSourceRevision/requestedTargetDigest、已接纳的 sourceRevision/targetDigest、resultRevision 和 outcome（APPLIED/NO_CHANGE/SUPERSEDED），RESOURCE_STATE 的 resultRevision 表示本项 Auth revision，CONTENT_REGISTRATION 表示该不可变内容记录 revision，不混用为资源来源确认。不能只返回目录版本或笼统成功。来源目标摘要包含全部 App-owned 字段及绑定，平台启停不计入来源摘要。
+
+- sourceRevision 小于当前值返回确定的 SUPERSEDED 回执，不覆盖较新来源，不把该回执标为当前目标已确认。
+- sourceRevision 相同且完整目标摘要相同返回 NO_CHANGE，可确认该来源版本；即使平台后来改变也不改其状态。
+- sourceRevision 相同但内容不同返回 SOURCE_REVISION_CONFLICT，停止自动重试并暴露不变量错误。
+- RESOURCE_STATE 的 sourceRevision 更大时，在本项当前 revision 上提交新的来源状态并递增本项 revision，保留全部平台字段。事务内单项写竞争由存储重试并重新核验，不能要求 App 用来源字段覆盖平台状态。此前已提交或提交未知的请求必须先查原编号，改变请求字段使用新 operationId，不能改写同编号摘要。
+
+不同 operationId 下的同来源版本/同目标仍只落一次来源变更，永久唯一的来源绑定防止重试重新建名。管理员动作更新本项 revision 而不推进 sourceRevision。Auth 收到恢复备份后的较旧来源时不能据此回退。
+
+App 记录的同步确认必须绑定本项 sourceRevision 和目标摘要。worker 只能 CAS 确认与回执完全一致的本地目标，旧回执不得把后继变更置为已同步。较旧待办被最新完整目标取代时保留可核验处理结果，确定旧请求提交状态后再结束其重试。原编号 NOT_FOUND 不证明在途请求不会提交，按现行未知结果规则查询或重放原请求。
+
+### 重试、对账与恢复
+
+暂时不可用、超时和未知提交采用有界退避与租约重试，失败保留持久待办及可见状态。绑定冲突、同来源版本异内容和非法提供方停止该项自动提交并报警。待办扫描、回执查询和按来源对账均有界，分页规则见 UC001 增量。后台周期对账只比较 App 来源版本/目标摘要与 Auth 接纳值，再通过同一正式接口修复，不能直接更新 Auth 数据库或管理员启停。
+
+Auth 缺少合法来源定义时，App 可从持久来源事实重建完整目标和待办。Auth 比 App 具有更大 sourceRevision，或相同版本不同摘要时，视为恢复/事实冲突，不能自动抬高版本覆盖。必须核实双方持久事实并形成新的合法前向来源变更。停用项永久占名，故障不触发删除或重用资源绑定。
+
+### 登记时机与业务门禁采用
+
+统筹选择首次脚本成功送审时在 App 事务内创建绑定和同步待办，资源创建和仅私有 DRAFT 阶段不向 Auth 披露。sourceRequestable 允许受审声明，不以尚未发布阻断同批待审应用引用。sourceAvailable 在资源 AVAILABLE 且存在曾发布版本时成立，不跟随 head。暂停不删除 sourceRequestable，准备/送审/人工审核仍按 App UC048 的现行规则，平台停用后的新批准仍受当前 Scope 校验约束。管理读取继续按作者/审核员原职责。来源登记不等于脚本批准或用户授权，某精确版本的受审/批准/曾发布资格继续由 App 的 [UC048](../../app-center/use-cases/UC-APP-048-manage-application-script-dependencies.md) 和 [UC047](../../app-center/use-cases/UC-APP-047-resolve-application-script-content.md) 拥有。
+
+审核批准和脚本发布先保留 App 本地终态，来源确认单独表示为待同步/已同步，不让网络丢响应回滚已经确定的人工决定。应用批准须先满足脚本审核依赖，再按名确认相应 Scope 的当前来源与可申请状态，故障保留待审。应用发布依 App UC047 校验全部声明事实。启动/OAuth 上下文/实际应用内容访问须确认所需来源版本、精确内容登记与可用状态，required 未就绪时失败关闭。optional 未同意或正常不可用时不获执行资格，不因此拒绝整个应用授权，关系损坏仍失败关闭。不能靠“任务已入队”授予执行资格。没有相关脚本的应用不受其他资源待办阻塞。
+
+暂停先在 App 同一事务提交本地阻断事实、sourceRevision 和待办，本地内容/运行查询立即按现行门禁拒绝。Auth 重新读取 App provider 时会看到该阻断，已取得 snapshot 和短期委托仍受共享协议的 5 秒有效期与 1 秒时钟容差约束。恢复先保持受控不可用，待本次来源确认及全部现行资格满足后再允许运行。Auth 平台停用立即阻断其在线授权，不等待 App 正缓存过期。跨库无原子生效承诺，已返回正文、已签短期委托及已离线缓存内容的边界需在联合契约中明确。
+
+用户已确认保留 UC047 面向普通登录用户的已发布脚本独立获取，仍按本人身份与现行批准/曾发布/AVAILABLE 门禁执行，不产生对任何第三方应用的同意。作者/审核员按原职责读取。四个现行 Session 内容/清单接口不自动改成 Bearer，新增的应用执行授权另沿专用受控链路及官方宿主门禁核验精确内容，见 UC014 增量。宿主在第三方应用上下文中不能把独立 Session 下载或本地缓存伪装成该应用的授权。
+
+### 设计依赖与增量验收
+
+App 同步/审核/发布门禁和独立分发调整、平台来源契约/服务权限/路由、App 授权 provider 的精确内容描述符、Auth UC014–019 凭据绑定，以及 Console 同步状态与授权展示须共同闭合。UC035 现行宿主交互协议仍待接受，不能仅完成目录存储就宣称脚本用户授权链路可用。本轮设计已确认并更新 brief，先交付并验证 App/Auth 后端，再统一发布 API 修订及推进消费者接入。
+
+- 超过 32 项正常登记与按名读取，不同项并发不产生目录 CAS 冲突，同项竞争只成功一个。
+- 来源/审计/回执部分失败全部回滚，丢响应与重启继续原操作，较旧来源永不覆盖新来源。
+- 服务伪造资源绑定/越来源读取/同版本异内容拒绝，平台停用与来源更新/恢复并发不被覆盖。
+- 旧回执不能确认新待办，周期对账发现缺项并通过正式接口收敛，恢复冲突不自动覆盖。
+- 首次送审、审核后待同步、暂停先阻断、恢复待确认与 App 真实 provider 联验，故障不产生可运行结果。
+- 内容变化、同内容跨版本及旧凭据边界按 UC014 增量联合验收，独立获取与应用上下文执行两条路径分别验收。
+
 ## 变更记录
 
 - 2026-10-26：合并生命周期与启停，保留 BR-SCP-006–015，撤销重复用例编号。
 - 2026-10-26：用户接受管理员 API 简化并授权设计及实现；ACCEPTED，脚本 brief 后实施。设计接受不等于后端完成或生产启用。
+- 2026-11-18：接受本轮单项存储/CAS、App 来源待办同步、平台独立停用及动态脚本交付门禁。

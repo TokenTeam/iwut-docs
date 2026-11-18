@@ -71,6 +71,14 @@ POST /token，grant_type=refresh_token、refresh_token、可选 scope，client �
 
 依赖 UC014/015、UC018 和 App 提供方。可在基础 code flow 后单独实现；未交付时不得接受 offline_access 或宣称 refresh grant 可用。
 
+<a id="proposed-script-content-consumer"></a>
+
+### 脚本精确内容消费增量（2026-11-18，ACCEPTED）
+
+本节已于 2026-11-18 获用户批准，普通 Scope 继续沿用原协议，脚本内容消费按本增量实现。内容身份、并存同意、required/optional 与凭据上限唯一引用 [UC014 脚本精确内容授权增量](../use-cases/UC-AUTH-014-authorize-application.md#proposed-script-content-consent)，按需定义读取引用 [UC001 增量](../use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read)。
+
+refresh family 同时维护名称与内容 ceiling。重新解析当前上下文时，required 内容不在原 ceiling 则刷新失败且不消费；optional 内容缺失只从本次实际 scope/binding 剔除，保留应用其他可用权限。新增 grant 内容不能扩大旧 family。
+
 ## 业务规则（UC-AUTH-016 权威正文）
 
 <!-- 权威位置: use-cases/UC-AUTH-016-refresh-application-tokens.md#br-oau-009 -->
@@ -591,15 +599,15 @@ ApplicationUserStorage 对 PUBLIC client 复用同一当前 callback HTTPS origi
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-AUTH-025`（use-cases/UC-AUTH-025-close-own-account.md）：目标与范围、认证与资格、API 与确认过程、主流程、首版运行与协议固定值、错误、限额与验收、实现依赖与联动、变更记录
-- `UC-AUTH-014`（use-cases/UC-AUTH-014-authorize-application.md）：目标与范围、输入与输出、主流程、验收场景、依赖与实现边界、变更记录
+- `UC-AUTH-014`（use-cases/UC-AUTH-014-authorize-application.md）：目标与范围、输入与输出、主流程、验收场景、依赖与实现边界、脚本精确内容授权增量（2026-11-18，ACCEPTED）、变更记录
 
 ## 溯源
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-016-refresh-application-tokens.md` | 76 | `eeade5f99d7d` |
+| `use-cases/UC-AUTH-016-refresh-application-tokens.md` | 83 | `8d6568faa908` |
 | `use-cases/UC-AUTH-025-close-own-account.md` | 167 | `f85a12915bf5` |
-| `use-cases/UC-AUTH-014-authorize-application.md` | 89 | `b854c65e519a` |
+| `use-cases/UC-AUTH-014-authorize-application.md` | 160 | `1a066be25bd9` |
 | `platform/contracts/app-oauth-client-v1.md` | 98 | `38d735de91e1` |
 | `platform/contracts/auth-scope-catalog-v1.md` | 95 | `d7e2b937c86e` |
 | `platform/contracts/oauth-delegation-v1.md` | 97 | `1f431b468864` |

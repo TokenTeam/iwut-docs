@@ -60,3 +60,10 @@ App 快照、委托期限及撤销传播上界按 [委托上下文契约](../../
 ## 依赖与实现边界
 
 依赖 UC015/018、UC-APP-019、现有 service identity；UC-GW-002 与资源验证器消费输出。scope→route→audience 映射、资源服务委托支持尚需交付，不能复用现有 USER middleware 假装完成。详见 [委托上下文契约](../../platform/contracts/oauth-delegation-v1.md) 的启用门禁。
+
+<a id="proposed-script-content-consumer"></a>
+## 脚本精确内容消费增量（2026-11-18，ACCEPTED）
+
+本节已于 2026-11-18 获用户批准，普通 Scope 继续沿用原协议，脚本内容消费按本增量实现。内容身份、并存同意、required/optional 与凭据上限唯一引用 [UC014 脚本精确内容授权增量](UC-AUTH-014-authorize-application.md#proposed-script-content-consent)，按需定义读取引用 [UC001 增量](UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read)。
+
+现行静态 route.requiredScopes 不能独立授权同名脚本的多个内容。采用新增 INTERNAL_ONLY 精确脚本执行核验及独立用途短期证明，绑定可信 App 上下文、资源、实际 versionId、format/digest 与凭据上限。Gateway ForwardAuth 不读 body，不靠通配 Scope、UUID 路由或客户端 digest 补权。现有 Session 获取接口保持其原职责，应用执行需实际消费方核验专用证明。

@@ -1,13 +1,14 @@
 {
   "uc": "UC-AUTH-019",
-  "note": "Implement sequentially after App019 provider delivery. Share current Catalog, global Auth transaction fence and revocation epoch across OAuth use cases. Auth/API delivery only; public enablement requires separately validated portal, Gateway and resources. No Redis or cross-service atomicity claims.",
+  "note": "Implement sequentially after App019 provider delivery. Share current Catalog, global Auth transaction fence and revocation epoch across OAuth use cases. Auth/API delivery only; public enablement requires separately validated portal, Gateway and resources. No Redis or cross-service atomicity claims. User approved the full 2026-11-18 per-item/source/content design and authorized backend implementation. Validate App/Auth backends before unified API publication, then Gateway and frontend integration. Host UC035/Bridge delivery remains separately scoped.",
   "uc_sections": [
     "目标与范围",
     "输入与输出",
     "主流程",
     "业务规则",
     "验收场景",
-    "依赖与实现边界"
+    "依赖与实现边界",
+    "脚本精确内容消费增量（2026-11-18，ACCEPTED）"
   ],
   "include_own_brs": true,
   "include_external_brs": true,

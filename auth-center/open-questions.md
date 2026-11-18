@@ -2,6 +2,17 @@
 
 状态：`ACTIVE`
 
+<a id="script-content-scope-proposal"></a>
+## 动态脚本 Scope 与精确内容授权（2026-11-18，ACCEPTED）
+
+用户已确认按同一资源的精确正文/格式绑定同意，相同内容可复用，名称/说明/版本标签本身不要求重同意。脚本支持 required/optional，可选未同意不阻断整个应用授权。保留普通登录用户独立获取已发布脚本，该行为不产生对第三方应用的同意。
+
+应用版本的唯一可写输入统一为类型化 Scope 声明，脚本项附资源及精确版本引用。scriptReferences、审核快照与反向依赖由服务端派生，沿原有审核/级联/发布门禁消费。具体规则见 UC014 增量。
+
+本轮已接受设计见 [UC001 单项读取](use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read)、[UC036 来源同步](use-cases/UC-AUTH-036-release-scope-enablement-changes.md#proposed-item-scope-lifecycle)和 [UC014 内容绑定](use-cases/UC-AUTH-014-authorize-application.md#proposed-script-content-consent)。UC015/016/018/019 增量同步引用，现行 ACCEPTED 正文保留。App/平台的结构化来源、首次送审登记、批准时不可变内容登记及不同用途的状态投影已随本轮确认。单项 CAS 减少无关版本冲突，当前全局 Auth fence 仍有存储竞争，保留后续测量点。
+
+用户于 2026-11-18 整体批准新数据结构、预算、内部 RPC 和专用执行证明，并授权实施。阶段顺序为 App/Auth 后端验证、统一 API 修订、Gateway、前端接入联调。UC035 宿主交互/Bridge 保持独立交付，设计接受与后端实现进度分别验证。
+
 ## 本人脚本权限发现（2026-11-11，AUTH_BACKEND_VERIFIED）
 
 [UC038 本人读取](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#br-smp-004) 返回当前 ACTIVE USER 的四项状态与共享版本。固定 API 和验证见[退役交付与验证](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#auth-038-delivery)。

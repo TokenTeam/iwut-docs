@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+现行 OAuth 规则继续有效。2026-11-18 的[脚本精确内容授权增量](#proposed-script-content-consent)已于 2026-11-18 整体获用户批准，内容身份和凭据规则以该增量为准。
+
 ## 目标与范围
 
 账号初始化、认证材料版本和 CLOSED 拒绝统一引用 [UC022](UC-AUTH-022-disable-and-restore-user-account.md#br-acc-002) 与 [UC025](UC-AUTH-025-close-own-account.md#br-acc-009)；不得在旧记录缺字段时补默认值或通过历史成功结果复活账号。 账号终止后的最小保留及审计保留期清理由 UC025/BR-ACC-012 定义；append-only 在保留期内成立，期满仅受控清理任务可删除。
@@ -83,7 +85,76 @@ Version、major 或 Publication 变化不删除 G，不因当前 D 变小写回 
 
 依赖 UC007/012 Session、UC001 权威目录、UC-APP-018/019 及已交付的 UC-APP-020/021 渠道扩展；UC015 消费授权码。官方门户是独立交付项但属于上线验收，不能仅实现后端就启用授权入口。参数/时限/密钥格式引用 [OAuth/OIDC v1](../../platform/contracts/oauth-oidc-v1.md)，不在本 UC 重定义。
 
+<a id="proposed-script-content-consent"></a>
+## 脚本精确内容授权增量（2026-11-18，ACCEPTED）
+
+本节补充 BR-OAU-001–003 的脚本内容维度及 UC015/016/018/019 的消费规则。该增量已于 2026-11-18 整体接受，普通 Scope 继续沿用原协议，脚本内容维度按本节实现。单项定义、来源所有权和同步由 [UC036 增量](UC-AUTH-036-release-scope-enablement-changes.md#proposed-item-scope-lifecycle)拥有，批量读取由 [UC001 增量](UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read)拥有。
+
+跨服务消息、字段名和预算按[脚本来源与内容授权契约](../../platform/contracts/script-scope-content-authorization-v1.md)共同遵循，业务规则以各所属 UC 为准。
+
+### 已确认的产品方向与内容身份
+
+用户已确认同意绑定脚本资源与精确内容，稳定 Scope 名称为 `script.<脚本资源UUID>`。同资源的新 versionId 如果正文和执行格式相同，可复用仍有效的原同意。名称、说明、版本标签本身变化不要求重新同意。只在用户实际使用采用新内容的应用上下文时沿现行增量授权流程确认，不在上传、送审或批准时要求所有用户先确认。
+
+内容身份采用结构化 `(scriptResourceId, contentFormat, contentDigest)`，其中 contentDigest 严格引用 [App 原文摘要规则](../../app-center/use-cases/UC-APP-042-manage-script-version-draft.md#br-scr-005) 的 `SHA-256(受理原文 UTF-8 bytes)` 小写十六进制，不 trim、不重排 JSON、不标准化换行。执行格式是身份的一部分，即使字节相同也不能跨格式复用同意。首期只支持已接受的 json 格式，增加格式须先交付相应支持。versionId 固定在交互、批准依赖、审计、code 和实际运行目标中，作为精确对象证据；它不进入用户同意的去重主键。
+
+同资源的内容 A、B 可同时拥有独立同意记录。以后又采用 A，若该内容同意仍有效且全部当前资格成立，可复用 A。不同资源即使文本/格式完全相同也不共享同意，不从 digest 推断资源归属，不把授权存成可覆盖的 `scope→最新摘要`。
+
+### Grant 与历史内容绑定
+
+现行 grant 主键 `(authId, applicationId, channel)`、两类 client/major 共享边界继续沿用 BR-OAU-002。G 中的 name 仍用于标准 scope 表示，脚本授权另须有当前有效的内容绑定集合 H。单有 `script.<id>` 名称不能表达已同意该资源的任意内容，旧 grant 缺少绑定时要求明确确认当前内容，不能合成默认摘要或全资源许可。
+
+采用为 grant 独立存储唯一 `(grantId, scopeName, scriptResourceId, contentFormat, contentDigest)` 的内容同意记录，记录首次明确同意的展示依据与时间，并在 Auth 事务内与 grant revision/交互/审计/code 一起提交。历史记录可多条并存，不把所有内容塞入一个无限增长的 grant 数组。运行请求按当前所需键读取，历史展示另用身份绑定的有界分页。内容身份定义不可改写，撤销与终止清理仍按现行生命周期执行。
+
+新增内容同意即使没有新增 scope name，也递增 grant revision，用于并发确认和审计，保持 revocationEpoch。旧交互竞争失败须重新展示，不能覆盖别的内容同意。用户按 UC018 撤回某脚本 scope 时，移除该 name 并使本 grant 下该资源的全部内容同意失效，推进现行撤销代际。可用按 scope 的内容撤销标记实现，不要求逐条同步删除历史记录。其它保留 scopes 的同意维持现行部分撤销语义，旧 code/token/family 统一通过 grant epoch 失效。重授该 name 只恢复明确确认的内容，不能自动恢复以前被收回的 A/B。首版不新增“只撤回某一个 digest”的用户命令。
+
+### 可信运行目标与增量确认
+
+应用版本以类型化 Scope 声明作为唯一可写输入，沿现有创建、改稿、送审和批准流程保存并冻结。普通项声明稳定 name，脚本项声明稳定 name、类型化资源引用与精确 version 引用，每项归入 required 或 optional。App 校验声明与权威资源/版本的关联，并从原文事实取得 format/digest。客户端不提交第二份独立可编辑的 scriptReferences，也不自报内容摘要或批准结果。具体 DTO 字段名由 API 工作包定稿。
+
+scriptReferences、脚本审核快照及反向依赖由服务端从同一类型化声明派生，继续服务于精确审核、拒绝级联、发布和历史查询。派生事实与原声明不符时失败关闭，不能以两份可写列表相互修补或静默合并。此扩展沿现有 Scope 声明流程实现。
+
+App 授权 provider 需在当前批准 ApplicationVersion 的同一运行 snapshot 中提供从该受审声明派生的精确脚本描述符，至少包含 scopeName、resourceId、versionId、contentFormat、contentDigest、required/optional 分类和受审依据，并与派生 scriptReferences/审核快照一一核对。Auth 验证来源绑定及已登记的不可变内容身份，不能接收第三方 client/浏览器/RPC 直接声称的 digest 或“已审核”字段作为权威。批准与运行继续核验派生精确依赖，动态 scope 不跟随 resource head。
+
+本次所需内容集合记为 B，来自当前上下文中本次申请的脚本 scope 对应的精确依赖。每个资源最多一个版本，继续沿用 App 每应用最多 16 项脚本引用及单应用 required∪optional/单次 OAuth scope 总数最多 32 的预算；全目录解除 32 项上限不扩大这些请求预算。该约束及 required/optional 声明由 App UC048 与平台契约对齐。若批准依赖与声明缺项、跨资源、多版本或描述符冲突，Auth 拒绝，不静默删除或换另一版本。
+
+首次和新增内容确认只把本次用户选择且属于 B 的绑定加入 H。可静默复用必须同时满足 name 已在 G、B 已在当前有效 H，以及原 prompt/offline_access、用户、App、渠道和 C 的全部检查。新内容不因 name 已在 G 就被忽略。用户已确认脚本 Scope 与普通权限一样支持 required/optional。required 脚本未获得本次内容同意时，用户可拒绝整次授权；optional 未选则不进入本次 code/token，不因此拒绝整个应用授权。应用与可信宿主只能执行实际获准内容，并处理可选功能不可用；可选性不豁免脚本依赖的精确受审引用及批准事实。
+
+每次 View 依现行 presentation 机制保存 B、精确 versionId/运行 tuple 和展示证据。Confirm 在最终事务复核 Session/CSRF、grant revision、source/内容身份及 App 上下文。页面名称/说明修改本身不使已有 H 失效，但待提交页面仍须按现行展示一致性规则重新 View。版本 ID/运行 tuple 改变时重新展示或重启交互，即使新版本内容相同，也不能改绑旧 interaction/code。
+
+### Code、access token 与 refresh ceiling
+
+code 仅保存本次实际确认/复用并选择的 B，不复制整个 H。兑换仍锁定 code 的精确运行 tuple/versionId，核验每个内容身份仍在当前有效 H、批准依赖、来源可用及平台启用内。ACCESS token 保存本次内容绑定上限 T，保持原 client/application/channel/major 归属。grant 后来增加 B、同名 Scope 的 metadata revision 增加、另一 client 获得新内容同意，都不能扩大旧 T。ID Token 不承担脚本执行证明。
+
+refresh family 除现行名称 ceiling F 外保存不可扩大的内容 ceiling F_B，首次取自 code。刷新按 token 原 client/channel/major 重新解析当前 App 上下文，其结果内容只能来自 `F_B ∩ 当前有效 H ∩ 当前上下文 B`，并满足 name 的 `Q∩G∩D∩C`，脚本 C 使用 UC036 增量的 available 与当前精确内容身份。新的正文/格式即使已由另一 client 获得同意，也不能加入旧 family。需要新内容时重新经过 UC014/015。当前应用若将缺少内容绑定的脚本作为必需执行依赖，本次刷新失败、不消费旧 refresh、不续期；不能签发表面含同名脚本权限却没有该内容许可的凭据。若缺失的是 optional 内容，刷新可继续，但返回的实际 scope 和内容绑定同时剔除该项，客户端按未授权可选功能处理。
+
+当前版本只是暂时移除某内容或来源暂停，不裁剪历史 H 或原 ceiling，恢复仍只可在原上限及未撤销/未过期的有效凭据内使用。客户端显式缩小 scope 时，同时从下一代内容 ceiling 中移除对应绑定，之后不能再加回。旧 token 对资源 A 的权限不能被当前资源 B 的内容代替，同名变化不是扩权依据。
+
+### 专用执行证明与实际内容核验
+
+现行 oauth-route-policy 的静态 requiredScopes 只能筛选名称，不能完成同名历史内容核验。Gateway ForwardAuth 不读业务 body，禁止用 `script.*` 通配、为每个 UUID 铺路由或信任客户端 digest 代替内容授权。UC019 需新增精确限定的内部脚本执行校验能力，具体 RPC/claims 交平台契约审阅，不复用泛化的任意 audience 签发接口。
+
+由受控 App 资源服务携带服务身份及当前应用 access token 请求该能力。资源/version 选择值只能用于定位，Auth 按 token 固定 client/channel/major 从可信 App provider 解析精确批准依赖并取得内容描述符，比较本次应用目标、scope/resourceRef、不可变内容身份、T、当前 H 及全部 name/runtime 条件。缺少 access token、只有普通 Session、ID Token 或脚本管理权限，均不能得到该执行证明。服务身份只允许调用核验，不能自填用户同意或执行目标。
+
+成功输出独立用途的短期签名执行证明，绑定 application/client/channel/major、scope、资源 ID、实际 versionId、format/digest、当前运行 tuple 与受控验证方，期限不超过原 token 及现行委托有效期。验证方和 audience 由服务端配置固定。资源服务在返回该执行链路的精确正文前核对证明与当前 App 资格，官方宿主在执行前核验用途、用户/应用上下文、期限、版本及实际原文字节的 format/digest，不能拿 A 的证明执行 B，也不能把 USER 身份或历史下载视为证明。
+
+用户已确认保留现行 UC047 的普通 ACTIVE USER 独立获取，独立下载只满足用户本人取得已发布脚本的资格，不产生对任何第三方应用的同意。四个 Session 下载/解析接口保持现行凭据语义，作者/审核员管理读取继续原职责。本节新增的是应用执行链路及宿主核验依赖，宿主按第三方应用上下文必须验证该应用的精确内容许可，不能以独立下载或缓存绕过。宿主外的任意执行无法仅靠 Auth 阻止，产品授权承诺应落实到受控执行点。宿主交互 UC035 仍 DRAFT，可信 Bridge、内容证明传递与 Runner 验证均是交付依赖，不能由 Auth 后端完成替代。
+
+### 增量验收与交付依赖
+
+- 同资源同原文/格式、不同 versionId 复用有效同意；改任意字节或格式需新内容同意；改名称/说明/标签不推进该同意。
+- A/B 同时保留，当前采用 A 可复用 A；跨资源同 digest 不复用；较旧内容登记晚到仍保留。
+- name 已在 G 但缺少内容绑定时仍走增量确认，缺失旧绑定不生成默认许可。
+- 类型化 Scope 声明是唯一可写来源，普通/脚本项共用 required/optional；派生引用、审核快照和反向依赖始终与受审声明一致，提交第二份可编辑脚本列表拒绝。
+- 新同意不扩大旧 code/token/F_B，当前必需内容不在旧 ceiling 时刷新失败；切回原内容仅在原凭据仍有效时可用。
+- required 内容缺失阻断本次授权/刷新，optional 未同意仍可授权并明确剔除实际 scope/binding，应用与宿主处理可选功能不可用。
+- scope 部分撤销、全撤销、停用/恢复、平台/来源更新及确认竞争覆盖内容绑定，重授不复活撤回内容。
+- 可信 provider 描述符、批准依赖、scope 绑定或实际正文不符时失败关闭，Session 下载不能绕过宿主执行核验。
+
+用户已确认支持 required/optional、保留普通登录用户独立获取，以及精确内容同意和相同内容复用。首次来源登记、批准后待同步门禁、专用执行证明的验证方/短期边界和分页预算作为本轮技术设计共同遵循。本轮技术方案已于 2026-11-18 一并获用户批准，后端、统一 API、Gateway 和前端分别按阶段验证。UC035/Bridge 仍按独立工作包交付。
+
 ## 变更记录
 
 - 2026-09-27：授权入口改为先解析用户无关的 Version 运行配置并校验回调，登录后以同一 runtime tuple 解析用户资格。
 - 2026-09-30：runtime tuple 纳入 profileRevisionId，授权页只展示 App 当前已批准公开资料，资料变化后重新展示。
+- 2026-11-18：接受本轮精确内容同意、并存历史绑定、凭据/刷新上限与专用执行核验，记录用户已确认的内容粒度。

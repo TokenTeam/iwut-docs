@@ -1,0 +1,19 @@
+{
+  "uc": "UC-AUTH-001",
+  "note": "Preserve the legacy full-snapshot contract during the explicitly controlled per-item transition. User approved the full 2026-11-18 per-item/source/content design and authorized backend implementation. Validate App/Auth backends before unified API publication, then Gateway and frontend integration. Host UC035/Bridge delivery remains separately scoped.",
+  "uc_sections": [
+    "目标与范围",
+    "调用者与输入",
+    "输出",
+    "主流程",
+    "异常流程",
+    "业务规则",
+    "API 契约",
+    "测试与验收",
+    "非目标",
+    "单项 Scope 读取增量（2026-11-18，ACCEPTED）",
+    "变更记录"
+  ],
+  "include_own_brs": true,
+  "include_external_brs": true
+}

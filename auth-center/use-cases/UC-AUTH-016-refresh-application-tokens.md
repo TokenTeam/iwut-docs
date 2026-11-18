@@ -74,3 +74,10 @@ STABLE/GREY 的当前资格按 UC014/BR-OAU-001 重新查询。STABLE 清空、G
 ## 依赖与实现边界
 
 依赖 UC014/015、UC018 和 App 提供方。可在基础 code flow 后单独实现；未交付时不得接受 offline_access 或宣称 refresh grant 可用。
+
+<a id="proposed-script-content-consumer"></a>
+## 脚本精确内容消费增量（2026-11-18，ACCEPTED）
+
+本节已于 2026-11-18 获用户批准，普通 Scope 继续沿用原协议，脚本内容消费按本增量实现。内容身份、并存同意、required/optional 与凭据上限唯一引用 [UC014 脚本精确内容授权增量](UC-AUTH-014-authorize-application.md#proposed-script-content-consent)，按需定义读取引用 [UC001 增量](UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read)。
+
+refresh family 同时维护名称与内容 ceiling。重新解析当前上下文时，required 内容不在原 ceiling 则刷新失败且不消费；optional 内容缺失只从本次实际 scope/binding 剔除，保留应用其他可用权限。新增 grant 内容不能扩大旧 family。

@@ -69,6 +69,14 @@
 
 依赖 UC015/018、UC-APP-019、现有 service identity；UC-GW-002 与资源验证器消费输出。scope→route→audience 映射、资源服务委托支持尚需交付，不能复用现有 USER middleware 假装完成。详见 [委托上下文契约](../../platform/contracts/oauth-delegation-v1.md) 的启用门禁。
 
+<a id="proposed-script-content-consumer"></a>
+
+### 脚本精确内容消费增量（2026-11-18，ACCEPTED）
+
+本节已于 2026-11-18 获用户批准，普通 Scope 继续沿用原协议，脚本内容消费按本增量实现。内容身份、并存同意、required/optional 与凭据上限唯一引用 [UC014 脚本精确内容授权增量](../use-cases/UC-AUTH-014-authorize-application.md#proposed-script-content-consent)，按需定义读取引用 [UC001 增量](../use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read)。
+
+现行静态 route.requiredScopes 不能独立授权同名脚本的多个内容。采用新增 INTERNAL_ONLY 精确脚本执行核验及独立用途短期证明，绑定可信 App 上下文、资源、实际 versionId、format/digest 与凭据上限。Gateway ForwardAuth 不读 body，不靠通配 Scope、UUID 路由或客户端 digest 补权。现有 Session 获取接口保持其原职责，应用执行需实际消费方核验专用证明。
+
 ## 业务规则（UC-AUTH-019 权威正文）
 
 <!-- 权威位置: use-cases/UC-AUTH-019-issue-delegation-context.md#br-oau-018 -->
@@ -624,15 +632,15 @@ Auth 启用非空业务路由时，部署须明确声明资源委托验证已就
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-AUTH-025`（use-cases/UC-AUTH-025-close-own-account.md）：目标与范围、认证与资格、API 与确认过程、主流程、首版运行与协议固定值、错误、限额与验收、实现依赖与联动、变更记录
-- `UC-AUTH-014`（use-cases/UC-AUTH-014-authorize-application.md）：目标与范围、输入与输出、主流程、验收场景、依赖与实现边界、变更记录
+- `UC-AUTH-014`（use-cases/UC-AUTH-014-authorize-application.md）：目标与范围、输入与输出、主流程、验收场景、依赖与实现边界、脚本精确内容授权增量（2026-11-18，ACCEPTED）、变更记录
 
 ## 溯源
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-019-issue-delegation-context.md` | 62 | `5da867514791` |
+| `use-cases/UC-AUTH-019-issue-delegation-context.md` | 69 | `a5b03f3faa4f` |
 | `use-cases/UC-AUTH-025-close-own-account.md` | 167 | `f85a12915bf5` |
-| `use-cases/UC-AUTH-014-authorize-application.md` | 89 | `b854c65e519a` |
+| `use-cases/UC-AUTH-014-authorize-application.md` | 160 | `1a066be25bd9` |
 | `platform/contracts/app-oauth-client-v1.md` | 98 | `38d735de91e1` |
 | `platform/contracts/auth-scope-catalog-v1.md` | 95 | `d7e2b937c86e` |
 | `platform/contracts/oauth-delegation-v1.md` | 97 | `1f431b468864` |

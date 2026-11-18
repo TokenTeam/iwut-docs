@@ -447,7 +447,7 @@ ApplicationUserStorage 对 PUBLIC client 复用同一当前 callback HTTPS origi
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
-- `UC-AUTH-001`（use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md）：目标与范围、调用者与输入、输出、主流程、异常流程、API 契约、测试与验收、非目标、变更记录
+- `UC-AUTH-001`（use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md）：目标与范围、调用者与输入、输出、主流程、异常流程、API 契约、测试与验收、非目标、单项 Scope 读取增量（2026-11-18，ACCEPTED）、变更记录
 - `UC-AUTH-005`（use-cases/UC-AUTH-005-edit-own-user-profile.md）：目标与范围、参与者与前置条件、输入、输出、主流程、持久化与返回说明、异常与 transport 映射、API 与交付依赖、测试与验收、非目标、变更记录
 - `platform/contracts/auth-scope-catalog-v1.md`（docs 根级共享文档）：关联文档
 - `platform/contracts/oauth-oidc-v1.md`（docs 根级共享文档）：客户端配置、标准 sector 注册与回调清单、标准依据
@@ -457,7 +457,7 @@ ApplicationUserStorage 对 PUBLIC client 复用同一当前 callback HTTPS origi
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-AUTH-028-disclose-user-profile-to-applications.md` | 147 | `b50a252bf8ae` |
-| `use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md` | 126 | `7d34b0245dd1` |
+| `use-cases/UC-AUTH-001-get-scope-catalog-snapshot.md` | 166 | `968399601864` |
 | `use-cases/UC-AUTH-005-edit-own-user-profile.md` | 340 | `a2e87a33efad` |
 | `platform/contracts/auth-scope-catalog-v1.md` | 95 | `d7e2b937c86e` |
 | `platform/contracts/oauth-oidc-v1.md` | 148 | `9fec6b0f0311` |

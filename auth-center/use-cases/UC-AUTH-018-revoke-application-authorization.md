@@ -63,3 +63,10 @@
 生成 API：`auth_center.v1.oauth_grant.OAuthGrantService`。`ListOwnApplicationGrants` 对应 `POST /v1/users/me/application-grants:list`；`RevokeOwnApplicationGrant` 对应 `POST /v1/users/me/application-grants/{grant_id}:revoke`。列表 pageSize 缺省 20、最大 50，cursor 为上页最后一项的稳定 grantId，服务端校验属于本人并按 applicationId/channel 继续。列表无在线 App 依赖。
 
 expectedRevision 必须显式出现；ALL 不得同时提交 scopes，SCOPES 必须提供非空唯一列表。revision 冲突返回 HTTP 409 / gRPC ABORTED，reason=`OAUTH_GRANT_REVISION_CONFLICT`，metadata.currentGrant 含当前 grantId/revision/status/scopes。错误主体采用既有管理 API 格式，不套用标准 /revoke 的 OAuth JSON。其它本人接口错误为 OAUTH_INVALID_REQUEST、OAUTH_LOGIN_REQUIRED、OAUTH_NOT_FOUND、OAUTH_TEMPORARILY_UNAVAILABLE。Proto 的 grant_id 路径字段使用相同 json_name 以保持生成 HTTP 客户端路径绑定。
+
+<a id="proposed-script-content-consumer"></a>
+## 脚本精确内容消费增量（2026-11-18，ACCEPTED）
+
+本节已于 2026-11-18 获用户批准，普通 Scope 继续沿用原协议，脚本内容消费按本增量实现。内容身份、并存同意、required/optional 与凭据上限唯一引用 [UC014 脚本精确内容授权增量](UC-AUTH-014-authorize-application.md#proposed-script-content-consent)，按需定义读取引用 [UC001 增量](UC-AUTH-001-get-scope-catalog-snapshot.md#proposed-item-scope-read)。
+
+本人授权列表需说明脚本精确内容绑定，历史内容按身份绑定的有界分页读取。按 scope 撤回会使该资源在本应用/渠道下的全部内容同意失效，重授只恢复明确确认的内容。复用现行 grant revision、撤销 epoch、离线可撤回及生命周期清理，首版不增加按 digest 的单独撤销命令。

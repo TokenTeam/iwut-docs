@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+现行规则与 v1 接口继续有效。2026-11-18 的[单项读取增量](#proposed-item-scope-read)已于 2026-11-18 获用户批准，按更新后的 brief 实施。
+
 ## 目标与范围
 
 > 一个获得授权的内部服务读取 Auth Center 当前权威 Scope Catalog 的完整一致快照，并取得可用于缓存、审计和回退检测的 revision。
@@ -119,8 +121,46 @@ Auth 内部的 ScopeDefinition 只使用 `enabled: bool` 表达启用状态，�
 - OAuth consent、token issuance 和用户数据字段投影。
 - 重构旧 Auth Center 的其它能力。
 
+<a id="proposed-item-scope-read"></a>
+## 单项 Scope 读取增量（2026-11-18，ACCEPTED）
+
+用户确认动态脚本采用稳定名称 `script.<脚本资源UUID>`，并按精确内容确认用户同意。下面定义采用的读取与一致性方式，修改范围涉及现行 BR-SCP-001–004。本节已接受并作为本轮实现依据，旧接口依下述共存门禁继续服务，脚本来源同步见 [UC036 增量](UC-AUTH-036-release-scope-enablement-changes.md#proposed-item-scope-lifecycle)，内容同意见 [UC014 增量](UC-AUTH-014-authorize-application.md#proposed-script-content-consent)。
+
+跨服务消息、字段名和预算按[脚本来源与内容授权契约](../../platform/contracts/script-scope-content-authorization-v1.md)共同遵循，业务规则以各所属 UC 为准。
+
+### 单项权威记录与有界批量查询
+
+Auth 按稳定 name 独立保存 Scope，每项有正 int64 `revision`、`updatedAt` 及结构化资源绑定。revision 只因该项权威字段改变而增加，同值不变，不能用 App 的 `sourceRevision` 或全目录 revision 替代。目录总量解除 32 项限制，保留每次请求及每个应用声明集合的独立容量限制。
+
+增加内部只读 `BatchGetScopeDefinitions(names[])`，每次 1..32 个精确、唯一名称，不接受前缀扫描或通配符。结果按 name 排序，每个请求名称恰有一个 `FOUND` 或 `NOT_FOUND` 结果。FOUND 包含 `name/revision/updatedAt/requestable`，来源项另含 `resourceRef/sourceRevision/targetDigest`，用于调用方核对来源归属与确认版本。绑定字段结构由平台契约统一，不从 name 解析资源归属。读接口继续遵守 BR-SCP-005 的精确服务身份 allowlist。
+
+一次批量读取在同一 Auth 只读 snapshot 中完成。请求中的未知名逐项 NOT_FOUND，损坏、存储错误或无法建立 snapshot 使整次失败，不能把这些故障写成 NOT_FOUND/requestable=false，也不返回部分成功。成功只证明响应内各项在该次观察点的一致状态，不附带完整目录或跨请求的一致版本承诺。调用方用单项 revision 检测同项回退，相同 revision 必须对应同一完整投影。
+
+### 管理与对账分页
+
+管理目录和来源对账读取按 name keyset 分页，缺省 50 项、最大 100 项，使用绑定调用身份、查询用途和过滤条件的 opaque cursor。来源服务只能对账自己的绑定，管理员按 UC036 复核完整资格。每页有界且内部一致，跨页不承诺全目录 snapshot，期间变更通过重复扫描及按名批量复读收敛。分页不能作为 OAuth 最终授权证明。
+
+### 生效状态与缓存
+
+静态定义继续沿用 BR-SCP-004 的单状态投影。动态脚本拟按 UC036 增量分别投影受审声明资格和运行可用性，FOUND 返回 `requestable`、`available` 及结构化来源确认信息。两者由平台启停与 App 来源事实派生，不由消费方独立写入。本增量明确修订脚本来源项的 `requestable=enabled` 假设，以保留先送审、后批准/发布的流程。单项 metadata revision 和 App `sourceRevision` 均不代表用户已同意某个脚本内容。
+
+App 创建、送审、批准等声明校验按所需名称批量读取，缓存按 name/revision 保存并沿用 App 自有 TTL，缺项和拒绝状态有界缓存。Auth 在 consent、兑换、刷新、UserInfo、委托和存储访问的最终检查中读取本次实际需要的定义及内容绑定，不为一个请求扫描全部动态脚本。故障失败关闭，正缓存不能覆盖当前权威停用。
+
+### v1 共存与启用门禁
+
+现行 `GetScopeCatalogSnapshot` 仍须完整返回其声明的目录，不能悄悄只返回静态项、前 32 项或假装分页结果完整。采用在所有正式消费者迁移至批量/分页读取后才启用动态登记。遗留完整读取保留显式有界响应预算，超限明确返回 `ScopeCatalogUnavailable`，不以截断成功掩盖遗漏。全目录 revision 可留作旧接口的快照标识，不再作为新单项写入的前置条件。部署切换方案须避免旧写端覆盖逐项记录。
+
+### 增量验收
+
+- 目录超过 32 项后，精确查询、App 校验和 Auth 运行检查仍只触及请求项。
+- 一批包含存在、停用和未知名称时结果完整且顺序确定，损坏/故障整批失败；动态脚本的 requestable/available 按不同用途核验。
+- 不同项变更不使另一项 revision 改变，相同 revision 的值与时间稳定。
+- 分页的用途、身份、过滤条件与数量边界均验证，来源服务不能扫描其他来源。
+- 遗留完整读取不截断，全部消费者切换前动态登记保持关闭。
+
 ## 变更记录
 
 - 2026-09-21：建立 Auth Center 第一个纵切片，定义完整 Scope Catalog 快照、单调 revision 和内部读取边界。
 - 2026-09-22：内部服务身份与固定 allowlist 契约闭合，设计进入 `ACCEPTED`。
 - 2026-09-28：统一为 Auth 内部 enabled 单状态，对 App 保留 requestable 兼容投影；本次不交付目录写侧或生产持久化。
+- 2026-11-18：接受本轮单项 revision、按名批量读取、有界分页及动态目录启用门禁。
