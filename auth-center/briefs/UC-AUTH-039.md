@@ -97,7 +97,7 @@ SearchUsersResponse { items: ManagedUserSummary[], asOf: UTC timestamp }
 
 #### 范围与选型决定
 
-本增量承接 [Console 人员治理与共享人员定位](../../console/use-cases/UC-CONSOLE-015-manage-platform-governance.md#人员治理工作台与共享人员定位)。建议在本 UC 内新增独立方法，不新建人员身份或另一份目录。正式主体及治理命令的目标始终是 Auth ID；产品“开发者 ID”对应 [UC013 的 developerHandle](../use-cases/UC-AUTH-013-apply-for-developer.md#br-dev-011)，不是另一个 authId，也不授予权限。
+本增量承接 [Console 人员治理与共享人员定位](../../console/use-cases/UC-CONSOLE-015-manage-platform-governance.md#人员治理工作台与共享人员定位)。在本 UC 内新增独立方法，不新建人员身份或另一份目录。正式主体及治理命令的目标始终是 Auth ID；产品“开发者 ID”对应 [UC013 的 developerHandle](../use-cases/UC-AUTH-013-apply-for-developer.md#br-dev-011)，不是另一个 authId，也不授予权限。
 
 首期完整平台管理员可按 Auth ID、developerHandle 精确或前缀查询所有可披露 USER。前缀至少 3 个字符；Auth ID 的字符计数为 Unicode 码点，handle 为 ASCII 字符。不得用无输入查询分页浏览全目录。用户优先片段、实现困难允许前缀回退；基于下述索引实测采用前缀。本节 BR-USR-006–011 和新方法已获授权实施，既有 BR-USR-001–005 不变。
 
@@ -113,9 +113,9 @@ SearchUsersResponse { items: ManagedUserSummary[], asOf: UTC timestamp }
 
 独立 `app.application.search`、suspend/restore、Reviewer、Developer 或 owner 资格不允许调用新方法。首期独立应用目录角色继续向 [App UC051](../../app-center/use-cases/UC-APP-051-query-platform-application-directory.md) 提交已知完整 `adminAuthId`，不获得人员候选。完整管理员在 Console 应用筛选中复用本方法时，Auth 仍只按自身完整管理员边界鉴权；实际应用查询另由 App 校验 `app.application.search`。Auth 不据此确认其 App 权限，不把人员命中解释为当前应用管理员。
 
-#### 新方法与投影草案
+#### 新方法与投影
 
-对齐统一 Proto 候选命名：`auth_center.v1.managed_user_search.ManagedUserLookupService/LookupUsers`，HTTP/JSON `POST /v1/managed-users:lookup`，body=`*`；外部沿既有 `/auth-center` 前缀。沿现有 managed_user_search package 新增独立 service、消息和路由，不修改旧 `ManagedUserSearchService/SearchUsers` 的请求、响应、零或一条及拒绝未知字段行为。统一 API 基线已固定为 `f8f96a0f9463d0658d017bf43fcb0ad58a5ba7a4`，本节输入及 wrapper 字段由独立 `managed_user_lookup.proto` 生成，旧 managed_user_search.proto 及其生成物逐字节保留。Auth 本地交付和验收见下节。
+正式 RPC：`auth_center.v1.managed_user_search.ManagedUserLookupService/LookupUsers`，HTTP/JSON `POST /v1/managed-users:lookup`，body=`*`；外部沿既有 `/auth-center` 前缀。沿现有 managed_user_search package 新增独立 service、消息和路由，不修改旧 `ManagedUserSearchService/SearchUsers` 的请求、响应、零或一条及拒绝未知字段行为。统一 API 基线已固定为 `f8f96a0f9463d0658d017bf43fcb0ad58a5ba7a4`，本节输入及 wrapper 字段由独立 `managed_user_lookup.proto` 生成，旧 managed_user_search.proto 及其生成物逐字节保留。Auth 本地交付和验收见下节。
 
 ```text
 LookupUsersRequest {
@@ -306,5 +306,5 @@ Auth ID 结果按 authId 的 binary 升序，handle 结果按 `(developerHandle,
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-039-search-users-for-administration.md` | 262 | `f2bbb7fd2bd8` |
+| `use-cases/UC-AUTH-039-search-users-for-administration.md` | 262 | `3bdd295e262b` |
 | `use-cases/UC-AUTH-013-apply-for-developer.md` | 203 | `ec453447f9eb` |
