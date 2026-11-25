@@ -219,7 +219,7 @@ auth-center bootstrap-platform-admin --auth-id <existing-user-auth-id>
 UC038 新增已接受的本人读取 `/auth_center.v1.script_permission.ScriptPermissionService/GetOwnScriptPermissions`，GET `/v1/users/me/script-permissions`，空请求返回本人四项状态和共享版本。Gateway 采用 SESSION → Auth audience、ADMIN Console surface，原生 gRPC/HTTP/gRPC-Web 按精确方法接入。该本人方法不要求管理或脚本 permission，目标管理方法沿原规则鉴权。开关、无权限与失败区分唯一见 [UC038](../use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#br-smp-004)。
 
 
-UC039 的 `ManagedUserSearchService/SearchUsers` 使用 `POST /v1/managed-users:search` 和原生 gRPC，业务及最小披露见 [UC039](../use-cases/UC-AUTH-039-search-users-for-administration.md)。Gateway 接入时使用 SESSION → Auth audience，限定 Admin surface。UC027 的固定管理和本人公开范围已接受增加精确 `app.application.search`，沿用现有方法及线格式。
+UC039 的 `ManagedUserSearchService/SearchUsers` 使用 `POST /v1/managed-users:search` 和原生 gRPC，业务及最小披露见 [UC039](../use-cases/UC-AUTH-039-search-users-for-administration.md)。 2026-11-25 已接受的 [两类 ID 定位增量](../use-cases/UC-AUTH-039-search-users-for-administration.md#proposed-managed-user-lookup) 在相同 `auth_center.v1.managed_user_search` package 中新增独立 `ManagedUserLookupService/LookupUsers`，绑定 `POST /v1/managed-users:lookup` 与原生 gRPC。新方法的精确/前缀、wrapper 空值、独立额度和权限绑定游标按该 UC；旧方法及其可观察行为保留。新增目标为 Admin Console，Gateway 须独立验证 Admin-only 路由表达，不以 `consoleSurfaces: [ADMIN]` 标签推定 public API 已关闭。Gateway 接入时使用 SESSION → Auth audience，限定 Admin surface。UC027 的固定管理和本人公开范围已接受增加精确 `app.application.search`，沿用现有方法及线格式。
 
 
 UC038 的目标脚本权限查询和授撤方法按 [UC038 API 契约](../use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#api-契约) 固定 HTTP 和原生 gRPC。Gateway 按精确 RPC 接入 Admin 管理路由，采用 SESSION → Auth audience USER JWS，管理权限由 Auth 复核。旧 `ScriptMaintainerPermissionService` 及其两条 HTTP 路由退役。
@@ -499,6 +499,6 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 | --- | --- | --- |
 | `use-cases/UC-AUTH-004-manage-reviewer-permission.md` | 162 | `98c33762540d` |
 | `use-cases/UC-AUTH-021-manage-platform-administrators.md` | 207 | `c21e150ed9b5` |
-| `platform/contracts/auth-center-api-routing.md` | 171 | `85232538e34d` |
+| `platform/contracts/auth-center-api-routing.md` | 171 | `7768a6c6fae2` |
 | `platform/contracts/auth-session-identity-issuance-v1.md` | 85 | `298ed207961b` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

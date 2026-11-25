@@ -1,13 +1,16 @@
 {
   "uc": "UC-AUTH-039",
-  "note": "Accepted 2026-11-08. Exact administrator-only user lookup by opaque Auth ID or current verified email, at most one minimal summary. Final current full-administrator verification, shared Auth transaction, strict inputs and no-store. Preserve current App/API worktrees.",
+  "note": "Accepted 2026-11-08. Exact administrator-only user lookup by opaque Auth ID or current verified email, at most one minimal summary. Final current full-administrator verification, shared Auth transaction, strict inputs and no-store. Preserve current App/API worktrees. User authorized 2026-11-25 ID and handle lookup after evaluating contains cost; use the accepted prefix fallback, current full administrators only, preserve old SearchUsers behavior, and keep independent App directory roles on known exact Auth ID. Generate before implementation. New LookupUsers RPC is a separate service in the existing managed_user_search package; unified Proto remains owner-coordinated.",
   "uc_sections": [
     "目标与范围",
     "参与者与前置条件",
     "输入与输出",
     "错误语义",
     "依赖与交付检查",
-    "验收"
+    "验收",
+    "两类 ID 人员定位增量（2026-11-25，ACCEPTED）/范围与选型决定",
+    "两类 ID 人员定位增量（2026-11-25，ACCEPTED）/新方法与投影草案",
+    "两类 ID 人员定位增量（2026-11-25，ACCEPTED）/依赖、验收与交付顺序"
   ],
   "include_own_brs": true,
   "include_external_brs": true

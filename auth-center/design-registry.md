@@ -11,7 +11,7 @@
 | 编号空间 | Next ID |
 | --- | --- |
 | Use Case / Auth Center | `UC-AUTH-040` |
-| Business Rule / Managed User Search | `BR-USR-006` |
+| Business Rule / Managed User Search | `BR-USR-012` |
 | Business Rule / Password Lifecycle | `BR-PWD-009` |
 | Business Rule / Campus Certification | `BR-CMP-006` |
 | Business Rule / Account Lifecycle | `BR-ACC-015` |
@@ -71,7 +71,7 @@
 | `UC-AUTH-035` | 在官方宿主内授权第三方应用 | `DRAFT` | [UC-AUTH-035](use-cases/UC-AUTH-035-authorize-application-in-host.md) | — | 宿主可信界面已确认；Auth 交互/code 协议待接受，RPC 与 Native 内部实现不是 Auth 开工前置。 |
 | `UC-AUTH-036` | 管理 Scope 定义与生命周期 | `ACCEPTED` | [UC-AUTH-036](use-cases/UC-AUTH-036-release-scope-enablement-changes.md) | — | 管理员 API/CAS/审计/查询、启动防覆盖与展示绑定核心已交付；全量真实回归未全绿。 |
 | `UC-AUTH-038` | 管理脚本权限 | `ACCEPTED` | [UC-AUTH-038](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md) | — | 四项独立授撤和签发。2026-11-11 退役 maintain。[本人发现增量](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#proposed-own-script-permissions)已于 2026-11-10 接受。 |
-| `UC-AUTH-039` | 管理员搜索用户 | `ACCEPTED` | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md) | — | 仅治理侧 Auth ID/完整邮箱精确定位；2026-11-08 已接受。 |
+| `UC-AUTH-039` | 管理员搜索用户 | `ACCEPTED` | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md) | — | 旧 Auth ID/邮箱精确入口保留；2026-11-25 新 ID/handle 精确＋前缀及完整管理员边界已接受。 |
 
 ## 已接受增量（2026-11-18）
 
@@ -95,6 +95,12 @@
 | `BR-USR-003` | 最小披露与账号状态 | Privacy / Lifecycle | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-003) | — | ACCEPTED；最小摘要，不披露邮箱。 |
 | `BR-USR-004` | 一致观察与有界读取 | Consistency / Bounded Query | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-004) | — | ACCEPTED；单次快照及错误区分。 |
 | `BR-USR-005` | 输入、限流与秘密边界 | Protocol / Privacy | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-005) | — | ACCEPTED；精确入口及有界 actor 限流。 |
+| `BR-USR-006` | 候选读取的管理身份与披露边界 | Authorization / Privacy | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-006) | — | ACCEPTED；2026-11-25 增量。 |
+| `BR-USR-007` | 两类 ID 的字面匹配与归属 | Matching / Ownership | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-007) | — | ACCEPTED；2026-11-25 增量。 |
+| `BR-USR-008` | 索引、有界扫描与稳定排序 | Index / Pagination | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-008) | — | ACCEPTED；2026-11-25 增量。 |
+| `BR-USR-009` | 权限绑定的游标与失效 | Authorization / Cursor | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-009) | — | ACCEPTED；2026-11-25 增量。 |
+| `BR-USR-010` | 传输、额度与错误 | Protocol / Bounded Rate | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-010) | — | ACCEPTED；2026-11-25 增量。 |
+| `BR-USR-011` | 应用筛选复用与独立角色隔离 | Boundary / Privacy | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-011) | — | ACCEPTED；2026-11-25 增量。 |
 
 ### Password Lifecycle (`BR-PWD`)
 

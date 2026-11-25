@@ -2,6 +2,10 @@
 
 状态：`ACTIVE`
 
+## 人员 ID 与 handle 定位（2026-11-25，ACCEPTED）
+
+[UC039 增量](use-cases/UC-AUTH-039-search-users-for-administration.md#proposed-managed-user-lookup) 已按用户允许的回退采用至少 3 字符前缀，独立方法保留旧精确/邮箱接口。片段的现有索引窗口实测与新增投影成本见正文；本期不使用无界扫描兜底。仅完整平台管理员在线复核，独立应用目录角色继续输入已知完整 Auth ID，不交付受限候选服务。[Auth 本地后端与联验输入](use-cases/UC-AUTH-039-search-users-for-administration.md#auth-039-lookup-delivery)已提供；完整 Mongo 回归、Gateway Admin-only 路由与 Console 实链分别验证，不以设计接受或专项通过替代。
+
 <a id="script-content-scope-proposal"></a>
 ## 动态脚本 Scope 与精确内容授权（2026-11-18，ACCEPTED）
 

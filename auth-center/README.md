@@ -75,7 +75,7 @@ Gateway 鉴权转发由 UC-GW-001 跟踪。邮箱注册/绑定、邮箱登录与
 - [UC-AUTH-035](use-cases/UC-AUTH-035-authorize-application-in-host.md)：宿主内 RPC 发起第三方 OAuth，不要求独立网页登录；DRAFT / DESIGN_BLOCKED，受信交互与 code 交付待审核，[开放问题](open-questions.md#host-oauth-open-questions)。草案不覆盖既有浏览器契约。
 - [UC-AUTH-036](use-cases/UC-AUTH-036-release-scope-enablement-changes.md)：管理 Scope 定义与生命周期；ACCEPTED / CORE_COMPLETE，完整管理员管理 API、CAS/审计/操作查询、启动防覆盖与 consent 展示绑定已交付；具体范围见[验证记录](use-cases/UC-AUTH-036-release-scope-enablement-changes.md#auth-036-verification)。
 - [UC-AUTH-038](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md)：四项脚本权限独立授撤及 UC010 App 投影。旧 maintain 权限与接口退役，见[退役交付与验证](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#auth-038-delivery)。
-- [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md)：管理员精确搜索用户；ACCEPTED，Auth 后端与 API 交付见[发布与验证](use-cases/UC-AUTH-039-search-users-for-administration.md#auth-039-delivery)。
+- [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md)：管理员精确搜索用户；2026-11-25 [ID/handle 精确＋前缀增量](use-cases/UC-AUTH-039-search-users-for-administration.md#proposed-managed-user-lookup) 已接受，[Auth 本地后端与联验输入](use-cases/UC-AUTH-039-search-users-for-administration.md#auth-039-lookup-delivery)已提供；旧 Auth 后端与 API 交付见[发布与验证](use-cases/UC-AUTH-039-search-users-for-administration.md#auth-039-delivery)。
 - [应用次数权益开发者参考](design-notes/email-first-campus-entitlements.md)：应用自管领取、余额、幂等消费与退回；非权威参考，不分配 Auth/App Center 权益 UC，不把业务数量作为 Auth 依赖。
 
 - [账号与平台资格治理草案](design-notes/account-governance-delivery-plan.md)：管理员授予/撤销、账号禁用/恢复与注销、Developer 暂停/恢复与退出的候选 UC 边界、顺序和交付依赖；尚未接受或实施。
