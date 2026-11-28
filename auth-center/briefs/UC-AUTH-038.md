@@ -145,7 +145,7 @@ UNKNOWN、SYSTEM、DISABLED、CLOSED 或失效代际按身份拒绝处理，不�
 <!-- 权威位置: use-cases/UC-AUTH-027-manage-application-operations-permissions.md#br-aop-005 -->
 ### BR-AOP-005：账号状态、恢复能力与授权事实
 
-只有 ACTIVE USER 且具备激活邮箱和部署就绪恢复能力时可以 GRANT。账号被禁用时保留三项 grant 事实但不生效，Auth 不向该账号签发新的可信身份；账号恢复后仍须重新登录，既有 grant 可再次投影。账号 CLOSED 后由 UC025 的清理和保留规则处理，不作为可查询运维人员继续存在。
+合法 ACTIVE 或 DISABLED USER 具备已验证登录邮箱和部署就绪恢复能力时均可 GRANT。账号被禁用时保存的 grant 不生效，Auth 停止为该账号签发新身份。账号恢复后须重新登录，届时仍持有的 grant 可再次投影。CLOSED 账号沿 UC025 清理和保留规则处理。
 
 撤销不要求目标仍有邮箱或恢复能力，避免无法收紧权限。授予和撤销不改变 Developer、Reviewer、平台管理员、Session、设备凭据或 OAuth 状态。
 
@@ -308,7 +308,7 @@ IssuedUserIdentity {
 - `UC-AUTH-038`（use-cases/UC-AUTH-038-manage-script-maintainer-permission.md）：退役交付与验证、本人读取修订记录
 - `UC-AUTH-027`（use-cases/UC-AUTH-027-manage-application-operations-permissions.md）：目标与范围、参与者与依赖、输入与输出、API 契约、主流程、错误语义与运行约束、验收场景、实现依赖与交付边界、发布与验证、变更记录、2026-11-08 已接受的搜索权限交付
 - `UC-AUTH-010`（use-cases/UC-AUTH-010-issue-user-identity-from-session.md）：目标与范围、参与者与前置条件、输入与输出、主流程、错误语义、测试与验收、交付依赖与非目标、参考、变更记录、2026-11-08 已接受的搜索权限投影
-- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、JSON 与载体、部署开关与验收、治理工作包路由、UC027 本人运维权限读取、UC020 同账号 Session 管理
+- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、JSON 与载体、部署开关与验收、治理工作包路由、UC027 本人运维权限读取、UC040 应用权限治理、UC020 同账号 Session 管理
 - `platform/contracts/auth-session-identity-issuance-v1.md`（docs 根级共享文档）：范围与权威来源、服务授权扩展、签名与验签配置、请求与凭据流向、与现有契约的衔接
 
 ## 溯源
@@ -316,7 +316,7 @@ IssuedUserIdentity {
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-AUTH-038-manage-script-maintainer-permission.md` | 116 | `717c17436ad6` |
-| `use-cases/UC-AUTH-027-manage-application-operations-permissions.md` | 250 | `8902531a0305` |
+| `use-cases/UC-AUTH-027-manage-application-operations-permissions.md` | 250 | `8affc324b538` |
 | `use-cases/UC-AUTH-010-issue-user-identity-from-session.md` | 155 | `8e754f73c2f4` |
-| `platform/contracts/auth-center-api-routing.md` | 178 | `5a02cfaaab4e` |
+| `platform/contracts/auth-center-api-routing.md` | 182 | `24c40c94c9a3` |
 | `platform/contracts/auth-session-identity-issuance-v1.md` | 85 | `298ed207961b` |

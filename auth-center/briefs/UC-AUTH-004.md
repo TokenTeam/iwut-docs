@@ -60,7 +60,7 @@ ManageApplicationReviewPermissionCommand {
 ```
 
 1. 从 trusted identity 取得调用者 authId 与 `auth.reviewer.manage`。
-2. 校验 permission 精确属于两项允许值，并确认目标是存在且可登录的 USER principal；SYSTEM principal 不能成为 reviewer。
+2. 校验 permission 精确属于两项允许值，并确认目标是存在的 ACTIVE 或 DISABLED USER。按已接受的 [UC040](../use-cases/UC-AUTH-040-manage-application-permissions.md#授撤与账号状态分离)，禁用时也可授予或撤销，两项均无需邮箱或恢复条件。
 3. 校验 reason 为非空审计文本，expectedRevision 与当前权限记录一致。
 4. 只对选定 permission 执行 GRANT/REVOKE，保留另一项审核权限及所有其它权限；原子写入新集合、revision、updatedBy/updatedAt，并追加包含精确 permission 的不可变 audit event。
 5. 返回同一提交结果中的两项审核权限状态与新 permissionRevision。
@@ -140,7 +140,7 @@ HTTP 路径字段绑定：两个新请求和旧 GetReviewerPermissionRequest 的
 | --- | --- | --- |
 | 身份缺失/无效 | `USER_IDENTITY_REQUIRED` / `INVALID_USER_IDENTITY` | 401 / UNAUTHENTICATED |
 | 无管理权限、actor 非当前 ACTIVE USER | `REVIEWER_MANAGEMENT_FORBIDDEN` | 403 / PERMISSION_DENIED |
-| 目标不存在、SYSTEM 或不可登录 | `REVIEWER_SUBJECT_UNAVAILABLE` | 404 / NOT_FOUND |
+| 目标不存在、SYSTEM、CLOSED，或旧 Get 读取 DISABLED | `REVIEWER_SUBJECT_UNAVAILABLE` | 404 / NOT_FOUND |
 | 命令格式、permission、action、revision 或 reason 非法 | `INVALID_REVIEWER_PERMISSION_INPUT` | 400 / INVALID_ARGUMENT |
 | 重复动作、revision 不匹配 | `REVIEWER_PERMISSION_CONFLICT` | 409 / ABORTED |
 | revision 耗尽 | `PERMISSION_REVISION_EXHAUSTED` | 409 / ABORTED |
@@ -489,7 +489,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 - `UC-AUTH-004`（use-cases/UC-AUTH-004-manage-reviewer-permission.md）：变更记录
 - `UC-AUTH-021`（use-cases/UC-AUTH-021-manage-platform-administrators.md）：目标与范围、参与者与身份、输入与输出、API、主流程、错误语义与运行约束、测试与验收、实现依赖与联动、变更记录、管理员名单显示开发者 ID（2026-11-28，ACCEPTED）
-- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、治理工作包路由、UC027 本人运维权限读取、UC020 同账号 Session 管理
+- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、治理工作包路由、UC027 本人运维权限读取、UC040 应用权限治理、UC020 同账号 Session 管理
 - `platform/contracts/auth-session-identity-issuance-v1.md`（docs 根级共享文档）：范围与权威来源、服务授权扩展、请求与凭据流向
 - `platform/contracts/trusted-identity-v1.md`（docs 根级共享文档）：Gateway 义务、旧未签名 JSON Header 不兼容的原因、关联文档、账号终止与资格退出
 
@@ -497,8 +497,8 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-004-manage-reviewer-permission.md` | 162 | `98c33762540d` |
+| `use-cases/UC-AUTH-004-manage-reviewer-permission.md` | 162 | `efc9e517fbe5` |
 | `use-cases/UC-AUTH-021-manage-platform-administrators.md` | 242 | `adf49b051ec5` |
-| `platform/contracts/auth-center-api-routing.md` | 178 | `5a02cfaaab4e` |
+| `platform/contracts/auth-center-api-routing.md` | 182 | `24c40c94c9a3` |
 | `platform/contracts/auth-session-identity-issuance-v1.md` | 85 | `298ed207961b` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

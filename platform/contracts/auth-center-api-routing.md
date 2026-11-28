@@ -166,6 +166,10 @@ ADMIN 是 Console Host/surface，不表示 Auth 平台管理员资格。按 [UC-
 
 交付顺序：用户审核 UC027/UC-CONSOLE-015 → API/Auth 固定新增 Proto 与生成物提交并实现/验证 → Gateway 固定该输入，补精确 route、typed unary proxy、descriptor/Traefik 生成物及三协议测试 → Console 固定客户端并验证对应按钮。关闭/缺失新方法时保持既有受限行为，不改道旧 Get、匿名或 App 写入。Auth 已固定包含此方法的 API，发布和精确路由交接见 [UC027 发布与验证](../../auth-center/use-cases/UC-AUTH-027-manage-application-operations-permissions.md#auth-027-delivery)。Gateway/Console 是否完成以各自验证记录为准。
 
+## UC040 应用权限治理
+
+[应用权限治理契约](../../auth-center/query-contracts/application-permissions-management.md)登记独立 `auth_center.v1.application_permission_management.ApplicationPermissionManagementService`。GetApplicationPermissions、ManageApplicationPermission 分别使用 Auth HTTP `POST /v1/application-permissions:get` 和 `POST /v1/application-permissions:manage`，Gateway 增加 `/auth-center`。两条路由仅 Admin Console surface，通过 SESSION 换发 Auth audience USER JWS。Auth 对每次请求在线复核当前完整平台管理员。成功及错误均为 `private, no-store`，Gateway 验收覆盖 Public 和 Developer surface 拒绝、Body 及限流边界，沿用旧审核、运维、本人入口各自的路由。
+
 ## UC020 同账号 Session 管理
 
 独立 `auth_center.v1.session_management.SessionManagementService`，由默认关闭的 `AUTH_SESSION_MANAGEMENT_ENABLED` 控制：

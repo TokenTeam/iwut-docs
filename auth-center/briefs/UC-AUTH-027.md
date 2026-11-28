@@ -49,7 +49,7 @@
 
 - **管理操作人**：ACTIVE USER，持有 audience=`iwut-auth-center` 的可信 USER JWS；JWS 包含 `auth.platform-admin.manage`，Auth 在线复核其当前完整平台管理员资格。
 - **本人读取者**：任意有效 ACTIVE USER，沿同一 SESSION → Auth audience USER JWS 信任链；不要求完整管理员资格、App 运维权限、Developer 或 Reviewer 资格。此入口的目标只能是该身份的 authId。
-- **目标用户**：明确 `subjectAuthId` 对应的 ACTIVE USER。SYSTEM、未知用户与 CLOSED 账号不能获得权限；Developer 或 Reviewer 资格不是前提。
+- **目标用户**：明确 `subjectAuthId` 对应的 ACTIVE 或 DISABLED USER。SYSTEM、未知用户与 CLOSED 账号不可管理。Developer 或 Reviewer 资格不是前提。
 - **Auth Center**：唯一保存人员权限、共享 `permissionRevision` 和授权审计，并通过 UC010 投影到 App audience JWS。
 - **App Center**：只消费 audience=`iwut-app-center` 的已签名权限 claim，按 [UC-APP-028](../../app-center/use-cases/UC-APP-028-suspend-and-restore-application.md) 执行精确权限检查；不保存另一份 grant。
 - **Gateway / Console**：分别复用精确 SESSION 路由与当前 BrowserSession 绑定读取；只消费本人最小投影，不向浏览器披露 JWS，不把权限放进 BrowserSession。
@@ -98,7 +98,7 @@ ApplicationOperationsPermissions {
 
 本人响应只包含上列三个字段，不返回 granted、grantBlockers、accountStatus、管理员资格或其它 permissions。精确集合、空集合、并发和失败语义由 [BR-AOP-007](../use-cases/UC-AUTH-027-manage-application-operations-permissions.md#br-aop-007)、[BR-AOP-008](../use-cases/UC-AUTH-027-manage-application-operations-permissions.md#br-aop-008) 定义；它不是管理员管理资源的裁剪复用。
 
-授予目标首版要求 ACTIVE USER、已有激活邮箱且邮箱恢复部署就绪；这些条件与高权限账号的可恢复性有关，不表示邮箱是真实身份认证。撤销允许目标为 ACTIVE 或 DISABLED，不因邮箱缺失或邮件服务不可用受阻。grantBlockers 固定按 `ACCOUNT_DISABLED, EMAIL_REQUIRED, EMAIL_RECOVERY_UNAVAILABLE` 顺序返回适用于所查询目标的公共门禁；某项是否已经授予由对应 permission 的 `granted` 表达。提交时仍须重新检查。
+按已接受的 [UC040](../use-cases/UC-AUTH-040-manage-application-permissions.md#授撤与账号状态分离)，授予要求 ACTIVE 或 DISABLED USER、已经验证的登录邮箱及邮箱恢复部署就绪。禁用不构成 `grantBlockers`，撤销也不读取邮箱依据。Get 返回经核验的授予阻碍。撤销回执不为后续授予确认邮箱条件，详见 [UC040 查询契约](../query-contracts/application-permissions-management.md)。提交授予时仍须重新检查。
 
 ### API 契约
 
@@ -124,8 +124,8 @@ Gateway 使用 SESSION 路由向 Auth 换取 audience=`iwut-auth-center` 的 USE
 
 1. 验证可信身份、精确方法、参数与入口限额；确认 permission 严格属于三项 allowlist。
 2. 在 Auth 认证事务协调边界中在线确认操作人是 ACTIVE USER 且持有 UC021 完整平台管理员资格。
-3. 读取目标账号、权限集合、邮箱绑定与共享 `permissionRevision`；损坏数据失败关闭。
-4. 比较 expectedPermissionRevision。GRANT 复核目标 ACTIVE、激活邮箱和恢复就绪；REVOKE 只要求目标当前持有所选权限。
+3. 读取目标账号、权限集合与共享 `permissionRevision`。损坏权限或主体数据失败关闭。
+4. 比较 expectedPermissionRevision。GRANT 复核当前已验证登录邮箱与恢复就绪；REVOKE 只要求目标当前持有所选权限。
 5. 仅修改选定权限，保留其余平台权限、两项审核权限、管理权限和其它合法权限；严格增加一次共享 revision。
 6. 权限更新与 append-only 审计在同一事务提交，成功后返回同一提交结果的完整三项状态。
 
@@ -151,7 +151,7 @@ Gateway 使用 SESSION 路由向 Auth 换取 audience=`iwut-auth-center` 的 USE
 | 参数、permission、action、revision 或 reason 非法 | `INVALID_APPLICATION_OPERATIONS_PERMISSION_REQUEST` | 400 / INVALID_ARGUMENT |
 | 管理 Get/Manage 目标不存在、SYSTEM、CLOSED 或不可管理 | `APPLICATION_OPERATIONS_PERMISSION_SUBJECT_UNAVAILABLE` | 404 / NOT_FOUND |
 | stale revision 或重复动作 | `APPLICATION_OPERATIONS_PERMISSION_CONFLICT` | 409 / ABORTED |
-| GRANT 目标禁用、无邮箱或恢复未就绪 | `APPLICATION_OPERATIONS_PERMISSION_GRANT_BLOCKED` | 409 / FAILED_PRECONDITION |
+| GRANT 的邮箱或恢复门槛未满足 | `APPLICATION_OPERATIONS_PERMISSION_GRANT_BLOCKED` | 409 / FAILED_PRECONDITION |
 | permissionRevision 耗尽 | `PERMISSION_REVISION_EXHAUSTED` | 409 / FAILED_PRECONDITION |
 | 入口限额 | `APPLICATION_OPERATIONS_PERMISSION_RATE_LIMITED` | 429 / RESOURCE_EXHAUSTED |
 | 数据损坏、存储故障或提交结果未知 | `APPLICATION_OPERATIONS_PERMISSION_UNAVAILABLE` | 503 / UNAVAILABLE |
@@ -165,7 +165,7 @@ Gateway 使用 SESSION 路由向 Auth 换取 audience=`iwut-auth-center` 的 USE
 1. 分别授予、撤销三项权限，以及零项、仅 search、仅 suspend、仅 restore 及组合的完整状态投影。
 2. Reviewer、Developer、Application 管理员、SYSTEM 和没有完整管理员资格的用户均不能管理权限；平台管理员未显式获得操作权限时，App JWS 不含三项权限。
 3. 平台管理员向自己显式授权后只获得选定能力；授予一项不改变另一项或任何审核/管理权限。
-4. ACTIVE＋邮箱＋恢复就绪门禁；DISABLED/无邮箱目标不能 GRANT，但已有 grant 可以撤销。账号禁用时 grant 保留且不生效，恢复后仅新签发身份重新生效。
+4. ACTIVE 和 DISABLED 使用相同邮箱及恢复授予门槛。DISABLED 授撤合法，原授权及新授权均不生效，恢复后只有新签发的身份投影仍授予项。损坏邮箱目录时授予失败，撤销可提交。
 5. 与 UC004、UC021 及其余平台权限同时使用相同 expected revision 并发，最多一个成功且不丢失权限。
 6. 审计失败、事务重试和 unknown commit；真实变化只有一个事件，重复命令无事件。
 7. Auth 与 App audience 投影隔离；OAuth、service JWS、错误 audience、伪造权限、通配权限全部拒绝。
@@ -227,7 +227,7 @@ UC010 的 `iwut-app-center` allowlist 增加三项平台权限；`iwut-auth-cent
 <!-- 权威位置: use-cases/UC-AUTH-027-manage-application-operations-permissions.md#br-aop-005 -->
 ### BR-AOP-005：账号状态、恢复能力与授权事实
 
-只有 ACTIVE USER 且具备激活邮箱和部署就绪恢复能力时可以 GRANT。账号被禁用时保留三项 grant 事实但不生效，Auth 不向该账号签发新的可信身份；账号恢复后仍须重新登录，既有 grant 可再次投影。账号 CLOSED 后由 UC025 的清理和保留规则处理，不作为可查询运维人员继续存在。
+合法 ACTIVE 或 DISABLED USER 具备已验证登录邮箱和部署就绪恢复能力时均可 GRANT。账号被禁用时保存的 grant 不生效，Auth 停止为该账号签发新身份。账号恢复后须重新登录，届时仍持有的 grant 可再次投影。CLOSED 账号沿 UC025 清理和保留规则处理。
 
 撤销不要求目标仍有邮箱或恢复能力，避免无法收紧权限。授予和撤销不改变 Developer、Reviewer、平台管理员、Session、设备凭据或 OAuth 状态。
 
@@ -556,7 +556,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-AUTH-027`（use-cases/UC-AUTH-027-manage-application-operations-permissions.md）：主流程/授予或撤销、主流程/查询、主流程/本人读取、实现依赖与交付边界/本次设计依赖检查与交接、发布与验证、变更记录、2026-11-08 已接受的搜索权限交付
-- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、治理工作包路由、UC020 同账号 Session 管理
+- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、治理工作包路由、UC040 应用权限治理、UC020 同账号 Session 管理
 - `platform/contracts/auth-session-identity-issuance-v1.md`（docs 根级共享文档）：范围与权威来源、服务授权扩展、请求与凭据流向
 - `platform/contracts/trusted-identity-v1.md`（docs 根级共享文档）：Gateway 义务、旧未签名 JSON Header 不兼容的原因、关联文档、账号终止与资格退出
 
@@ -564,7 +564,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-027-manage-application-operations-permissions.md` | 250 | `8902531a0305` |
-| `platform/contracts/auth-center-api-routing.md` | 178 | `5a02cfaaab4e` |
+| `use-cases/UC-AUTH-027-manage-application-operations-permissions.md` | 250 | `8affc324b538` |
+| `platform/contracts/auth-center-api-routing.md` | 182 | `24c40c94c9a3` |
 | `platform/contracts/auth-session-identity-issuance-v1.md` | 85 | `298ed207961b` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

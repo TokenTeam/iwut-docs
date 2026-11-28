@@ -2,6 +2,10 @@
 
 状态：`ACTIVE`
 
+## 统一应用权限管理（2026-11-28，ACCEPTED）
+
+[UC040](use-cases/UC-AUTH-040-manage-application-permissions.md) 与[应用权限查询契约](query-contracts/application-permissions-management.md)已接受。完整管理员可对 ACTIVE 或 DISABLED USER 同等授撤五项，保留运维授予门槛及旧审核 Get 的禁用目标 404。[Auth 本地交付](use-cases/UC-AUTH-040-manage-application-permissions.md#auth-后端交付)已通过专项验收，待 Gateway 和 Console 联验。
+
 ## 人员治理统一表格（2026-11-28，ACCEPTED）
 
 [UC039 表格增量](use-cases/UC-AUTH-039-search-users-for-administration.md#proposed-personnel-governance-table)与[查询契约](query-contracts/personnel-governance-table.md)已接受。首屏沿已授予的管理员名单，搜索复用现有聚合查找，四类权限只投影用于表格的授予／有效摘要。[Auth 后端交付](use-cases/UC-AUTH-039-search-users-for-administration.md#统一表格后端交付)已通过专项验收，待 Gateway 和 Console 联验。

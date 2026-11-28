@@ -448,7 +448,7 @@ ApplicationUserStorage 对 PUBLIC client 复用同一当前 callback HTTPS origi
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
 - `UC-AUTH-030`（use-cases/UC-AUTH-030-manage-application-user-storage.md）：变更记录
-- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、治理工作包路由、UC027 本人运维权限读取、UC020 同账号 Session 管理
+- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、治理工作包路由、UC027 本人运维权限读取、UC040 应用权限治理、UC020 同账号 Session 管理
 - `platform/contracts/oauth-oidc-v1.md`（docs 根级共享文档）：客户端配置、授权请求与登录门户、标准 sector 注册与回调清单、标准依据
 
 ## 溯源
@@ -456,5 +456,5 @@ ApplicationUserStorage 对 PUBLIC client 复用同一当前 callback HTTPS origi
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-AUTH-030-manage-application-user-storage.md` | 197 | `d839ae8c63ae` |
-| `platform/contracts/auth-center-api-routing.md` | 178 | `5a02cfaaab4e` |
+| `platform/contracts/auth-center-api-routing.md` | 182 | `24c40c94c9a3` |
 | `platform/contracts/oauth-oidc-v1.md` | 148 | `9fec6b0f0311` |

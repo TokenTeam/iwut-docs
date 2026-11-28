@@ -27,7 +27,7 @@ ManageApplicationReviewPermissionCommand {
 ```
 
 1. 从 trusted identity 取得调用者 authId 与 `auth.reviewer.manage`。
-2. 校验 permission 精确属于两项允许值，并确认目标是存在且可登录的 USER principal；SYSTEM principal 不能成为 reviewer。
+2. 校验 permission 精确属于两项允许值，并确认目标是存在的 ACTIVE 或 DISABLED USER。按已接受的 [UC040](UC-AUTH-040-manage-application-permissions.md#授撤与账号状态分离)，禁用时也可授予或撤销，两项均无需邮箱或恢复条件。
 3. 校验 reason 为非空审计文本，expectedRevision 与当前权限记录一致。
 4. 只对选定 permission 执行 GRANT/REVOKE，保留另一项审核权限及所有其它权限；原子写入新集合、revision、updatedBy/updatedAt，并追加包含精确 permission 的不可变 audit event。
 5. 返回同一提交结果中的两项审核权限状态与新 permissionRevision。
@@ -129,7 +129,7 @@ auth.reviewer.manage、app.profile.review 与 app.version.review 是三项独立
 | --- | --- | --- |
 | 身份缺失/无效 | `USER_IDENTITY_REQUIRED` / `INVALID_USER_IDENTITY` | 401 / UNAUTHENTICATED |
 | 无管理权限、actor 非当前 ACTIVE USER | `REVIEWER_MANAGEMENT_FORBIDDEN` | 403 / PERMISSION_DENIED |
-| 目标不存在、SYSTEM 或不可登录 | `REVIEWER_SUBJECT_UNAVAILABLE` | 404 / NOT_FOUND |
+| 目标不存在、SYSTEM、CLOSED，或旧 Get 读取 DISABLED | `REVIEWER_SUBJECT_UNAVAILABLE` | 404 / NOT_FOUND |
 | 命令格式、permission、action、revision 或 reason 非法 | `INVALID_REVIEWER_PERMISSION_INPUT` | 400 / INVALID_ARGUMENT |
 | 重复动作、revision 不匹配 | `REVIEWER_PERMISSION_CONFLICT` | 409 / ABORTED |
 | revision 耗尽 | `PERMISSION_REVISION_EXHAUSTED` | 409 / ABORTED |

@@ -1,0 +1,10 @@
+{
+  "uc": "UC-AUTH-040",
+  "note": "Accepted 2026-11-28. Authorize only current full platform administrators. Use the same single-permission semantics for existing and new writes. Both ACTIVE and DISABLED USER targets may be granted or revoked. Preserve independent verified primary email and recovery readiness only for operations grants, no email read for revocation, and preserve legacy reviewer Get 404 on disabled targets. Implement Auth persistence and verify real Mongo before handing off Proto. Keep downstream trust and old shape.",
+  "uc_sections": ["目标与范围", "授撤与账号状态分离", "执行时检查的边界", "旧接口与上线", "一致性与交付依赖", "验收"],
+  "include_own_brs": true,
+  "include_external_brs": true,
+  "query_sections": {
+    "auth-center/query-contracts/application-permissions-management.md": ["目标查询和写入", "人员表的应用权限摘要"]
+  }
+}

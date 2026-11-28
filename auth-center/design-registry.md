@@ -10,7 +10,7 @@
 
 | 编号空间 | Next ID |
 | --- | --- |
-| Use Case / Auth Center | `UC-AUTH-040` |
+| Use Case / Auth Center | `UC-AUTH-041` |
 | Business Rule / Managed User Search | `BR-USR-012` |
 | Business Rule / Password Lifecycle | `BR-PWD-009` |
 | Business Rule / Campus Certification | `BR-CMP-006` |
@@ -72,6 +72,7 @@
 | `UC-AUTH-036` | 管理 Scope 定义与生命周期 | `ACCEPTED` | [UC-AUTH-036](use-cases/UC-AUTH-036-release-scope-enablement-changes.md) | — | 管理员 API/CAS/审计/查询、启动防覆盖与展示绑定核心已交付；全量真实回归未全绿。 |
 | `UC-AUTH-038` | 管理脚本权限 | `ACCEPTED` | [UC-AUTH-038](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md) | — | 四项独立授撤和签发。2026-11-11 退役 maintain。[本人发现增量](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#proposed-own-script-permissions)已于 2026-11-10 接受。 |
 | `UC-AUTH-039` | 管理员搜索用户 | `ACCEPTED` | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md) | — | 旧 Auth ID/邮箱精确入口保留；ID/handle 定位、单输入聚合与[人员治理统一表格](use-cases/UC-AUTH-039-search-users-for-administration.md#proposed-personnel-governance-table)已接受。 |
+| `UC-AUTH-040` | 统一管理应用权限 | `ACCEPTED` | [UC-AUTH-040](use-cases/UC-AUTH-040-manage-application-permissions.md) | — | 合并 UC004/027 的目标管理入口，授撤与账号状态分离。保留运维授予门槛和旧审核读取范围。 |
 
 ## 已接受增量（2026-11-18）
 
