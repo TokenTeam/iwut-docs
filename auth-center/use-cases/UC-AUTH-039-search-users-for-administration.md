@@ -318,3 +318,19 @@ Auth 提交 `e9a37bb9a658fe9e9db37b3f9cbe24805ed9d4a2`，固定工作版 API `9f
 联验环境启用 `AUTH_MANAGED_USER_DIRECTORY_ENDPOINTS_ENABLED=true`，通过 secret 注入独立随机 32 字节的 base64 `AUTH_MANAGED_USER_DIRECTORY_CURSOR_KEY`，沿用已有用户端点和 Auth audience 身份签发配置。Gateway 与 Console 端到端验收继续按各自工作包记录。
 
 验证通过 `make check`、全仓 `make test-race`、隔离真实 Mongo 的新旧查询、handle 和关闭定向 race 回归，以及 Auth 生产 Wire 的 HTTP/native gRPC 验收。覆盖回填断点、反向覆盖缺失归属、闭合状态、固定优先级、空页、显式 null、严格输入和独立限流。
+
+## 人员治理统一表格（2026-11-28，ACCEPTED）
+
+<a id="proposed-personnel-governance-table"></a>
+
+[Console UC015](../../console/use-cases/UC-CONSOLE-015-manage-platform-governance.md) 将六个页面级分区汇入一张表，六类治理详情及写入保持各自入口。Auth 新增独立只读查询，复用 [UC021 既有管理员名单范围](UC-AUTH-021-manage-platform-administrators.md#proposed-platform-administrator-roster) 与本 UC 已接受的聚合搜索分页。清空搜索回到管理员名单。首版无全员空条件枚举及额外服务端筛选。查询与选型见[人员治理表格契约](../query-contracts/personnel-governance-table.md)。
+
+每次请求在线复核当前完整平台管理员。选页与开发者 ID、账号状态、Developer 资格及四类权限摘要来自同一 Auth 事务，同一用户只占一行。权限摘要说明平台管理员资格的授予及有效状态，以及应用审核、应用运维和脚本三类的已授予数与有效数。表格仅用于观察，正式 Auth ID 继续交给现有六个专用 Get，管理命令、修订和原接口线格式均保持既有契约。独立应用目录、Reviewer 或脚本角色不获得表格读取资格。
+
+用户已确认本期范围。验收覆盖稀疏管理员的索引计划、全分支去重与空页续读、合法空值和零值、独立权限部分授予以及已禁用但保留 grant、部分平台管理员集合损坏、撤权后续页拒绝和旧客户端严格解码。Auth 与统一 Proto 对齐后验收 Mongo 索引、事务和实际传输，再交 Gateway Admin surface 与 Console 联验。
+
+### 统一表格后端交付
+
+Auth 提交 `220154fae8083889f2e888c67bb986ec4de1ec39` 固定 Proto 工作提交 `b7391479ad55993146ffe01d3e6d811f7a4b4142`。本地联调镜像为 `iwut-auth-center:uc039-personnel-220154f-apib739147`，ID 为 `sha256:f58fd5189094903ffc60d8874b01104c2d6a598e1cda9b652dbe89e219ae3c0a`。生产 Wire 的 HTTP 和原生 gRPC 生成客户端验收、隔离 Mongo 的新旧管理员和目录查询专项（含 race）、`make check` 与 `make test-race` 已通过。
+
+打开 `AUTH_PERSONNEL_GOVERNANCE_ENDPOINTS_ENABLED` 并配置独立的 `AUTH_PERSONNEL_GOVERNANCE_CURSOR_KEY`。Auth 启动创建管理员名单复合索引，名单无需回填。搜索沿用已有 READY 状态，部署和 HTTP／gRPC 细节见[表格契约](../query-contracts/personnel-governance-table.md#权限续页与详情)。正式 Gateway 路由与 Console 预览按各自验收记录交付。

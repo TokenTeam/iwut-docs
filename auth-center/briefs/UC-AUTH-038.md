@@ -318,5 +318,5 @@ IssuedUserIdentity {
 | `use-cases/UC-AUTH-038-manage-script-maintainer-permission.md` | 116 | `717c17436ad6` |
 | `use-cases/UC-AUTH-027-manage-application-operations-permissions.md` | 250 | `8902531a0305` |
 | `use-cases/UC-AUTH-010-issue-user-identity-from-session.md` | 155 | `8e754f73c2f4` |
-| `platform/contracts/auth-center-api-routing.md` | 176 | `fad7702b0ce6` |
+| `platform/contracts/auth-center-api-routing.md` | 178 | `5a02cfaaab4e` |
 | `platform/contracts/auth-session-identity-issuance-v1.md` | 85 | `298ed207961b` |

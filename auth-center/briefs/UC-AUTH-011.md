@@ -681,6 +681,6 @@ Switch/Remove 幂等 24 小时，按 `(authId,purpose,requestId)` 固定目标/�
 | `use-cases/UC-AUTH-007-login.md` | 256 | `37041f11441d` |
 | `use-cases/UC-AUTH-033-manage-password-and-recovery.md` | 171 | `4d5d925e52fc` |
 | `use-cases/UC-AUTH-006-create-user.md` | 171 | `6ffc12f5fadd` |
-| `platform/contracts/auth-center-api-routing.md` | 176 | `fad7702b0ce6` |
+| `platform/contracts/auth-center-api-routing.md` | 178 | `5a02cfaaab4e` |
 | `platform/contracts/auth-device-session-v1.md` | 118 | `ec97f26c28b8` |
 | `platform/contracts/auth-email-account-v3.md` | 126 | `442c10e7f66e` |

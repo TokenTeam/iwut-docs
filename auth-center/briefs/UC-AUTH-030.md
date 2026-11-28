@@ -456,5 +456,5 @@ ApplicationUserStorage 对 PUBLIC client 复用同一当前 callback HTTPS origi
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-AUTH-030-manage-application-user-storage.md` | 197 | `d839ae8c63ae` |
-| `platform/contracts/auth-center-api-routing.md` | 176 | `fad7702b0ce6` |
+| `platform/contracts/auth-center-api-routing.md` | 178 | `5a02cfaaab4e` |
 | `platform/contracts/oauth-oidc-v1.md` | 148 | `9fec6b0f0311` |

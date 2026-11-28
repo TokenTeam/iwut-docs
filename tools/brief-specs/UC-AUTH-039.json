@@ -11,7 +11,8 @@
     "两类 ID 人员定位增量（2026-11-25，ACCEPTED）/范围与选型决定",
     "两类 ID 人员定位增量（2026-11-25，ACCEPTED）/新方法与投影",
     "两类 ID 人员定位增量（2026-11-25，ACCEPTED）/依赖、验收与交付顺序",
-    "单输入聚合查询（2026-11-28，ACCEPTED）"
+    "单输入聚合查询（2026-11-28，ACCEPTED）",
+    "人员治理统一表格（2026-11-28，ACCEPTED）"
   ],
   "include_own_brs": true,
   "include_external_brs": true,
@@ -21,6 +22,12 @@
       "单输入触发的匹配",
       "结果次序、去重与续页",
       "错误、限流与隐私"
+    ],
+    "auth-center/query-contracts/personnel-governance-table.md": [
+      "首屏范围",
+      "查询与最小行",
+      "同一事务与索引",
+      "权限、续页与详情"
     ]
   }
 }
