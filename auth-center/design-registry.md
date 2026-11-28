@@ -71,7 +71,7 @@
 | `UC-AUTH-035` | 在官方宿主内授权第三方应用 | `DRAFT` | [UC-AUTH-035](use-cases/UC-AUTH-035-authorize-application-in-host.md) | — | 宿主可信界面已确认；Auth 交互/code 协议待接受，RPC 与 Native 内部实现不是 Auth 开工前置。 |
 | `UC-AUTH-036` | 管理 Scope 定义与生命周期 | `ACCEPTED` | [UC-AUTH-036](use-cases/UC-AUTH-036-release-scope-enablement-changes.md) | — | 管理员 API/CAS/审计/查询、启动防覆盖与展示绑定核心已交付；全量真实回归未全绿。 |
 | `UC-AUTH-038` | 管理脚本权限 | `ACCEPTED` | [UC-AUTH-038](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md) | — | 四项独立授撤和签发。2026-11-11 退役 maintain。[本人发现增量](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#proposed-own-script-permissions)已于 2026-11-10 接受。 |
-| `UC-AUTH-039` | 管理员搜索用户 | `ACCEPTED` | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md) | — | 旧 Auth ID/邮箱精确入口保留；2026-11-25 新 ID/handle 精确＋前缀及完整管理员边界已接受。 |
+| `UC-AUTH-039` | 管理员搜索用户 | `ACCEPTED` | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md) | — | 旧 Auth ID/邮箱精确入口保留；2026-11-25 新 ID/handle 精确＋前缀及完整管理员边界已接受。2026-11-28 单输入聚合增量 ACCEPTED。 |
 
 ## 已接受增量（2026-11-18）
 

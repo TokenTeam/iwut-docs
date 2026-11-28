@@ -2,6 +2,10 @@
 
 状态：`ACTIVE`
 
+## 人员治理单输入聚合查询（2026-11-28，ACCEPTED）
+
+[UC039 草案](use-cases/UC-AUTH-039-search-users-for-administration.md#proposed-managed-user-directory-search)与[查询契约](query-contracts/managed-user-directory-search.md)已接受。在原 handle 归属行上维护本地 Mongo 三元组索引，支持至少 3 字符的连续片段，按五种命中优先级分页，逐页在线复核完整管理员。首期仅为人员治理交付，应用筛选按既有路径。[Auth 本地交付](use-cases/UC-AUTH-039-search-users-for-administration.md#auth-039-directory-delivery)已提供回填和联验镜像。各 owner 继续对齐统一 Proto、Gateway 与 Console。
+
 ## 人员 ID 与 handle 定位（2026-11-25，ACCEPTED）
 
 [UC039 增量](use-cases/UC-AUTH-039-search-users-for-administration.md#proposed-managed-user-lookup) 已按用户允许的回退采用至少 3 字符前缀，独立方法保留旧精确/邮箱接口。片段的现有索引窗口实测与新增投影成本见正文；本期不使用无界扫描兜底。仅完整平台管理员在线复核，独立应用目录角色继续输入已知完整 Auth ID，不交付受限候选服务。[Auth 本地后端与联验输入](use-cases/UC-AUTH-039-search-users-for-administration.md#auth-039-lookup-delivery)已提供；Auth 完整 Mongo/Wire 回归已通过；Gateway Admin-only 路由与 Console 实链独立验收，不以 Auth 后端结果替代。

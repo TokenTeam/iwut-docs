@@ -308,7 +308,7 @@ IssuedUserIdentity {
 - `UC-AUTH-038`（use-cases/UC-AUTH-038-manage-script-maintainer-permission.md）：退役交付与验证、本人读取修订记录
 - `UC-AUTH-027`（use-cases/UC-AUTH-027-manage-application-operations-permissions.md）：目标与范围、参与者与依赖、输入与输出、API 契约、主流程、错误语义与运行约束、验收场景、实现依赖与交付边界、发布与验证、变更记录、2026-11-08 已接受的搜索权限交付
 - `UC-AUTH-010`（use-cases/UC-AUTH-010-issue-user-identity-from-session.md）：目标与范围、参与者与前置条件、输入与输出、主流程、错误语义、测试与验收、交付依赖与非目标、参考、变更记录、2026-11-08 已接受的搜索权限投影
-- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：校园认证入口（UC031）、UC032 本人设备凭据管理、JSON 与载体、部署开关与验收、治理工作包路由、UC027 本人运维权限读取、UC020 同账号 Session 管理
+- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、JSON 与载体、部署开关与验收、治理工作包路由、UC027 本人运维权限读取、UC020 同账号 Session 管理
 - `platform/contracts/auth-session-identity-issuance-v1.md`（docs 根级共享文档）：范围与权威来源、服务授权扩展、签名与验签配置、请求与凭据流向、与现有契约的衔接
 
 ## 溯源
@@ -318,5 +318,5 @@ IssuedUserIdentity {
 | `use-cases/UC-AUTH-038-manage-script-maintainer-permission.md` | 116 | `717c17436ad6` |
 | `use-cases/UC-AUTH-027-manage-application-operations-permissions.md` | 250 | `8902531a0305` |
 | `use-cases/UC-AUTH-010-issue-user-identity-from-session.md` | 155 | `8e754f73c2f4` |
-| `platform/contracts/auth-center-api-routing.md` | 171 | `7768a6c6fae2` |
+| `platform/contracts/auth-center-api-routing.md` | 175 | `dfcf005863b2` |
 | `platform/contracts/auth-session-identity-issuance-v1.md` | 85 | `298ed207961b` |

@@ -88,6 +88,10 @@ AuthenticationService package 为 `auth_center.v1.authentication`；UserProfileS
 Scope Catalog、UC002 内部批量 Developer 状态查询、SYSTEM principal 查询及 UC010 Session-to-JWS 签发
 继续是内部 gRPC API，不增加 HTTP annotation，也不开放终端路由。
 
+## UC039 人员目录聚合查询
+
+[人员目录聚合查询](../../auth-center/query-contracts/managed-user-directory-search.md)使用独立的 `/auth_center.v1.managed_user_search.ManagedUserDirectoryService/SearchDirectory` 与 `POST /v1/managed-users:search-directory`。Gateway 的 HTTP 路径为 `POST /auth-center/v1/managed-users:search-directory`。仅 Admin Console surface 接入 SESSION → Auth audience，接入验收须覆盖 Public、Developer surface 拒绝，以及成功和错误的 `private, no-store` 与限流提示。搜索输入和游标只进入请求正文。当前完整平台管理员通过 Auth 在线复核。旧 SearchUsers 和 LookupUsers 各自沿用既有路由。
+
 ## 校园认证入口（UC031）
 
 三项 DIRECT 路由/字段是 UC031“实现约定与依赖闭合”中显式保留的永久事实基线，Auth/API 已交付且默认关闭。当前学校绑定/最后依据解绑撤回的新模型仍 DRAFT，验证入口如何与 UC011 统一待审核，不能依赖旧 API 得到永久认证。Gateway/客户端独立交付。

@@ -14,6 +14,7 @@
 | 本 UC 权威 BR | `BR-USR-001`–`BR-USR-011`（11 条） |
 | 外部引用 BR | `BR-DEV-011`（来自 `UC-AUTH-013`） |
 | ADR | —（未在 spec 中声明） |
+| 配套查询 | `auth-center/query-contracts/managed-user-directory-search.md` |
 
 ## 遇到 brief 未覆盖的问题
 
@@ -162,6 +163,61 @@ Proto 两个可空字段均为 `google.protobuf.StringValue`；native gRPC 的 w
 
 <a id="auth-039-lookup-delivery"></a>
 
+### 单输入聚合查询（2026-11-28，ACCEPTED）
+
+平台人员治理用一次查询收齐适用的 Auth ID 精确／前缀、已验证邮箱精确和 developerHandle 精确／任意位置连续片段的命中。由 Auth 在同一页的事务内判断和去重。接口、最高命中类型、固定优先级、输入规范化、分页和错误由 [聚合查询读契约](../query-contracts/managed-user-directory-search.md) 约定。保留 `SearchUsers` 和 `LookupUsers` 的请求、响应、限流、权限及既有启用方式。
+
+#### 调用人和候选边界
+
+新方法沿 [BR-USR-001](../use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-001)、[BR-USR-006](../use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-006) 的 SESSION → Auth audience USER JWS 精确门禁。每页在既有 Auth 认证事务中复核当前 ACTIVE 操作人、账号代际、完整四项管理员资格及共享 permissionRevision，提交确定后才释放结果。撤权先提交则不返回结果。独立应用目录、App 运维动作、Reviewer、Developer、owner 或 App service 身份均不能借单输入方式访问人员目录。传输体积和形状可提前拒绝，业务条件、游标和目标读取须在身份和在线权限复核之后；新方法独立限流。
+
+候选为当前 ACTIVE/DISABLED USER，按 [BR-USR-003](../use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-003)、[BR-USR-007](../use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-007) 校验主体和 handle 归属。Developer 暂停或退出不释放占用，在 USER 仍可披露时保留 handle。尚未申请或历史合法无 handle 的用户可由 Auth ID 或当前已验证邮箱命中。SYSTEM、CLOSED、待验证或已解绑邮箱不披露。发现应有的权威记录损坏则整页失败。片段字段及索引不决定谁拥有 handle，也不决定账号可见性。
+
+首期为 Console 人员治理提供新查询。仅有应用目录权限的角色继续按 [App UC051](../../app-center/use-cases/UC-APP-051-query-platform-application-directory.md#正式接口与输入) 直接提交已知完整 Auth ID。应用管理员筛选中已有的管理员 ID 定位保留其入口。本增量不批准该筛选扩展到邮箱，也不授予独立应用目录角色候选查询。产品侧参见 [Console UC015](../../console/use-cases/UC-CONSOLE-015-manage-platform-governance.md#人员治理工作台与共享人员定位)。
+
+#### Mongo 片段索引
+
+沿用已确认 handle 的唯一归属文档 `auth_developer_handles`。在可查询的当前占用行保存 `searchGramVersion=1` 和 `searchTrigrams`，后者为规范小写 handle 的全部相邻 3 字节窗口，去重后以 binary 顺序保存。UC013 字符集最多 38 种，最长 32 字节，每条最多 30 个 3 字节 ASCII 键。重复片段只存一次，不为每个偏移或全部子串增加键。保留原 Auth ID、handle 唯一索引和审计证据。新增 simple collation 部分复合多键索引 `(searchTrigrams ASC, authId ASC)`，仅收录版本 1 行。authId 必须为单值。终止占用和无 handle 用户没有搜索投影。
+
+对已规范化的片段，任一查询三元组必然出现在真实命中的 handle 中。每条候选查询将一个三元组固定为等值条件，按 Auth ID 做索引范围读取，限制返回的根候选并指定预期索引。为缓解常见前缀，首页建议从片段的首、中、末位置各取一个去重后的三元组，每个最多探测 9 个索引键，选探测计数最小的键，打平时按 binary 顺序。探测本身用相同索引与查询超时，不做全分区计数。游标固定所选键。即使三个键都高频，仍按层级和扫描预算续页，不扩大到全目录或宣告未穷尽区间为空。
+
+对片段候选，在当前事务核对映射行、投影版本及从权威 handle 重算的三元组列表，检查完整连续 `contains`，再校验拟返回候选的 USER 和当前归属证据。`abc-bcd` 同时包含 `abc`、`bcd`，却不匹配 `abcd`。甚至把所有三元组交集作为 Mongo 过滤也不能替代完整复查。其过滤还可能在服务的候选预算之外扫描索引。根候选查询须使用二进制索引范围，禁止阻塞排序或集合扫描；补读用现有唯一键和有界历史读取。Auth ID 前缀复用现有索引，邮箱仅走当前完整地址唯一索引。
+
+| 方案 | 落地和代价 |
+| --- | --- |
+| 现有唯一 B-tree 加区间内字面比较 | 前缀直接定位。任意位置片段缺少连续键范围，即使每页有限，缺失或低频查询仍可能遍历整个索引。 |
+| 现有归属行的三元组多键索引 | 推荐。Mongo 自动维护派生索引键，首次申请和历史补设可共用事务写入路径。多键索引每条最多 30 键。需要回填、版本就绪校验和高频片段续页。仅为 handle 承担存储成本。 |
+| 独立 `(trigram, authId)` 倒排集合 | 可得到同样的有序范围。每个占用需事务写入最多 30 条额外记录，关闭、恢复和回填须维护跨集合一致性。作为内嵌索引无法通过现网查询计划验收时的备选。 |
+| 全部子串或外部全文组件 | 最长 handle 有最多 465 个长度至少 3 的子串位置。独立搜索服务还引入同步延迟和额外依赖。当前查询只需要字面片段，不采用。 |
+
+隔离实测使用本机 Mongo 8.2.12、100,003 条合成 handle。索引 `(searchTrigrams, authId)` 在常见 `dev` 首页及续页和 `999` 候选窗口均检查 200 键／200 文档，计划为 IXSCAN、FETCH、LIMIT 等，无 COLLSCAN 或阻塞 SORT。不存在的 `zzz` 检查 0 键／0 文档。旧唯一索引的首个 200 行窗口对 `999` 无命中。实测也复现了上述三元组交集假阳性。该数据分布用于核对访问路径，不代表生产时延、容量或频率。
+
+#### 写入、回填与恢复
+
+1. **写入。** 保留 UC013 的唯一约束及归属证据。首次申请、历史补设在现有 Auth 事务中同时写入占用行、搜索字段与审计。失败或重试不产生孤儿投影。未占用 handle 的历史账号不合成名字。禁用、恢复、Developer 暂停和退出不改 handle 投影，查询仍实时判定披露范围。
+2. **关闭。** UC025 确认 CLOSED 的事务中按已核对的归属行撤下搜索字段并保留永久占用。现有写入点为 writeTerminalTx。在后续清理将占用行改为 terminal，以及终止账本恢复重放永久占用时，终止行不携带搜索字段。每页仍以主体权威状态屏蔽 CLOSED，索引维护不承担最终隔离。
+3. **升级。** 新查询开关默认关闭。先保证所有会写占用、关闭或重放的实例和离线工具都支持版本 1，结束旧 writer，再开始有界回填。维护命令按唯一 Auth ID 键顺序记录 checkpoint，批次大小建议 100，短事务分批取当前事实、重算后条件写入。竞争时重读或重试，绝不重新创建已经终止的占用、修改业务状态、覆盖审计。坏数据暂停就绪并报告受控修复，不能以跳过作为成功。
+4. **验证覆盖。** 验证器从权威占用行按同样规则分批复算，与存储版本和三元组逐条比较，并核对当前主体和终止占用。依靠新 writer 全部上线、handle 不改名及与业务事务原子维护，分批检查期间的后续变化仍保持投影不变量。完成双向检查和实际索引计划验收，才写入带索引代际的就绪标记。索引缺失、版本不对、运行时标记不可用或批次不完整均不得将新查询视为完整。每页事务检查当前标记，游标绑定该代际。实时点查无法证明未进入候选列表的投影不存在缺项，完整性依赖覆盖校验及受控写入。发现异常或未经验证的写入后撤销标记并全量重核。
+5. **降级与恢复。** 回滚到不维护投影的 writer、从备份恢复或重建索引前，关闭新入口并撤销当前就绪代际。旧接口可继续使用自己的既有路径。保留已生成字段和永久占用，无须逆迁移。重新开启须完成重核／回填、终止账本重放及索引验证，用新代际拒绝旧游标。不得把临时只返回精确／前缀结果包装成同一个聚合方法的完整结果。
+
+#### 验收与实施顺序
+
+- 验证同一输入可跨多路命中。用不同输入覆盖 Auth ID 精确、邮箱精确、handle 精确、Auth ID 前缀、handle 片段的固定顺序。同行只带最高命中类型，显式 pageSize 小于 3 拒绝。覆盖同一 Auth ID 多路重叠、handle 中段／末尾、数字或符号开头片段、大小写差异、三元组假阳性、短 Auth ID、opaque ID 与邮箱形状重叠，以及失效邮箱归属。新响应不附邮箱字段或查询回显，保持正式 Auth ID 原值。
+- 真实 Mongo `explain` 检查三元组稀有、高频与不存在的键，首／续页走选定索引。验证较高组跨页后较低组去重、预读不越过、每页 200 根候选限制及有界补读、空页续读到真正穷尽。模拟新增、补设、禁用和关闭，不承诺跨页快照。
+- 注入回填中断、并发首次占用/补设/关闭、终止账本重放、坏投影、缺索引、代际回滚与克隆恢复，验证可续跑且无遗漏，验证旧接口在新读关闭或索引未就绪时仍可使用。覆盖撤权提交、重授、换调用人、换查询及游标泄漏防护。
+- 2026-11-28 用户确认 developerHandle 使用至少 3 个 ASCII 字符的任意位置连续片段，Auth ID 保留精确与前缀。按查询契约实施单输入聚合、精确优先及去重，应用筛选沿旧接口。生成实施 brief 后先验收 Auth/Mongo，再对齐统一 Proto、Gateway Admin-only 路由及 Console。
+
+<a id="auth-039-directory-delivery"></a>
+#### Auth 本地交付
+
+Auth 提交 `e9a37bb9a658fe9e9db37b3f9cbe24805ed9d4a2`，固定工作版 API `9f7beb473b5f7f7c8afd599c31fa9f1f4e9cdc62`。Auth 的原生 gRPC 和 HTTP 已接线。新增查询默认关闭，并独立于旧两项接口开关。隔离联验镜像标签为 `iwut-auth-center:uc039-directory-e9a37bb-api9f7beb4`，ID 为 `sha256:43571039f81b99acaa08576a12ef7b94fe24935556ff815b001a6784503067aa`。
+
+把所有占用和关闭写入进程切到具备维护投影的版本后，对目标 Mongo 运行 `auth-center migrate-managed-user-directory apply`，用 `status` 核对已到 `READY`。命令按批次记录断点，先补齐占用行，再从占用行和 USER 两侧验证覆盖。发现坏投影先保留权威记录并排查，修复后重跑。回滚写入进程、恢复数据库或重建索引前，关闭新增入口并执行 `invalidate`，再按完整流程校验新代际。
+
+联验环境启用 `AUTH_MANAGED_USER_DIRECTORY_ENDPOINTS_ENABLED=true`，通过 secret 注入独立随机 32 字节的 base64 `AUTH_MANAGED_USER_DIRECTORY_CURSOR_KEY`，沿用已有用户端点和 Auth audience 身份签发配置。Gateway 与 Console 端到端验收继续按各自工作包记录。
+
+验证通过 `make check`、全仓 `make test-race`、隔离真实 Mongo 的新旧查询、handle 和关闭定向 race 回归，以及 Auth 生产 Wire 的 HTTP/native gRPC 验收。覆盖回填断点、反向覆盖缺失归属、闭合状态、固定优先级、空页、显式 null、严格输入和独立限流。
+
 ## 业务规则（UC-AUTH-039 权威正文）
 
 <!-- 权威位置: use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-001 -->
@@ -295,16 +351,93 @@ Auth ID 结果按 authId 的 binary 升序，handle 结果按 `(developerHandle,
 
 缺失/空值/非法格式一律 INVALID_DEVELOPER_HANDLE，不因已经 APPROVED 而省略输入校验；原空请求不再是合法申请。存储冲突分类必须识别具体 handle 唯一约束，不能将任意 Mongo duplicate-key 或未知提交错误伪装成“名称被占用”。
 
+## 配套查询契约（按 spec 显式抽取）
+
+> 这些是当前 bounded context 的查询契约；只有本 spec 显式选择的章节才被抽取。
+> 与源文件冲突时，仍以 §溯源 中列出的源文件为准。
+
+### `auth-center/query-contracts/managed-user-directory-search.md`：平台人员目录聚合查询
+
+#### 请求与投影
+
+工作版 Proto 固定独立 `auth_center.v1.managed_user_search.ManagedUserDirectoryService/SearchDirectory`，原生 gRPC 与 HTTP `POST /v1/managed-users:search-directory`（`body: "*"`，Gateway 加 `/auth-center` 前缀）。生成输入为 `managed_user_directory_search.proto`，当前工作提交为 `9f7beb473b5f7f7c8afd599c31fa9f1f4e9cdc62`。本期调用场景为 Admin Console 人员治理。
+
+```text
+SearchDirectoryRequest {
+  query: string
+  pageSize: int32       // 省略或 0 取 20；显式值 3..50
+  pageToken: string     // 空为首页，最长 4096 字节
+}
+SearchDirectoryResponse {
+  items: ManagedUserDirectoryItem[]
+  nextPageToken: string
+  asOf: UTC timestamp
+}
+ManagedUserDirectoryItem {
+  authId: string
+  developerHandle: nullable string
+  accountStatus: ACTIVE | DISABLED
+  developerStatus: nullable DeveloperStatus
+  matchType: AUTH_ID_EXACT | EMAIL_EXACT | DEVELOPER_HANDLE_EXACT |
+             AUTH_ID_PREFIX | DEVELOPER_HANDLE_CONTAINS
+}
+```
+
+复用 [UC039 的可空字段和最小投影](../use-cases/UC-AUTH-039-search-users-for-administration.md#新方法与投影)。native 可空 wrapper 缺失表示 null，HTTP 输出显式 null。空 items 输出 `[]`，空 token 输出 `""`。`asOf` 为本页一致观察时间。响应只附该行最高优先的命中类型。无查询回显、邮箱字段、权限、状态版本、总数和排序分值。正式 Auth ID 保持原值，即使其字面形状像邮箱。邮箱类型只表示调用者已提交的完整地址匹配此人在本页的当前已验证绑定，仅向本方法授权的管理员返回。详情及写操作按选中的正式 Auth ID 重新读取专用 Get。
+
+请求只接受一个 JSON 对象或一个原生消息，体积最多 16 KiB。拒绝未知、重复字段、null 字段和 URL 查询参数。query 原始值必须为合法 UTF-8，最长 256 字节，至少包含一个非空白字符。客户端按原值提交。无标识类型、匹配模式、用途、排序或状态筛选入参。
+
+#### 单输入触发的匹配
+
+逐路独立判断输入条件，取并集。一条路径的语法不适用时跳过该路径。只要有可执行路径，就按正常查询处理。没有可执行路径返回非法输入。合法 opaque Auth ID 即使包含 `@` 或点号，仍可命中 ID 路径。邮箱语法失败不能使某个合法 Auth ID 变成非法。
+
+| 路径 | 触发及比较 |
+| --- | --- |
+| Auth ID 精确 | 按 [BR-USR-002](../use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-002) 检查原值并区分大小写精确比较。 |
+| Auth ID 前缀 | 满足上项 ID 输入边界且至少 3 个 Unicode 码点，按原值开头字面匹配。 |
+| developerHandle 精确 | 满足 UC013 完整 handle 格式，仅折叠合法 ASCII 大写。 |
+| developerHandle 片段 | 3 至 32 个 ASCII 字符，允许字母、数字、下划线和连字符，片段首位也可为数字、下划线或连字符。仅折叠 ASCII 大写，匹配已确认 handle 任意位置的连续字面子串。 |
+| 已验证邮箱精确 | 只有经 [BR-USR-002](../use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-002) 完整地址规范化和验证后才执行，核对当前 v3 归属与目录。仅邮箱路径去外侧 ASCII 空格及小写化。 |
+
+例如 `123` 可按 Auth ID 查找，也可命中 handle `dev-123_lab`，即使完整 handle 不能以数字开头。`LAB` 可在同一请求内匹配原值大写的 Auth ID 前缀与规范小写 handle 的中段。`Alice+tag@Example.test` 可走完整邮箱精确与 opaque Auth ID 路径。`Alice@` 仅在满足 Auth ID 边界时执行 ID 查询。两个码点的合法短 ID 可精确命中。片段不是正则、通配或编辑距离匹配，邮箱不参与前缀或片段匹配。
+
+#### 结果次序、去重与续页
+
+排序按以下优先级分组。精确组每类最多一人。模糊组内按 Auth ID 的 binary 升序。每行只返回它在本次查询中采用的最高 `matchType`。
+
+1. Auth ID 精确。
+2. 完整已验证邮箱精确。
+3. developerHandle 精确。
+4. Auth ID 前缀。
+5. developerHandle 字面片段。
+
+首页先在同一 Auth 事务内执行适用的精确点查，按优先级去重。pageSize 最小为 3，按三个精确分支的保守上界预留首页空间。现行语法中完整邮箱与完整 handle 互斥，实际最多两个不同的精确目标。随后读取 Auth ID 前缀组，穷尽后再读 handle 片段组，两个模糊组可同页返回。两组都跳过首页已返回的至多三个精确目标；handle 组另跳过输入满足 Auth ID 前缀条件且正式 Auth ID 符合该前缀的候选。此归类规则可从 query 和权威 Auth ID 直接重算，无需把所有历史命中塞进游标。
+
+每页最多读取 200 个模糊候选索引条目，含最多一个当前组的探底条目。首页的精确点查及最多 27 个选锚探测索引键另计。页满或扫描预算到达后，从本组最后实际处理的键严格大于续读，预读但未处理的键不越过。从前缀组切到片段组时重新从片段组起点开始。两个生效模糊组都确认穷尽才返回空游标；可返回短页或空页并带续页。未扫描完的空页显示「继续查找」。无任何已返回结果且收到空 token 才显示「无匹配」。客户端由用户继续分页，避免自动遍历大量空页。
+
+首个游标有效期建议 10 分钟，续页不延长。独立加密认证用途及密钥，按 [BR-USR-009](../use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-009) 复用权限代际与时效校验。另绑定索引代际、原始 query 的摘要、有效 pageSize、选定三元组、当前模糊组、其扫描位置与首页已返回的至多三个精确 Auth ID。原始 query 不进入游标。加密也保护不披露候选的扫描位置。验收须用满长 opaque Auth ID 验证序列化和加密后的 4096 字节上限。每页重新提交同一 query，并在线检查当前管理员资格。过期、换账号、撤权重授、代际变化、查询或分页不匹配需重开首页。
+
+续页不重新发射精确组。如果首页探测已确认某个必要三元组无候选，本次查找将片段组视为已穷尽。后续新占用由新的首页发现。每页按同一次观察复核该页实际返回的账号和归属。静态数据上，遍历到结束后结果稳定、无重复且完整。解绑只影响新首页的精确邮箱命中，续页不会重放旧绑定，也不会继续用邮箱做匹配。并发新增或补设若落入已消费的位置，或落入已结束的较高优先组，需重开首页。并发注销后发起的新页不再披露该主体。续页里的精确去重集合只表示首页已经返回的人，不代表仍有邮箱或相同权限状态。
+
+#### 错误、限流与隐私
+
+复用 [UC039](../use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-010) 的 401、403、413、429、503 分类。建议独立输入 reason `INVALID_MANAGED_USER_DIRECTORY_REQUEST`（400），独立游标 reason `INVALID_MANAGED_USER_DIRECTORY_PAGE_TOKEN`（400）。索引未就绪、必要的归属或当前绑定损坏、查询计划或事务失败返回不可用。成功空结果与不可用有明确区分，失败不返回部分结果或可继续的游标。
+
+新方法的预算独立于两个旧方法。建议每实例每管理员每分钟 30 次、全局每分钟 150 次，最多 4096 个角色已确认的账号桶，HTTP 与 native gRPC 共用。通过在线资格复核后，首次和续页均计费，事务重试不重复计费。建议有效身份入场后设每实例 4 个在途聚合读，不增加待执行队列，满时可在进入事务前返回 429。容量不足返回 429，HTTP 提供 Retry-After，gRPC 提供 RetryInfo。调用方仅在用户提交或翻页时请求。
+
+传输和中间层一律 `private, no-store`，禁用结果缓存。查询、候选和游标只留在当前 Session 的页面内存，切换用户、失权或修改输入时清理旧查询上下文。禁止在 URL、日志、追踪、指标标签、崩溃上报和浏览器持久化中记录 query、邮箱、候选列表、游标和身份材料。服务可记录操作人、固定方法、返回数、结果分类、耗时和 traceId。
+
 ## 未纳入本 brief 的源小节
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
-- `UC-AUTH-039`（use-cases/UC-AUTH-039-search-users-for-administration.md）：发布与验证、两类 ID 人员定位增量（2026-11-25，ACCEPTED）
+- `UC-AUTH-039`（use-cases/UC-AUTH-039-search-users-for-administration.md）：发布与验证、两类 ID 人员定位增量（2026-11-25，ACCEPTED）、单输入聚合查询（2026-11-28，ACCEPTED）/调用人和候选边界、单输入聚合查询（2026-11-28，ACCEPTED）/Mongo 片段索引、单输入聚合查询（2026-11-28，ACCEPTED）/写入、回填与恢复、单输入聚合查询（2026-11-28，ACCEPTED）/验收与实施顺序、单输入聚合查询（2026-11-28，ACCEPTED）/Auth 本地交付
 - `UC-AUTH-013`（use-cases/UC-AUTH-013-apply-for-developer.md）：目标与范围、参与者与前置条件、输入与输出、主流程、错误语义、测试与验收、实现约定、交付依赖、变更记录
 
 ## 溯源
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-039-search-users-for-administration.md` | 262 | `3bdd295e262b` |
+| `use-cases/UC-AUTH-039-search-users-for-administration.md` | 320 | `2d3313971179` |
 | `use-cases/UC-AUTH-013-apply-for-developer.md` | 203 | `ec453447f9eb` |
+| `auth-center/query-contracts/managed-user-directory-search.md` | 73 | `4e54a993a206` |

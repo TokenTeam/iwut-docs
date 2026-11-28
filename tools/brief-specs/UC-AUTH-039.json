@@ -1,6 +1,6 @@
 {
   "uc": "UC-AUTH-039",
-  "note": "Accepted 2026-11-08. Exact administrator-only user lookup by opaque Auth ID or current verified email, at most one minimal summary. Final current full-administrator verification, shared Auth transaction, strict inputs and no-store. Preserve current App/API worktrees. User authorized 2026-11-25 ID and handle lookup after evaluating contains cost; use the accepted prefix fallback, current full administrators only, preserve old SearchUsers behavior, and keep independent App directory roles on known exact Auth ID. Generate before implementation. New LookupUsers RPC is a separate service in the existing managed_user_search package; unified Proto remains owner-coordinated.",
+  "note": "Accepted 2026-11-08. Exact administrator-only user lookup by opaque Auth ID or current verified email, at most one minimal summary. Final current full-administrator verification, shared Auth transaction, strict inputs and no-store. Preserve current App/API worktrees. User authorized 2026-11-25 ID and handle lookup after evaluating contains cost; use the accepted prefix fallback, current full administrators only, preserve old SearchUsers behavior, and keep independent App directory roles on known exact Auth ID. Generate before implementation. New LookupUsers RPC is a separate service in the existing managed_user_search package; unified Proto remains owner-coordinated. Accepted 2026-11-28: new aggregated directory search for governance, with true literal developer handle substring matching. Preserve the existing two endpoints.",
   "uc_sections": [
     "目标与范围",
     "参与者与前置条件",
@@ -10,8 +10,17 @@
     "验收",
     "两类 ID 人员定位增量（2026-11-25，ACCEPTED）/范围与选型决定",
     "两类 ID 人员定位增量（2026-11-25，ACCEPTED）/新方法与投影",
-    "两类 ID 人员定位增量（2026-11-25，ACCEPTED）/依赖、验收与交付顺序"
+    "两类 ID 人员定位增量（2026-11-25，ACCEPTED）/依赖、验收与交付顺序",
+    "单输入聚合查询（2026-11-28，ACCEPTED）"
   ],
   "include_own_brs": true,
-  "include_external_brs": true
+  "include_external_brs": true,
+  "query_sections": {
+    "auth-center/query-contracts/managed-user-directory-search.md": [
+      "请求与投影",
+      "单输入触发的匹配",
+      "结果次序、去重与续页",
+      "错误、限流与隐私"
+    ]
+  }
 }
