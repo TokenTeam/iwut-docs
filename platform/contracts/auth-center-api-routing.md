@@ -139,6 +139,7 @@ TLS 与公网可达性由部署和 Gateway 决定，监听 HTTP 不代表公网�
 UC021/022/023 的管理入口使用 SESSION，Auth audience USER JWS 必须携带 account_revision 并在线复核；UC024 使用 DIRECT 有效 Session；UC025 使用 DIRECT 专用设备证明/用途隔离令牌。精确 package/service/method 和 POST /v1 路径分别引用对应已接受 UC 的 API 表，不提供 wildcard 或公共内部服务入口。API annotations 与 Gateway 清单须逐项验收；后端实现不等于公网已启用。
 
 - [UC021](../../auth-center/use-cases/UC-AUTH-021-manage-platform-administrators.md#api)：platform_administrator.PlatformAdministratorService 三方法。
+- [UC021 管理员名单](../../auth-center/query-contracts/platform-administrator-roster.md) 新增独立 `/auth_center.v1.platform_administrator.PlatformAdministratorRosterService/ListPlatformAdministratorRoster`，Auth HTTP 为 `POST /v1/platform-administrators:roster`。Gateway HTTP 接入目标为 `POST /auth-center/v1/platform-administrators:roster`，仅 Admin Console surface，按 SESSION 换发 Auth audience USER JWS。Auth 每页复核当前完整管理员权限，成功和错误均为 `private, no-store`。Gateway 须验证 Public 和 Developer surface 拒绝，沿用原管理方法的路由范围。
 - [UC022](../../auth-center/use-cases/UC-AUTH-022-disable-and-restore-user-account.md#参与者与接口)：account_management.AccountManagementService 两方法。
 - [UC023](../../auth-center/use-cases/UC-AUTH-023-suspend-and-restore-developer.md#参与者与-api)：developer_management.DeveloperManagementService 两方法。
 - [UC024](../../auth-center/use-cases/UC-AUTH-024-withdraw-developer.md#参与者与接口)：developer_withdrawal.DeveloperWithdrawalService 四方法。

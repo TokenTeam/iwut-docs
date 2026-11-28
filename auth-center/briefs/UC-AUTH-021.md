@@ -15,6 +15,7 @@
 | 外部引用 BR | — |
 | ADR | —（未在 spec 中声明） |
 | 平台共享 | `platform/contracts/auth-device-session-v1.md`、`platform/contracts/trusted-identity-v1.md` |
+| 配套查询 | `auth-center/query-contracts/platform-administrator-roster.md` |
 
 ## 遇到 brief 未覆盖的问题
 
@@ -147,6 +148,38 @@ Get 对存在且结构合法的 USER 返回当前资格，允许返回 NONE 和 
 UC004、UC010、UC011/012 后端已具备基础；本用例不依赖后续账号或 Developer 治理 UC 的实现。没有 App 新接口依赖。
 
 实施时同步修改 UC004 的 bootstrap 权限集合与初始化定义、UC010 的 Auth audience 投影、共享路由/鉴权契约、治理权限存储校验、API、首次部署与恢复说明，并生成脚本 brief；本用例已 ACCEPTED，四项固定集合与相关用例同步生效。后续禁用/注销用例接受前必须引用 BR-ADM-003 并验证共享协调边界。
+
+### 管理员名单显示开发者 ID（2026-11-28，ACCEPTED）
+
+Console 人员治理未提交搜索时使用本用例的管理员名单。名单目前已返回 `subjectAuthId`。本增量保留该正式目标，在身份单元格上方展示当前可空的开发者 ID（`developerHandle`），下方保留 Auth ID，沿用应用名单的主次布局。已提交搜索时，结果仍按 [UC039 单输入聚合查询](../use-cases/UC-AUTH-039-search-users-for-administration.md#proposed-managed-user-directory-search) 提供。两个列表的筛选范围、页码和游标各自处理。
+
+#### 范围与授权
+
+名单资格继续取自 `auth_principals` 的平台管理权限集合和当前账号状态。保存了完整四项集合才是 GRANTED。ACTIVE 且 GRANTED 才有效。DISABLED 且 GRANTED 仍可在名单显示，effective=false。SYSTEM、CLOSED 和普通用户不进入名单。命中非法部分集合或损坏主体沿既有失败关闭规则。
+
+每次翻页使用 Gateway SESSION 换发的 Auth audience USER JWS，要求精确 `auth.platform-admin.manage`，在本页 Mongo 认证事务中沿 [BR-ADM-002](../use-cases/UC-AUTH-021-manage-platform-administrators.md#br-adm-002) 复核当前 ACTIVE 操作人、账号代际、bootstrap 标记及完整平台管理员资格。事务提交确定后释放该页。撤权先提交则旧 JWS 不能继续读取。按既有名单的管理员读限额计费，复用有界读桶，避免通过切换两个名单方法叠加读取额度。
+
+开发者资格为同一 USER 的独立状态，handle 是 [UC013 的唯一占用](../use-cases/UC-AUTH-013-apply-for-developer.md#br-dev-011)。UC004 的 App 资料、版本审核权限是另行授予的能力。任一种资格或 handle 的存在都不能推导出另一种权限。保留 Auth ID 作为正式选择、详情读取和治理写入的目标键。亦见 [UC004 审核权限隔离](../use-cases/UC-AUTH-004-manage-reviewer-permission.md#br-rvw-002)。
+
+#### 本页归属读取与兼容
+
+新增独立只读方法 `PlatformAdministratorRosterService/ListPlatformAdministratorRoster`。沿用现有分页请求，新增专用名单响应。每行只返回平级的 `subjectAuthId`、`accountStatus`、`effective` 和可空 `developerHandle`。名单成员均为 GRANTED。点击详情后继续按 Auth ID 调用 `GetPlatformAdministrator` 获取完整状态和操作基线。旧 List、Get、Manage 和共享状态消息保持原契约，已有严格 JSON 客户端可继续使用。API、空值、分页和错误见[管理员名单查询契约](../query-contracts/platform-administrator-roster.md)。
+
+复用现有名单选页逻辑及认证栅栏。在同一个事务里对实际返回的至多 50 个 Auth ID 读取 handle 归属和核验证据。附加预读行只用于判定下一页，不为它读取 handle。只读 `auth_developer_handles` 的规范占用及 [UC039 的归属校验](../use-cases/UC-AUTH-039-search-users-for-administration.md#br-usr-007) 所需的开通／补设证据。复用既有验证代码与索引。实现可按本页 Auth ID 有界批量读取，或以现有索引点查实现同等上界。不得从申请状态、显示名、审计文本或 UC039 的三元组投影合成 handle。无需新权限、搜索索引或回填。已拥有 handle 的 DISABLED 或 Developer 暂停、退出账号仍沿合法占用返回该值。
+
+#### 验收与交付
+
+- 对比新旧同页的 Auth ID、排序、GRANTED/DISABLED、有效状态和末项续页。覆盖首页、空页、满页、游标指向已撤权的目标，以及账号关闭后的排除。
+- 覆盖已占用、从未占用、历史 APPROVED 后来补设、禁用管理员和 Developer 暂停或退出。归属与 UC013 证据冲突、应有的占用记录缺失或依赖失败时，整页返回不可用。测试补设和管理员撤权的事务先后。
+- 生成客户端验证旧 List/Get/Manage 的严格 JSON 响应继续可读。验证新名单仅含四个行字段、HTTP 显式 null 和 false、原生 wrapper 缺省、Admin 路由和 private/no-store。浏览器每次翻页只请求一次名单，并用正式 Auth ID 打开现有专用 Get。
+- 以真实 Mongo 与生产 Wire 验收最大页的有界查询、撤权后的旧 JWS、权限与账号状态边界。用户已确认该增量。生成实施 brief 后对齐 Proto、实现 Auth 后端并做实链验收，再交 Gateway 与 Console。
+
+<a id="auth-021-roster-delivery"></a>
+#### Auth 后端交付（2026-11-28）
+
+Auth 提交 `cf66b48fa8ef263d1526f657ddd643928f1b5f78` 固定 API 工作提交 `8c8b9482d2c4e34dc1e27379c98c3b27dbe2e8bc`。在真实 Mongo 副本集通过管理员仓储回归与生产 Wire 的 HTTP、gRPC 生成客户端测试，覆盖 50 条最大页、无效归属整页失败、禁用成员、分页间撤权与旧接口兼容。
+
+本地镜像 `iwut-auth-center:uc021-roster-cf66b48-api8c8b948`。在现有 Auth USER 与管理员端点配置上加入 `AUTH_PLATFORM_ADMIN_ROSTER_ENDPOINTS_ENABLED=true`。本方法无需回填或额外密钥。统一 API 基线、Gateway 路由和 Console 预览分别由对应仓库交付。
 
 ## 业务规则（UC-AUTH-021 权威正文）
 
@@ -301,11 +334,55 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
   都属于**授权失败**，由 UseCase 决定，映射为 HTTP `403` / gRPC
   `PERMISSION_DENIED`，不属于本契约的认证失败。
 
+## 配套查询契约（按 spec 显式抽取）
+
+> 这些是当前 bounded context 的查询契约；只有本 spec 显式选择的章节才被抽取。
+> 与源文件冲突时，仍以 §溯源 中列出的源文件为准。
+
+### `auth-center/query-contracts/platform-administrator-roster.md`：平台管理员名单与开发者 ID
+
+#### 方法与投影
+
+在原 package 内新增独立的 service 方法 `auth_center.v1.platform_administrator.PlatformAdministratorRosterService/ListPlatformAdministratorRoster`，HTTP `POST /v1/platform-administrators:roster`，body 为 `*`。Gateway 使用外部 `/auth-center` 前缀及精确 Admin Console surface、SESSION → Auth audience。Auth 提供 HTTP/JSON 与原生 gRPC。本方法不扩展现有名单路由范围。Auth 通过默认关闭的 `AUTH_PLATFORM_ADMIN_ROSTER_ENDPOINTS_ENABLED` 独立注册，使用既有管理员端点及读限额。启用时初始化 UC013 既有索引，名单无需新索引、回填或游标密钥。
+
+```text
+ListPlatformAdministratorRoster(ListPlatformAdministratorsRequest)
+  -> PlatformAdministratorRosterPage
+
+PlatformAdministratorRosterPage {
+  items: PlatformAdministratorRosterItem[]
+  nextAfterAuthId: string
+  observedAt: UTC timestamp
+}
+PlatformAdministratorRosterItem {
+  subjectAuthId: AuthId
+  accountStatus: ACTIVE | DISABLED
+  effective: bool
+  developerHandle: nullable string
+}
+```
+
+每行仅返回这四个平级字段。`subjectAuthId` 是正式 Auth ID，`accountStatus` 沿用本 package 的现有枚举。进入名单即表示该账号已保存完整管理员权限集合。ACTIVE 行的 `effective` 为 true，DISABLED 行为 false。HTTP 始终输出 `effective`，包括 false。developerHandle 使用 `google.protobuf.StringValue`，原生未设置表示空值。新 HTTP 响应对空 wrapper 输出显式 `null`，有值输出规范小写字符串。空字符串、缺字段和对象包装均不作为合法 HTTP 空值。合法 null 包括从未占用 handle 和历史合法的无 handle 管理员，表示「未设置」，不能推断该用户未申请或不再具有 Developer 资格。损坏或无法核验的占用返回错误。名单无共享版本、blockers、Developer 状态、邮箱、权限明细或归属证据。
+
+用独立响应保持旧 `ListPlatformAdministrators` 的 `PlatformAdministratorPage` 和 Get/Manage 共用的 `PlatformAdministratorState` 形状。旧 Console 请求旧路径并用 `ignoreUnknownFields: false` 解码。直接给旧响应加字段会破坏已部署的 HTTP 消费者。新客户端每页调用一次，直接用行内的 Auth ID、账号状态、有效状态和可空 handle 渲染。打开详情仍按 `subjectAuthId` 调用现有 `GetPlatformAdministrator`。详情和治理命令所需的完整状态、共享版本及 blockers 继续从该 Get 取得。
+
+#### 分页与一致性
+
+复用 `pageSize` 可选语义，缺省 20，显式 1–50，显式 0 非法。`afterAuthId` 省略或空字符串表示首屏，其余按旧 Auth ID 校验。按 Auth ID binary 升序严格大于游标。最多读 pageSize+1 条管理员候选，只投影返回行的 handle。存在续页时 `nextAfterAuthId` 为最后返回行的 `subjectAuthId`，无续页时为空字符串。游标所指成员已撤销时仍可继续。HTTP 空数组明确输出 `items: []`。页内名单和 handle 归属来自同一 Auth 事务，`observedAt` 是本页的观察时间，跨页使用新的观察。
+
+补充查询只以本页 Auth ID 集合为输入，不接受任意人员 ID 批次，不接入 UC039 搜索接口或投影。推荐复用已核对的主体行，对所有权、开通记录按唯一 `authId` 各读取至多一条/人，审计沿 `(subjectAuthId, action)` 索引每人至多两类合法事件，保留有界额外读取检测重复或异常记录。需要按同一页的授权和读取上下文核对 owner、规范值、占用时间和事件证据。禁止在事务外逐项服务调用。
+
+#### 错误与私有读边界
+
+沿 UC021 现行错误分类与 reason。缺失或无效身份 401，合法身份缺当前管理员资格 403，非法分页或请求 400，16 KiB 体积超限 413，读限流 429，必要权威数据损坏、归属校验或依赖失败 503。空页是成功结果，失败不得混成空页、部分页或合法 null。重新请求时重新复核资格并计算页面。
+
+成功和错误均 `private, no-store`。HTTP 拒绝 URL query、未知和重复 JSON 字段。原生 gRPC 拒绝未知字段，沿用已有分页请求。Auth ID 游标仅在 POST 请求正文携带，响应数据不进入持久缓存或访问日志。Console 以同一 Session/权限范围持有分页状态，失权或换 Session 时清理名单及选中目标。
+
 ## 未纳入本 brief 的源小节
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
-- `UC-AUTH-021`（use-cases/UC-AUTH-021-manage-platform-administrators.md）：主流程/授予或撤销、主流程/查询、变更记录
+- `UC-AUTH-021`（use-cases/UC-AUTH-021-manage-platform-administrators.md）：主流程/授予或撤销、主流程/查询、变更记录、管理员名单显示开发者 ID（2026-11-28，ACCEPTED）/范围与授权、管理员名单显示开发者 ID（2026-11-28，ACCEPTED）/本页归属读取与兼容、管理员名单显示开发者 ID（2026-11-28，ACCEPTED）/验收与交付、管理员名单显示开发者 ID（2026-11-28，ACCEPTED）/Auth 后端交付（2026-11-28）
 - `platform/contracts/auth-device-session-v1.md`（docs 根级共享文档）：范围与权威来源、基础编码、公钥与签名、挑战与待签消息、学号关联声明、RPC 鉴权表、实现配置与验收边界、测试向量、变更记录
 - `platform/contracts/trusted-identity-v1.md`（docs 根级共享文档）：目的与范围、传输载体、JOSE Header、校验顺序、密钥与轮换、Gateway 义务、旧未签名 JSON Header 不兼容的原因、关联文档、账号终止与资格退出
 
@@ -313,6 +390,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-021-manage-platform-administrators.md` | 207 | `c21e150ed9b5` |
+| `use-cases/UC-AUTH-021-manage-platform-administrators.md` | 242 | `adf49b051ec5` |
 | `platform/contracts/auth-device-session-v1.md` | 118 | `ec97f26c28b8` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |
+| `auth-center/query-contracts/platform-administrator-roster.md` | 42 | `0e89a0113ba3` |

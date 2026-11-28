@@ -434,5 +434,5 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 | --- | --- | --- |
 | `use-cases/UC-AUTH-029-manage-academic-year-rollover.md` | 170 | `e45e42899d0c` |
 | `use-cases/UC-AUTH-005-edit-own-user-profile.md` | 340 | `a2e87a33efad` |
-| `platform/contracts/auth-center-api-routing.md` | 175 | `dfcf005863b2` |
+| `platform/contracts/auth-center-api-routing.md` | 176 | `fad7702b0ce6` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

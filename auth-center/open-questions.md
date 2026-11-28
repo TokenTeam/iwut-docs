@@ -2,6 +2,10 @@
 
 状态：`ACTIVE`
 
+## 默认管理员名单开发者 ID（2026-11-28，ACCEPTED）
+
+[UC021 名单增量](use-cases/UC-AUTH-021-manage-platform-administrators.md#proposed-platform-administrator-roster)与[查询契约](query-contracts/platform-administrator-roster.md)已接受。Auth 后端通过专项验收，见 [UC021 后端交付](use-cases/UC-AUTH-021-manage-platform-administrators.md#auth-021-roster-delivery)。搜索结果仍由 UC039 提供。待固定统一 API 基线并完成 Gateway 与 Console 联调。
+
 ## 人员治理单输入聚合查询（2026-11-28，ACCEPTED）
 
 [UC039 草案](use-cases/UC-AUTH-039-search-users-for-administration.md#proposed-managed-user-directory-search)与[查询契约](query-contracts/managed-user-directory-search.md)已接受。在原 handle 归属行上维护本地 Mongo 三元组索引，支持至少 3 字符的连续片段，按五种命中优先级分页，逐页在线复核完整管理员。首期仅为人员治理交付，应用筛选按既有路径。[Auth 本地交付](use-cases/UC-AUTH-039-search-users-for-administration.md#auth-039-directory-delivery)已提供回填和联验镜像。各 owner 继续对齐统一 Proto、Gateway 与 Console。

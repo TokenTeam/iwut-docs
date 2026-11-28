@@ -547,6 +547,6 @@ reason/HTTP/gRPC 状态遵守 UC012。超大消息使用 EMAIL_LOGIN_REQUEST_TOO
 | `use-cases/UC-AUTH-010-issue-user-identity-from-session.md` | 155 | `8e754f73c2f4` |
 | `use-cases/UC-AUTH-007-login.md` | 256 | `37041f11441d` |
 | `use-cases/UC-AUTH-006-create-user.md` | 171 | `6ffc12f5fadd` |
-| `platform/contracts/auth-center-api-routing.md` | 175 | `dfcf005863b2` |
+| `platform/contracts/auth-center-api-routing.md` | 176 | `fad7702b0ce6` |
 | `platform/contracts/auth-device-session-v1.md` | 118 | `ec97f26c28b8` |
 | `platform/contracts/auth-email-login-v1.md` | 92 | `3bd9f86718ff` |

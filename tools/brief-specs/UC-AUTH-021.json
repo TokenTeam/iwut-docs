@@ -1,6 +1,6 @@
 {
   "uc": "UC-AUTH-021",
-  "note": "Accepted governance implementation. Preserve DDD, shared authentication fence, exact authentication dispatch, HTTP/native gRPC and default-off public gates. No legacy data migration. Backend acceptance requires real Mongo and cross-service evidence; deployment readiness is separate.",
+  "note": "Accepted governance implementation. Preserve DDD, shared authentication fence, exact authentication dispatch, HTTP/native gRPC and default-off public gates. No legacy data migration. Backend acceptance requires real Mongo and cross-service evidence; deployment readiness is separate. Accepted 2026-11-28: add the independent minimum administrator roster with nullable developer handle and keep all old contracts.",
   "uc_sections": [
     "目标与范围",
     "参与者与身份",
@@ -9,7 +9,8 @@
     "主流程",
     "错误语义与运行约束",
     "测试与验收",
-    "实现依赖与联动"
+    "实现依赖与联动",
+    "管理员名单显示开发者 ID（2026-11-28，ACCEPTED）"
   ],
   "include_own_brs": true,
   "include_external_brs": true,
@@ -21,6 +22,13 @@
     ],
     "platform/contracts/auth-device-session-v1.md": [
       "Session 载体"
+    ]
+  },
+  "query_sections": {
+    "auth-center/query-contracts/platform-administrator-roster.md": [
+      "方法与投影",
+      "分页与一致性",
+      "错误与私有读边界"
     ]
   }
 }

@@ -2,6 +2,8 @@
 
 状态：`ACCEPTED`
 
+2026-11-28 新增[管理员名单显示开发者 ID](#proposed-platform-administrator-roster)增量已接受。已接受的管理员管理与名单接口继续生效。
+
 ## 目标与范围
 
 平台管理员向已有用户授予或撤销固定的平台管理权限集合，查询管理员名单与指定账号的资格，并以事务保证平台不会通过正常管理操作失去最后一个有效管理员。
@@ -205,3 +207,36 @@ UC004、UC010、UC011/012 后端已具备基础；本用例不依赖后续账号
 - 2026-10-05：确认系统尚未上线，移除独立迁移命令、历史资格状态和双标记设计；首次 bootstrap 直接授予完整集合，保留一次性执行及撤销后不可重跑恢复的约束。
 
 - 2026-10-05：按用户决定接受，生成 brief 并启动独立工作包；依赖顺序与生产启用门禁继续有效，不把设计接受记为实现完成。
+
+<a id="proposed-platform-administrator-roster"></a>
+## 管理员名单显示开发者 ID（2026-11-28，ACCEPTED）
+
+Console 人员治理未提交搜索时使用本用例的管理员名单。名单目前已返回 `subjectAuthId`。本增量保留该正式目标，在身份单元格上方展示当前可空的开发者 ID（`developerHandle`），下方保留 Auth ID，沿用应用名单的主次布局。已提交搜索时，结果仍按 [UC039 单输入聚合查询](UC-AUTH-039-search-users-for-administration.md#proposed-managed-user-directory-search) 提供。两个列表的筛选范围、页码和游标各自处理。
+
+### 范围与授权
+
+名单资格继续取自 `auth_principals` 的平台管理权限集合和当前账号状态。保存了完整四项集合才是 GRANTED。ACTIVE 且 GRANTED 才有效。DISABLED 且 GRANTED 仍可在名单显示，effective=false。SYSTEM、CLOSED 和普通用户不进入名单。命中非法部分集合或损坏主体沿既有失败关闭规则。
+
+每次翻页使用 Gateway SESSION 换发的 Auth audience USER JWS，要求精确 `auth.platform-admin.manage`，在本页 Mongo 认证事务中沿 [BR-ADM-002](#br-adm-002) 复核当前 ACTIVE 操作人、账号代际、bootstrap 标记及完整平台管理员资格。事务提交确定后释放该页。撤权先提交则旧 JWS 不能继续读取。按既有名单的管理员读限额计费，复用有界读桶，避免通过切换两个名单方法叠加读取额度。
+
+开发者资格为同一 USER 的独立状态，handle 是 [UC013 的唯一占用](UC-AUTH-013-apply-for-developer.md#br-dev-011)。UC004 的 App 资料、版本审核权限是另行授予的能力。任一种资格或 handle 的存在都不能推导出另一种权限。保留 Auth ID 作为正式选择、详情读取和治理写入的目标键。亦见 [UC004 审核权限隔离](UC-AUTH-004-manage-reviewer-permission.md#br-rvw-002)。
+
+### 本页归属读取与兼容
+
+新增独立只读方法 `PlatformAdministratorRosterService/ListPlatformAdministratorRoster`。沿用现有分页请求，新增专用名单响应。每行只返回平级的 `subjectAuthId`、`accountStatus`、`effective` 和可空 `developerHandle`。名单成员均为 GRANTED。点击详情后继续按 Auth ID 调用 `GetPlatformAdministrator` 获取完整状态和操作基线。旧 List、Get、Manage 和共享状态消息保持原契约，已有严格 JSON 客户端可继续使用。API、空值、分页和错误见[管理员名单查询契约](../query-contracts/platform-administrator-roster.md)。
+
+复用现有名单选页逻辑及认证栅栏。在同一个事务里对实际返回的至多 50 个 Auth ID 读取 handle 归属和核验证据。附加预读行只用于判定下一页，不为它读取 handle。只读 `auth_developer_handles` 的规范占用及 [UC039 的归属校验](UC-AUTH-039-search-users-for-administration.md#br-usr-007) 所需的开通／补设证据。复用既有验证代码与索引。实现可按本页 Auth ID 有界批量读取，或以现有索引点查实现同等上界。不得从申请状态、显示名、审计文本或 UC039 的三元组投影合成 handle。无需新权限、搜索索引或回填。已拥有 handle 的 DISABLED 或 Developer 暂停、退出账号仍沿合法占用返回该值。
+
+### 验收与交付
+
+- 对比新旧同页的 Auth ID、排序、GRANTED/DISABLED、有效状态和末项续页。覆盖首页、空页、满页、游标指向已撤权的目标，以及账号关闭后的排除。
+- 覆盖已占用、从未占用、历史 APPROVED 后来补设、禁用管理员和 Developer 暂停或退出。归属与 UC013 证据冲突、应有的占用记录缺失或依赖失败时，整页返回不可用。测试补设和管理员撤权的事务先后。
+- 生成客户端验证旧 List/Get/Manage 的严格 JSON 响应继续可读。验证新名单仅含四个行字段、HTTP 显式 null 和 false、原生 wrapper 缺省、Admin 路由和 private/no-store。浏览器每次翻页只请求一次名单，并用正式 Auth ID 打开现有专用 Get。
+- 以真实 Mongo 与生产 Wire 验收最大页的有界查询、撤权后的旧 JWS、权限与账号状态边界。用户已确认该增量。生成实施 brief 后对齐 Proto、实现 Auth 后端并做实链验收，再交 Gateway 与 Console。
+
+<a id="auth-021-roster-delivery"></a>
+### Auth 后端交付（2026-11-28）
+
+Auth 提交 `cf66b48fa8ef263d1526f657ddd643928f1b5f78` 固定 API 工作提交 `8c8b9482d2c4e34dc1e27379c98c3b27dbe2e8bc`。在真实 Mongo 副本集通过管理员仓储回归与生产 Wire 的 HTTP、gRPC 生成客户端测试，覆盖 50 条最大页、无效归属整页失败、禁用成员、分页间撤权与旧接口兼容。
+
+本地镜像 `iwut-auth-center:uc021-roster-cf66b48-api8c8b948`。在现有 Auth USER 与管理员端点配置上加入 `AUTH_PLATFORM_ADMIN_ROSTER_ENDPOINTS_ENABLED=true`。本方法无需回填或额外密钥。统一 API 基线、Gateway 路由和 Console 预览分别由对应仓库交付。

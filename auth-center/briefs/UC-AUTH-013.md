@@ -456,6 +456,6 @@ UC011 新注册/目录使用 [已接受的邮箱账号 v3](../../platform/contra
 | `use-cases/UC-AUTH-010-issue-user-identity-from-session.md` | 155 | `8e754f73c2f4` |
 | `use-cases/UC-AUTH-007-login.md` | 256 | `37041f11441d` |
 | `use-cases/UC-AUTH-012-login-with-email.md` | 207 | `53d045c391e9` |
-| `platform/contracts/auth-center-api-routing.md` | 175 | `dfcf005863b2` |
+| `platform/contracts/auth-center-api-routing.md` | 176 | `fad7702b0ce6` |
 | `platform/contracts/auth-developer-application-v1.md` | 58 | `83ce98a96c34` |
 | `platform/contracts/auth-device-session-v1.md` | 118 | `ec97f26c28b8` |

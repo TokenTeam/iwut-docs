@@ -565,6 +565,6 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
 | `use-cases/UC-AUTH-027-manage-application-operations-permissions.md` | 250 | `8902531a0305` |
-| `platform/contracts/auth-center-api-routing.md` | 175 | `dfcf005863b2` |
+| `platform/contracts/auth-center-api-routing.md` | 176 | `fad7702b0ce6` |
 | `platform/contracts/auth-session-identity-issuance-v1.md` | 85 | `298ed207961b` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |
