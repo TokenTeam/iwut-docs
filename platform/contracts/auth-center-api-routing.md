@@ -170,6 +170,10 @@ ADMIN 是 Console Host/surface，不表示 Auth 平台管理员资格。按 [UC-
 
 [应用权限治理契约](../../auth-center/query-contracts/application-permissions-management.md)登记独立 `auth_center.v1.application_permission_management.ApplicationPermissionManagementService`。GetApplicationPermissions、ManageApplicationPermission 分别使用 Auth HTTP `POST /v1/application-permissions:get` 和 `POST /v1/application-permissions:manage`，Gateway 增加 `/auth-center`。两条路由仅 Admin Console surface，通过 SESSION 换发 Auth audience USER JWS。Auth 对每次请求在线复核当前完整平台管理员。成功及错误均为 `private, no-store`，Gateway 验收覆盖 Public 和 Developer surface 拒绝、Body 及限流边界，沿用旧审核、运维、本人入口各自的路由。
 
+## UC041 资料审核历史权限
+
+[资料审核历史访问契约](../../auth-center/query-contracts/review-history-access.md)登记独立 `auth_center.v1.review_history_permission_management.ReviewHistoryPermissionManagementService`。目标 Get 与 Manage 绑定 Auth HTTP `POST /v1/review-history-permissions:get`、`POST /v1/review-history-permissions:manage`，本人发现绑定 `GET /v1/users/me/review-workspace-permissions`，Gateway 路径增加 `/auth-center`。仅 Admin Console surface 接入，使用 SESSION 换发 Auth audience USER JWS。目标方法在线复核完整平台管理员，本人方法仅确认当前有效 USER 与账号代际。HTTP 成功与错误为 `private, no-store`。App 的历史读取经其另行登记的 App audience 路由。
+
 ## UC020 同账号 Session 管理
 
 独立 `auth_center.v1.session_management.SessionManagementService`，由默认关闭的 `AUTH_SESSION_MANAGEMENT_ENABLED` 控制：

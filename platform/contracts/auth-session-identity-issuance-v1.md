@@ -56,6 +56,8 @@ IssuedUserIdentity {
 
 已接受的四项脚本权限按 [UC038](../../auth-center/use-cases/UC-AUTH-038-manage-script-maintainer-permission.md) 独立授撤，按 UC010 的 App audience 清单投影。继续使用现有 `permissions` claim、签发 RPC 和 caller audience 配置。App 作者沿用 UC010 的 `developer_status`。
 
+[UC041](../../auth-center/use-cases/UC-AUTH-041-manage-review-history-access.md) 新增资料审核历史的 `app.profile.review.history.read`。该权限仅由 App audience 投影且来自显式授权，App 的原审核权保持独立。
+
 ## 签名与验签配置
 
 签发入口使用显式开关 `AUTH_IDENTITY_ISSUANCE_ENABLED`（默认 false）。开启要求现有 `AUTH_USER_ENDPOINTS_ENABLED=true`，且下述 signer 配置完整有效；关闭时不注册签发 RPC，不要求私钥，也不影响已有服务和用户接口。不得因为开关开启而放宽原有鉴权。

@@ -379,6 +379,8 @@ IssuedUserIdentity {
 
 已接受的四项脚本权限按 [UC038](../use-cases/UC-AUTH-038-manage-script-maintainer-permission.md) 独立授撤，按 UC010 的 App audience 清单投影。继续使用现有 `permissions` claim、签发 RPC 和 caller audience 配置。App 作者沿用 UC010 的 `developer_status`。
 
+[UC041](../use-cases/UC-AUTH-041-manage-review-history-access.md) 新增资料审核历史的 `app.profile.review.history.read`。该权限仅由 App audience 投影且来自显式授权，App 的原审核权保持独立。
+
 ### `platform/contracts/trusted-identity-v1.md`：可信身份 JWS v1 契约（trusted-identity-v1）
 
 #### 目的与范围
@@ -489,7 +491,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 - `UC-AUTH-004`（use-cases/UC-AUTH-004-manage-reviewer-permission.md）：变更记录
 - `UC-AUTH-021`（use-cases/UC-AUTH-021-manage-platform-administrators.md）：目标与范围、参与者与身份、输入与输出、API、主流程、错误语义与运行约束、测试与验收、实现依赖与联动、变更记录、管理员名单显示开发者 ID（2026-11-28，ACCEPTED）
-- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、治理工作包路由、UC027 本人运维权限读取、UC040 应用权限治理、UC020 同账号 Session 管理
+- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、治理工作包路由、UC027 本人运维权限读取、UC040 应用权限治理、UC041 资料审核历史权限、UC020 同账号 Session 管理
 - `platform/contracts/auth-session-identity-issuance-v1.md`（docs 根级共享文档）：范围与权威来源、服务授权扩展、请求与凭据流向
 - `platform/contracts/trusted-identity-v1.md`（docs 根级共享文档）：Gateway 义务、旧未签名 JSON Header 不兼容的原因、关联文档、账号终止与资格退出
 
@@ -499,6 +501,6 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 | --- | --- | --- |
 | `use-cases/UC-AUTH-004-manage-reviewer-permission.md` | 162 | `efc9e517fbe5` |
 | `use-cases/UC-AUTH-021-manage-platform-administrators.md` | 242 | `adf49b051ec5` |
-| `platform/contracts/auth-center-api-routing.md` | 182 | `24c40c94c9a3` |
-| `platform/contracts/auth-session-identity-issuance-v1.md` | 85 | `298ed207961b` |
+| `platform/contracts/auth-center-api-routing.md` | 186 | `9a54782fb4dd` |
+| `platform/contracts/auth-session-identity-issuance-v1.md` | 87 | `3d5245f628b5` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |

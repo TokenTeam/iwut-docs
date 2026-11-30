@@ -160,7 +160,7 @@ Auth 从 `auth_principals` 读取当前能力，不能信任 Session 创建时�
 
 | audience | 可披露权限 | Developer 状态 |
 | --- | --- | --- |
-| `iwut-app-center` | `app.application.restore`、`app.application.search`、`app.application.suspend`、`app.profile.review`、`app.script.publish`、`app.script.restore`、`app.script.review`、`app.script.suspend`、`app.version.review` | 有合法非 null 状态时携带 |
+| `iwut-app-center` | `app.application.restore`、`app.application.search`、`app.application.suspend`、`app.profile.review`、`app.profile.review.history.read`、`app.script.publish`、`app.script.restore`、`app.script.review`、`app.script.suspend`、`app.version.review` | 有合法非 null 状态时携带 |
 | `iwut-auth-center` | UC021/BR-ADM-001 固定四项管理权限 | 不携带 |
 
 普通 USER 的 developerStatus 为 null 时省略该 claim，仍可签发合法用户身份；当前支持的非 null 状态见 [BR-DEV-004](../use-cases/UC-AUTH-002-batch-get-developer-statuses.md#br-dev-004)。permissions 始终输出数组，允许为空，不自动推导管理员或 Reviewer 权限。
@@ -170,6 +170,8 @@ Auth 从 `auth_principals` 读取当前能力，不能信任 Session 创建时�
 这只是允许 token 携带哪些能力，不表示调用者已获准执行目标业务。UC004 等后端继续检查其必需权限。新业务权限可扩充明确的服务端投影目录，不开放客户端自选权限，也不自动透传未知权限。不携带学生资料、关联 token、关联组、Session token 或私钥。首版不增加 role claim。
 
 四项脚本权限的投影由已接受的 [UC-AUTH-038 / BR-SMP-003](../use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#br-smp-003) 定义。仅 App audience 可见当前有效的显式授权。脚本作者沿用 App audience 的 `developer_status`。2026-11-11 修订移除 `app.script.maintain`，历史同名授权不进入签发结果。
+
+资料审核历史只读权限沿 [UC041](../use-cases/UC-AUTH-041-manage-review-history-access.md) 显式授予、仅在 App audience 投影。管理资格及资料审核本身均不推导此权限。
 
 <!-- 权威位置: use-cases/UC-AUTH-010-issue-user-identity-from-session.md#br-idn-004 -->
 ### BR-IDN-004：签发与撤销的一致性
@@ -301,6 +303,8 @@ IssuedUserIdentity {
 
 已接受的四项脚本权限按 [UC038](../use-cases/UC-AUTH-038-manage-script-maintainer-permission.md) 独立授撤，按 UC010 的 App audience 清单投影。继续使用现有 `permissions` claim、签发 RPC 和 caller audience 配置。App 作者沿用 UC010 的 `developer_status`。
 
+[UC041](../use-cases/UC-AUTH-041-manage-review-history-access.md) 新增资料审核历史的 `app.profile.review.history.read`。该权限仅由 App audience 投影且来自显式授权，App 的原审核权保持独立。
+
 ## 未纳入本 brief 的源小节
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
@@ -308,7 +312,7 @@ IssuedUserIdentity {
 - `UC-AUTH-038`（use-cases/UC-AUTH-038-manage-script-maintainer-permission.md）：退役交付与验证、本人读取修订记录
 - `UC-AUTH-027`（use-cases/UC-AUTH-027-manage-application-operations-permissions.md）：目标与范围、参与者与依赖、输入与输出、API 契约、主流程、错误语义与运行约束、验收场景、实现依赖与交付边界、发布与验证、变更记录、2026-11-08 已接受的搜索权限交付
 - `UC-AUTH-010`（use-cases/UC-AUTH-010-issue-user-identity-from-session.md）：目标与范围、参与者与前置条件、输入与输出、主流程、错误语义、测试与验收、交付依赖与非目标、参考、变更记录、2026-11-08 已接受的搜索权限投影
-- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、JSON 与载体、部署开关与验收、治理工作包路由、UC027 本人运维权限读取、UC040 应用权限治理、UC020 同账号 Session 管理
+- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、JSON 与载体、部署开关与验收、治理工作包路由、UC027 本人运维权限读取、UC040 应用权限治理、UC041 资料审核历史权限、UC020 同账号 Session 管理
 - `platform/contracts/auth-session-identity-issuance-v1.md`（docs 根级共享文档）：范围与权威来源、服务授权扩展、签名与验签配置、请求与凭据流向、与现有契约的衔接
 
 ## 溯源
@@ -317,6 +321,6 @@ IssuedUserIdentity {
 | --- | --- | --- |
 | `use-cases/UC-AUTH-038-manage-script-maintainer-permission.md` | 116 | `717c17436ad6` |
 | `use-cases/UC-AUTH-027-manage-application-operations-permissions.md` | 250 | `8affc324b538` |
-| `use-cases/UC-AUTH-010-issue-user-identity-from-session.md` | 155 | `8e754f73c2f4` |
-| `platform/contracts/auth-center-api-routing.md` | 182 | `24c40c94c9a3` |
-| `platform/contracts/auth-session-identity-issuance-v1.md` | 85 | `298ed207961b` |
+| `use-cases/UC-AUTH-010-issue-user-identity-from-session.md` | 157 | `c7805eea94a2` |
+| `platform/contracts/auth-center-api-routing.md` | 186 | `9a54782fb4dd` |
+| `platform/contracts/auth-session-identity-issuance-v1.md` | 87 | `3d5245f628b5` |

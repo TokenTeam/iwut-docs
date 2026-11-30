@@ -1,0 +1,42 @@
+# UC-AUTH-041：管理审核历史只读权限
+
+状态：`ACCEPTED`（2026-11-30，资料审核首版）。用户确认首版只交付资料审核的待审和已审（本人决定、独立权限查全部）。版本和脚本历史沿用下表草案，须分别确认后交付。
+
+## 权限边界
+
+三类历史读权限分别授予。审核者用现有精确审核权限读取自己作出的决定。完整平台管理员可负责授撤新权限，其管理资格不自动授予任何类型的历史读取。
+
+| 类型 | 现有审核及「我的决定」 | 「全部已审核」独立只读权限 | 本次状态 |
+| --- | --- | --- | --- |
+| 应用资料 | `app.profile.review` | `app.profile.review.history.read` | ACCEPTED |
+| 应用版本 | `app.version.review` | `app.version.review.history.read` | DRAFT |
+| 脚本版本 | `app.script.review` | `app.script.review.history.read` | DRAFT |
+
+「我的决定」以可信 USER JWS 的 Auth ID 匹配 App 保存的实际决定人。完整历史允许读取对应类型的决定历史。历史权限单独持有时可打开该类型的「已审核／全部已审核」，无待审队列、审核决定、发布、暂停或恢复能力。两种权限可叠加，各类型分别精确匹配。不自动向现有审核者、管理员、Developer、资源所有者或 SYSTEM 授予历史权限。三个 ID 属于 Auth 管理的人员权限，不加入 OAuth Scope Catalog、应用 consent、系统调用权限或公开 OAuth 凭据。
+
+## 管理与签发
+
+现有 [UC040](UC-AUTH-040-manage-application-permissions.md) 管理五项应用权限，[UC038](UC-AUTH-038-manage-script-maintainer-permission.md) 管理四项脚本权限。两套 Get/Manage 的 allowlist、响应和授予门槛沿各自契约。新增独立目标查询与单项授撤，首版只接受 `app.profile.review.history.read`。完整管理员可经管理 API 授撤。人员治理页面、UC039 人员表计数与分组继续沿原契约。
+
+复用 UC040 的账号与授权记录分离原则。管理者由面向 Auth 的 USER JWS 提供 `auth.platform-admin.manage`，同事务在线核对当前 ACTIVE、账号代际、管理员 bootstrap 标记与完整管理集合。目标为合法 ACTIVE 或 DISABLED USER，无邮箱或恢复就绪门槛。禁用仅令有效状态为 false，关闭和 SYSTEM 均排除。每次授予或撤销一项，复用 `auth_principals.permissions`、共享 `permissionRevision` CAS 与 `auth_permission_audit_events`。不同入口竞争同一版本至多一项成功，审计失败回滚。旧记录按现有规则读取，无需新增集合、回填或隐式迁移。
+
+[UC010 / BR-IDN-002](UC-AUTH-010-issue-user-identity-from-session.md#br-idn-002) 仅向 `iwut-app-center` 精确投影当前显式授予的资料历史权限。Auth audience 保留管理能力投影，Console 用独立的本人最小查询读取资料审核和资料历史两项。禁用、关闭或过时 Session 无法换发新身份，撤权后开始的新签发不含该项。App 继续使用原短期 JWS 的 exp 与验签容差。
+
+## App、Gateway 与 Console 依赖
+
+- App 负责决定历史的权威记录、实际决定人、终态与历史最小投影。本期接入 [UC-APP-031](../../app-center/use-cases/UC-APP-031-query-application-profile-reviews.md)，每次列表、续页、历史详情均重新按模式鉴权。旧待审和审核详情入口继续以原审核权和业务规则为准。版本和脚本的待审设计分别关联 [UC-APP-030](../../app-center/use-cases/UC-APP-030-query-application-version-reviews.md) 和 [UC-APP-045](../../app-center/use-cases/UC-APP-045-query-script-management-and-reviews.md)。
+- Gateway 需要两类精确 SESSION 路由。Auth 管理与本人发现换发 Auth audience，App 历史查询换发 App audience。仅在相应 Admin Console surface 接入，继续清除外部自报的内部身份材料。
+- Console 用一次本人读取决定资料审核页面和模式的可见性，支持仅持历史权限的用户进入已审核页面。App 服务端授权决定数据能否访问。最小接口、权限矩阵及失败语义见[审核历史访问契约](../query-contracts/review-history-access.md)。
+
+## 验收
+
+- 资料审核覆盖审核-only、历史-only、两者兼有、全无和仅完整管理员。验证版本与脚本候选历史 ID 不参与本轮管理、发现和签发，以及旧待审详情、决定写入及 OAuth 路径隔离。
+- 覆盖授予禁用目标后的无效性、恢复并重新登录后的精确签发、撤销、旧签发边界、与 UC040／UC038 的 CAS 竞争、审计回滚及旧响应严格解码。
+- App 对自己作出的决定使用可信 Auth ID，核验其他审核者、无决定人历史、跨模式／账号游标重放和退出权限后的续页及详情。历史详情覆盖执行权限为零的只读调用者。
+- 启用专项联验时可以新建一个专用本地模拟账号，只显式授予资料审核历史权。测试平台管理员、旧审核者及已有样本沿原权限；默认管理员不因联验获得读权。
+
+## Auth 本地交付
+
+Auth 提交 `fe7441807b36ea111af6b5fc2dba6001e8e65b3b` 固定 Proto 工作提交 `54199f3ad93f7a67c0a187b391106faf091c890b`。联调候选镜像为 `iwut-auth-center:uc041-profile-review-history-fe74418-api54199f3`，ID 为 `sha256:6a00cfbcde9dd38a0e6546613fc747088689187e931f031eb9965c967afc7e9f`。隔离启动验证了关闭和开启时三个入口的注册与认证边界。
+
+真实 Mongo 专项和生产 Wire HTTP／gRPC 生成客户端验证明确授撤、共享 CAS 与审计、禁用时保留且不生效、本人发现稳定范围、默认管理员无隐式权限及 App audience 显式签发。启用方式见[访问契约](../query-contracts/review-history-access.md#auth-管理和本人发现)，App、Gateway 与 Console 联验以各自交付记录为准。

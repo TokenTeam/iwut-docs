@@ -1,0 +1,10 @@
+{
+  "uc": "UC-AUTH-041",
+  "note": "Accepted on 2026-11-30 for profile-review history only. Explicit profile history grant, App-audience projection, shared revision and audit, independent admin Get/Manage, and two-item own discovery. Version and script history are draft. Preserve old management APIs and Console personnel governance.",
+  "uc_sections": ["权限边界", "管理与签发", "App、Gateway 与 Console 依赖", "验收"],
+  "include_own_brs": true,
+  "include_external_brs": true,
+  "query_sections": {
+    "auth-center/query-contracts/review-history-access.md": ["审核工作台的读写能力", "Auth 管理和本人发现"]
+  }
+}

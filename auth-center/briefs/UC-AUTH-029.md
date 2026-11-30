@@ -425,7 +425,7 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 
 - `UC-AUTH-029`（use-cases/UC-AUTH-029-manage-academic-year-rollover.md）：主流程/查询、主流程/修改、变更记录
 - `UC-AUTH-005`（use-cases/UC-AUTH-005-edit-own-user-profile.md）：目标与范围、参与者与前置条件、输入、输出、主流程、持久化与返回说明、异常与 transport 映射、API 与交付依赖、测试与验收、非目标、变更记录
-- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、治理工作包路由、UC027 本人运维权限读取、UC040 应用权限治理、UC020 同账号 Session 管理
+- `platform/contracts/auth-center-api-routing.md`（docs 根级共享文档）：UC039 人员目录聚合查询、校园认证入口（UC031）、UC032 本人设备凭据管理、治理工作包路由、UC027 本人运维权限读取、UC040 应用权限治理、UC041 资料审核历史权限、UC020 同账号 Session 管理
 - `platform/contracts/trusted-identity-v1.md`（docs 根级共享文档）：JOSE Header、密钥与轮换、Gateway 义务、旧未签名 JSON Header 不兼容的原因、关联文档、账号终止与资格退出
 
 ## 溯源
@@ -434,5 +434,5 @@ payload 是 JSON 对象。公共身份字段始终必填；能力字段保持在
 | --- | --- | --- |
 | `use-cases/UC-AUTH-029-manage-academic-year-rollover.md` | 170 | `e45e42899d0c` |
 | `use-cases/UC-AUTH-005-edit-own-user-profile.md` | 340 | `a2e87a33efad` |
-| `platform/contracts/auth-center-api-routing.md` | 182 | `24c40c94c9a3` |
+| `platform/contracts/auth-center-api-routing.md` | 186 | `9a54782fb4dd` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |
