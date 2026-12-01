@@ -17,7 +17,8 @@
     "API 草图",
     "验收场景",
     "实现依赖与交付边界",
-    "策略接口与交付"
+    "策略接口与交付",
+    "资料审核工作台"
   ],
   "include_own_brs": true,
   "include_external_brs": true,
@@ -25,6 +26,12 @@
     "app-center/query-contracts/profile-management.md": [
       "共享约定",
       "Reviewer 查询"
+    ],
+    "app-center/query-contracts/profile-review-workspace.md": [
+      "方法与线格式",
+      "队列输入与分页",
+      "返回形状",
+      "已审决定人展示"
     ]
   },
   "adr_sections": {

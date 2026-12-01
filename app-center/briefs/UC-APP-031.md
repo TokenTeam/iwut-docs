@@ -11,11 +11,11 @@
 | --- | --- |
 | Use Case | `UC-APP-031` 查询 ApplicationProfileRevision 审核队列与审核详情 |
 | 设计状态 | `ACCEPTED`（以 registry 为准） |
-| 本 UC 权威 BR | `BR-PRF-041`–`BR-PRF-046`（6 条） |
+| 本 UC 权威 BR | `BR-PRF-041`、`BR-PRF-042`、`BR-PRF-043`、`BR-PRF-044`、`BR-PRF-045`、`BR-PRF-046`、`BR-PRF-057` |
 | 外部引用 BR | `BR-PRF-006`、`BR-PRF-028`、`BR-PRF-030`（来自 `UC-APP-013`、`UC-APP-016`） |
 | ADR | `ADR-003`、`ADR-004`、`ADR-005`、`ADR-006` |
 | 平台共享 | `platform/contracts/app-center-api-routing.md`、`platform/contracts/trusted-identity-v1.md` |
-| 配套查询 | `app-center/query-contracts/profile-management.md` |
+| 配套查询 | `app-center/query-contracts/profile-management.md`、`app-center/query-contracts/profile-review-workspace.md` |
 
 ## 遇到 brief 未覆盖的问题
 
@@ -39,6 +39,8 @@
 ### 修订范围与审核状态
 
 2026-11-04 用户已接受本次修订并要求开始更新。提交时固定政策、未上线不做旧模型/数据/接口兼容，均为当前实施依据；旧已交付基线和历史记录保留，本次接受不表示新增实现已完成。实施范围与依赖见[已接受提案](../design-notes/2026-11-03-submission-bound-review-policy-proposal.md)。
+
+2026-11-30 用户接受首版资料审核工作台。版本审核和脚本审核的工作台仍待审。资料新增专用列表与历史详情，现有列表、审核详情、公开资料对照及决定请求继续使用已交付契约。
 
 ### 目标与范围
 
@@ -218,6 +220,21 @@ ProfileRevision、ProfileReview、固定 policy 和决定流程均已交付。�
 
 API/生成客户端、App、Gateway descriptor、Console/BFF 和夹具直接按同一新契约验收，由各所有者按同一契约实施。2026-11-04 用户明确授权本轮修改 App 相关共享 Proto，API 与 App 已完成并通过 backend 门禁；其他服务代码未修改。
 
+### 资料审核工作台
+
+<a id="br-prf-057"></a>
+
+#### BR-PRF-057：资料审核工作台的待审和已审读取
+
+新工作台首版的授权、可见范围和投影如下。线格式与读模型见[资料审核工作台查询契约](../query-contracts/profile-review-workspace.md)。
+
+- `PENDING` 和 `MINE` 每次请求要求可信 App audience USER 的精确 `app.profile.review`，`ALL` 要求精确 `app.profile.review.history.read`。鉴权先于搜索条件及目标定位。后两者只返回合法真实终态。本人范围依据实际决定人 Auth ID，完整平台管理员资格不隐含历史权限。沿用 [Auth UC041](../../auth-center/use-cases/UC-AUTH-041-manage-review-history-access.md) 的授撤、发现和签发。仅历史读权限只可使用 `ALL`。
+- 待审保留 BR-PRF-042–045 的状态、冲突和顺序。已审包括关闭前已有的终态和有真实决定的 SYSTEM 记录，按已保存的决定时间与 Review ID 倒序。关闭保留的待审记录、级联豁免及无决定的记录不属于已审；已声明终态却缺决定为一致性错误。本历史范围不改变决定流程或记录状态。
+- 单框接受完整 Application ID 或名称连续片段。名称在同一审核行的送审显示名和不可改技术名上做 OR 匹配。双命中返回一行，以送审显示名作为高亮依据。无过滤读默认队列，其他 ID、时间、决定结果和批量操作不在首版。
+- 历史详情要求同一 `MINE` 或 `ALL` 范围及完整三元路径，以该次送审快照、实际决定与已绑定的政策为准。用途为只读历史。原 Reviewer 详情继续按 BR-PRF-041 读取已知路径的合法终态及当前公开资料，决定和公开指针前置条件沿用 UC016。
+- `MINE`、`ALL` 已审列表及历史详情可显示实际决定人当前经 Auth 验证的开发者 ID（`developerHandle`）。缺少可返回的 handle、决定人为 SYSTEM、账号关闭或 Auth 查询不可用时，显示原决定的 `decidedBy` Auth ID。历史继续按原 Auth ID 认定决定者及本人范围。查询时补充展示，不修改决定、审计、权限、待审、旧 Reviewer 详情或审批操作。只对权限校验、历史事实校验和分页之后将返回的决定人发起有界批量查询。
+- 每页在一致快照内批量读取且有界扫描，签名游标绑定主体、范围、规范化条件及位置。状态、引用、快照、决定及政策的必要事实损坏失败关闭，换范围、换人或换条件不得重用游标。响应及错误为 `private, no-store`。保持旧响应严格解码，新增精确 Gateway Admin 路由使用 App audience。
+
 ## 业务规则（UC-APP-031 权威正文）
 
 <!-- 权威位置: use-cases/UC-APP-031-query-application-profile-reviews.md#br-prf-041 -->
@@ -251,6 +268,18 @@ API/生成客户端、App、Gateway descriptor、Console/BFF 和夹具直接按�
 引用、sourceRevision、snapshot 或当前公开资料/批准事实损坏导致整次查询 INTERNAL；不能跳项、降级、伪造 NONE 或返回部分详情。
 
 本次绑定及其定义必须可解释；只读详情不因全局 ACTIVE 已变化而失败，不通过 latest 替补。正式定义按本 UC 的[完整策略定义](#完整策略定义)执行；不授予政策发布权。
+
+<!-- 权威位置: use-cases/UC-APP-031-query-application-profile-reviews.md#br-prf-057 -->
+### BR-PRF-057：资料审核工作台的待审和已审读取
+
+新工作台首版的授权、可见范围和投影如下。线格式与读模型见[资料审核工作台查询契约](../query-contracts/profile-review-workspace.md)。
+
+- `PENDING` 和 `MINE` 每次请求要求可信 App audience USER 的精确 `app.profile.review`，`ALL` 要求精确 `app.profile.review.history.read`。鉴权先于搜索条件及目标定位。后两者只返回合法真实终态。本人范围依据实际决定人 Auth ID，完整平台管理员资格不隐含历史权限。沿用 [Auth UC041](../../auth-center/use-cases/UC-AUTH-041-manage-review-history-access.md) 的授撤、发现和签发。仅历史读权限只可使用 `ALL`。
+- 待审保留 BR-PRF-042–045 的状态、冲突和顺序。已审包括关闭前已有的终态和有真实决定的 SYSTEM 记录，按已保存的决定时间与 Review ID 倒序。关闭保留的待审记录、级联豁免及无决定的记录不属于已审；已声明终态却缺决定为一致性错误。本历史范围不改变决定流程或记录状态。
+- 单框接受完整 Application ID 或名称连续片段。名称在同一审核行的送审显示名和不可改技术名上做 OR 匹配。双命中返回一行，以送审显示名作为高亮依据。无过滤读默认队列，其他 ID、时间、决定结果和批量操作不在首版。
+- 历史详情要求同一 `MINE` 或 `ALL` 范围及完整三元路径，以该次送审快照、实际决定与已绑定的政策为准。用途为只读历史。原 Reviewer 详情继续按 BR-PRF-041 读取已知路径的合法终态及当前公开资料，决定和公开指针前置条件沿用 UC016。
+- `MINE`、`ALL` 已审列表及历史详情可显示实际决定人当前经 Auth 验证的开发者 ID（`developerHandle`）。缺少可返回的 handle、决定人为 SYSTEM、账号关闭或 Auth 查询不可用时，显示原决定的 `decidedBy` Auth ID。历史继续按原 Auth ID 认定决定者及本人范围。查询时补充展示，不修改决定、审计、权限、待审、旧 Reviewer 详情或审批操作。只对权限校验、历史事实校验和分页之后将返回的决定人发起有界批量查询。
+- 每页在一致快照内批量读取且有界扫描，签名游标绑定主体、范围、规范化条件及位置。状态、引用、快照、决定及政策的必要事实损坏失败关闭，换范围、换人或换条件不得重用游标。响应及错误为 `private, no-store`。保持旧响应严格解码，新增精确 Gateway Admin 路由使用 App audience。
 
 ## 外部引用的业务规则
 
@@ -804,11 +833,49 @@ reviewPolicy 来自该次 Review 的绑定，语义以 [UC031](../use-cases/UC-A
 
 已决定 Review 保留 decision 供审计查看。查询本身不领取、锁定、分配或标记审核任务。
 
+### `app-center/query-contracts/profile-review-workspace.md`：资料审核工作台查询契约
+
+#### 方法与线格式
+
+在原 package 新增独立 `app_center.v1.application_profile_review_query.ApplicationProfileReviewWorkspaceService`。现有 `ApplicationProfileReviewQueryService` 的服务描述和方法继续沿既有契约。外部路径统一加 `/app-center`，Gateway 在 Admin Console 使用精确 SESSION 路由和 App audience。
+
+| RPC | App HTTP | 请求 |
+| --- | --- | --- |
+| `ListApplicationProfileReviewWorkspace` | `POST /v1/reviews/application-profiles/workspace:search` | `ListApplicationProfileReviewWorkspaceRequest` 的 `query` 为 body，包含必填 `source`、可选 oneof `nameContains` 或 `applicationId`、`pageSize`、`pageToken`。 |
+| `GetApplicationProfileReviewHistory` | `GET /v1/applications/{application_id}/profile-revisions/{profile_revision_id}/reviews/{profile_review_id}/history` | 三元路径及必填的 `source=MINE` 或 `source=ALL` query，无 body。 |
+
+`ProfileReviewWorkspaceSource` 使用 0 未指定、1 `PENDING`、2 `MINE`、3 `ALL`，禁用缺省值和未知值。列表 body 单一 JSON 对象，最多 16 KiB，无 query string。拒绝未知字段、重复字段、混合 selector 和多余正文。原生消息拒绝未知字段。采用既有资料审核的权限、找不到、查询非法、游标非法和一致性错误语义，历史范围中不可见的已授权目标按统一未找到处理。
+
+#### 队列输入与分页
+
+Application ID 使用既有精确解析。Console 单框识别合法完整 UUID 后提交 Application ID；其它文本提交名称片段。名称沿 UC013 显示名的 UTF-8、NFC、1–80 code point 与字符边界，规范化后按字面连续匹配送审 `snapshot.displayName`，区分大小写。若名称输入同时满足技术名称字符集和长度，则按技术名称 `nameKey` 规则匹配技术名称连续片段，ASCII 不区分大小写。OR 命中两列只返回一个 Review。显示名命中优先，其次技术名；按 ID 或无名称搜索时没有名称命中字段。
+
+pageSize 省略或 0 时为 20，最大 100，pageToken 最长 4096 字节。待审按 `(submittedAt ASC, profileReviewId ASC)`，已审按 `(decision.decidedAt DESC, profileReviewId DESC)`。每页最多扫描 500 候选审核键。任意片段在队列顺序内有界扫描，批量关联 Application 与 ProfileRevision，匹配在服务端产出页面前完成。预算耗尽可在短页或空页附继续 token。游标绑定主体、范围、规范化条件、用途版本和位置，支持重读，不跨页冻结。待审沿用已有状态和提交时间索引；历史为 `ALL` 建真实终态的时间／ID 索引，为 `MINE` 在同样索引前加 `decision.decidedBy`。
+
+#### 返回形状
+
+`ListApplicationProfileReviewWorkspace` 返回 `ApplicationProfileReviewWorkspacePage`，含 `items[]`、`nextPageToken`、`asOf`。每项 `ApplicationProfileReviewWorkspaceItem` 含 `applicationId`、`applicationName`、`profileRevisionId`、`sequence`、`submittedDisplayName`、`profileReviewId`、`attempt`、`submittedAt`。`nameMatch` 可为 `SUBMITTED_DISPLAY_NAME` 或 `APPLICATION_TECHNICAL_NAME`，无名称命中字段时为缺省。另以 oneof 区分 `pending`（既有 `ProfileReviewDecisionEligibility`）或 `decided`（`outcome` 为 `APPROVED|REJECTED`，以及 `decidedBy`、`decidedAt`）。列表不含理由、说明、icon 或政策定义。
+
+`GetApplicationProfileReviewHistory` 返回 `ApplicationProfileReviewHistoryDetail`，含 `applicationName`、`sequence`、`review`（既有 `ApplicationProfileReviewRecord` 的原快照和真实终态决定）、`reviewPolicy`（原绑定 `ProfileReviewPolicyContext`）及 `asOf`。历史专用输出无当前公开资料、当前管理员或决定资格。原 Reviewer 的详情继续返回当前公开对照与审批所需事实。
+
+#### 已审决定人展示
+
+| 输出 | Proto | JSON | 缺省时使用 |
+| --- | --- | --- | --- |
+| 已审列表 | `ProfileReviewWorkspaceDecision` 的 `optional string decided_by_developer_handle = 4;` | `items[].decided.decidedByDeveloperHandle` | `items[].decided.decidedBy` |
+| 历史详情 | `ApplicationProfileReviewHistoryDetail` 的 `optional string decided_by_developer_handle = 6;` | 顶层 `decidedByDeveloperHandle` | `review.decision.decidedBy` |
+
+字段只出现在 `MINE`、`ALL` 的已审读取。来自 [Auth UC013 / BR-DEV-011](../../auth-center/use-cases/UC-AUTH-013-apply-for-developer.md#br-dev-011) 的规范小写 handle 有值才输出。App 以现有服务身份调用 [Auth UC041 的决定人查询](../../auth-center/query-contracts/profile-review-decision-actor-handles.md)。只传该次授权返回的真实决定人 Auth ID。列表分页后按首次出现顺序去重，非空最多一次查询且最多 100 项，详情查询一个。续页重新解析。空页和待审不查询。
+
+保留原有 `decidedBy`。无可信配对（含未知主体、SYSTEM、已关闭、占用墓碑、无 handle）则省略补充字段。账号禁用或开发者资格变化本身不删除有效归属；Auth 仍负责判断是否存在可返回的配对。历史留存后首次取得的 handle 可以在下次读取显示。目录错误、超时或响应不符合契约时整次省略补充字段。App 在读取并验证历史事实后调用 Auth，补充投影不影响响应状态、排序或游标，不持久化、不缓存。
+
+App 校验 Auth 响应条数、顺序、逐项 Auth ID 以及设置的 handle 格式。调用使用不超过父请求截止时间的 250 ms 预算，失败不重试。部署配置 `APP_CENTER_PROFILE_REVIEW_ACTOR_HANDLES_ENABLED` 默认为 `false`。Auth 就绪且 Console 严格解码器接受两个可选字段后，可设 `true` 启用查询。
+
 ## 未纳入本 brief 的源小节
 
 需要时按源文件锚点查阅；不要为了“看全”而整文件加载。
 
-- `UC-APP-031`（use-cases/UC-APP-031-query-application-profile-reviews.md）：变更记录
+- `UC-APP-031`（use-cases/UC-APP-031-query-application-profile-reviews.md）：资料审核工作台/BR-PRF-057：资料审核工作台的待审和已审读取、变更记录
 - `UC-APP-013`（use-cases/UC-APP-013-create-application-profile-revision.md）：目标与范围、业务边界、输入与身份、网页端重新编辑被拒绝资料、主流程、异常流程、最小领域模型、用例端口、数据模型、对 Application 持久化模型的影响、API 草图、测试与验收、尚未决定但不阻塞文档、后续用例、迁移说明、变更记录、实现依赖与交付边界
 - `UC-APP-016`（use-cases/UC-APP-016-decide-application-profile-revision-review.md）：修订范围与审核状态、目标与边界、参与者与输入、成功结果、主流程、失败结果、领域模型影响、初始化与实时门禁、验收场景、后续方向、实现依赖与交付边界、API 实现契约、变更记录
 - `ADR-003`（adr/ADR-003-go-package-and-dependency-boundaries.md）：背景、考虑过的替代方案、结果、关联文档
@@ -823,7 +890,7 @@ reviewPolicy 来自该次 Review 的绑定，语义以 [UC031](../use-cases/UC-A
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-APP-031-query-application-profile-reviews.md` | 234 | `78fb02d812eb` |
+| `use-cases/UC-APP-031-query-application-profile-reviews.md` | 253 | `39300dacc3e7` |
 | `use-cases/UC-APP-013-create-application-profile-revision.md` | 404 | `42ec2452522f` |
 | `use-cases/UC-APP-016-decide-application-profile-revision-review.md` | 355 | `3accba97b741` |
 | `adr/ADR-003-go-package-and-dependency-boundaries.md` | 116 | `b527b510a412` |
@@ -833,3 +900,4 @@ reviewPolicy 来自该次 Review 的绑定，语义以 [UC031](../use-cases/UC-A
 | `platform/contracts/app-center-api-routing.md` | 67 | `265d198ed686` |
 | `platform/contracts/trusted-identity-v1.md` | 139 | `38ad6f17d886` |
 | `app-center/query-contracts/profile-management.md` | 202 | `6d14f168c497` |
+| `app-center/query-contracts/profile-review-workspace.md` | 39 | `0ad987f28bf2` |

@@ -17,7 +17,7 @@
 | --- | --- |
 | Use Case / App Center | `UC-APP-054` |
 | Business Rule / Application | `BR-APP-072` |
-| Business Rule / Application Profile | `BR-PRF-057` |
+| Business Rule / Application Profile | `BR-PRF-058` |
 | Business Rule / ApplicationVersion | `BR-VER-034` |
 | Business Rule / Review | `BR-REV-035` |
 | Business Rule / Publication | `BR-PUB-037` |
@@ -68,7 +68,7 @@ Next ID 只是分配提示。新增条目前仍须搜索整个文档目录，确
 | `UC-APP-028` | 暂停与恢复 Application | `ACCEPTED` | [UC-APP-028](use-cases/UC-APP-028-suspend-and-restore-application.md) | — | 平台运维精确权限、正交可用状态、运行/OAuth 在线门禁与可恢复配置保留。 |
 | `UC-APP-029` | 查询我的 Application 列表与管理详情 | `ACCEPTED` | [UC-APP-029](use-cases/UC-APP-029-query-owned-application-management.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
 | `UC-APP-030` | 查询 ApplicationVersion 审核队列与审核详情 | `ACCEPTED` | [UC-APP-030](use-cases/UC-APP-030-query-application-version-reviews.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
-| `UC-APP-031` | 查询 ApplicationProfileRevision 审核队列与审核详情 | `ACCEPTED` | [UC-APP-031](use-cases/UC-APP-031-query-application-profile-reviews.md) | — | 2026-11-04 接受提交时固定审核策略的修订。 |
+| `UC-APP-031` | 查询 ApplicationProfileRevision 审核队列与审核详情 | `ACCEPTED` | [UC-APP-031](use-cases/UC-APP-031-query-application-profile-reviews.md) | — | 2026-11-30 接受资料审核工作台首版。 |
 | `UC-APP-032` | 修改 Application 技术名称 | `SUPERSEDED` | [归档提案](archive/UC-APP-032-rename-application.md) | [UC-APP-001 / BR-APP-003](use-cases/UC-APP-001-create-application.md#br-app-003) | 提案已废弃，不进入待实现清单；技术名称创建后不可修改，显示名称由 ProfileRevision.displayName 承担。 |
 | `UC-APP-033` | 归档与重新上线 Application | `ACCEPTED` | [UC-APP-033](use-cases/UC-APP-033-archive-and-unarchive-application.md) | — | 已确认采用管理员控制的整 Application 在线门禁；普通 Catalog 隐藏仍使用 Stable clear。 |
 | `UC-APP-034` | 查询我的 ApplicationVersion 列表与详情 | `ACCEPTED` | [UC-APP-034](use-cases/UC-APP-034-query-owned-application-versions.md) | — | 含 2026-11-18 PROPOSED 脚本 Scope/内容授权增量。 |
@@ -222,6 +222,7 @@ Next ID 只是分配提示。新增条目前仍须搜索整个文档目录，确
 | `BR-PRF-054` | 管理员查询最小披露 | Privacy / Boundary | [UC-APP-039](use-cases/UC-APP-039-query-owned-application-profile-revisions.md#br-prf-054) | — | 继承 UC039 ACCEPTED。 |
 | `BR-PRF-055` | 只读与私有缓存边界 | Query / Privacy | [UC-APP-039](use-cases/UC-APP-039-query-owned-application-profile-revisions.md#br-prf-055) | — | 继承 UC039 ACCEPTED。 |
 | `BR-PRF-056` | 完整有界响应与不跳项续页 | Response / Pagination | [UC-APP-039](use-cases/UC-APP-039-query-owned-application-profile-revisions.md#br-prf-056) | — | 继承 UC039 ACCEPTED。 |
+| `BR-PRF-057` | 资料审核工作台的待审和已审读取 | Authorization / Query | [UC-APP-031](use-cases/UC-APP-031-query-application-profile-reviews.md#br-prf-057) | — | 2026-11-30 接受资料首版。 |
 
 ### ApplicationVersion (`BR-VER`)
 
