@@ -22,7 +22,7 @@
 
 ## 仍未完成的外部与架构要求
 
-1. **正式审核政策变化。** Console [UC006验收4](../use-cases/UC-CONSOLE-006-review-application-versions.md#验收与完成标准)和[UC007](../use-cases/UC-CONSOLE-007-review-application-profiles.md#验收与完成标准)保留真实正式变更与新定义兼容要求。当前本地App干净、HEAD为5b42ed7；[App实施导航](../../app-center/implements/README.md)仍将UC005/016/031的正式发布原子回执、未知恢复、运维读回、Profile唯一策略验证标为PARTIAL，下一真实政策仍需权威评审。前端不以错误版本参数或同义新版本代替该能力。下一具体交接是落实已接受的后端工作包，交付后再接真实变化链；新的跨聊天实施请求正在等待明确授权，原时间缺陷授权没有自动扩大。
+1. **正式审核政策变化。** Console [UC006验收4](../use-cases/UC-CONSOLE-006-review-application-versions.md#验收与完成标准)和[UC007](../use-cases/UC-CONSOLE-007-review-application-profiles.md#验收与完成标准)保留真实正式变更与新定义兼容要求。当前本地App干净、HEAD为5b42ed7；[App实施导航](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/app-center/implements/README.md)仍将UC005/016/031的正式发布原子回执、未知恢复、运维读回、Profile唯一策略验证标为PARTIAL，下一真实政策仍需权威评审。前端不以错误版本参数或同义新版本代替该能力。下一具体交接是落实已接受的后端工作包，交付后再接真实变化链；新的跨聊天实施请求正在等待明确授权，原时间缺陷授权没有自动扩大。
 2. **任意超量Cookie恢复。** [UC001](../use-cases/UC-CONSOLE-001-establish-console-session.md)和[已接受传输分析](2026-10-23-cookie-recovery-transport-boundary-analysis.md)仍保留请求到达应用前可能被拒绝、精确清理及无限迟到响应的架构要求。32次重建成功、局部清理、提高有限阈值或Clear-Site-Data均不是完整交付。需要独立架构工作包及可验证的新恢复边界；本批不撤销这些要求。
 3. **非平台管理员的精确运维发现。** [UC015明确依赖](../use-cases/UC-CONSOLE-015-manage-platform-governance.md#保留的最小缺口)尚未交付。读取成功只能证明拥有两项权中的至少一项，不能确定暂停和恢复各自是否有效；当前产品按接受的保留方案只读并说明能力无法确认。该依赖不阻塞已交付平台人员治理或Reviewer页面，但阻止宣称覆盖全部运维人员。
 

@@ -31,7 +31,7 @@
 
 ## 后端修复与新镜像复验
 
-2026-11-01 用户反馈 App 已 push。核对后端提交 `5b42ed7`，在事务写入边界统一实际持久化时间；后端反馈完整 `check-full` 24/24 通过，详见 [App 修复验收](../../app-center/implements/2026-10-30-operation-time-readback.md)。该后端检查与 Console 浏览器实链证据分开记录。
+2026-11-01 用户反馈 App 已 push。核对后端提交 `5b42ed7`，在事务写入边界统一实际持久化时间；后端反馈完整 `check-full` 24/24 通过，详见 [App 修复验收](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/app-center/implements/2026-10-30-operation-time-readback.md)。该后端检查与 Console 浏览器实链证据分开记录。
 
 重新 pull 的 App `latest` image ID 已变为 `sha256:18eacd03c1f0cd9b4841bd9b141b61c0d5dde89f6d0045f00322a056541b4027`，区别于失败轮次的 `68ee32b1…`。Console 冻结 `d5cc071` 后启动治理原场景，保留暂停、恢复的 ACK/GET 全资源严格比较与原 16 条写入计数；尚待终态，未把镜像更新本身视作修复验证成功。
 

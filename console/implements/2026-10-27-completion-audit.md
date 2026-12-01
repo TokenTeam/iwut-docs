@@ -18,7 +18,7 @@
 
 ## 不可由本包越过的外部和架构边界
 
-App工作区干净、本地HEAD及实际远端master同为 `4f62badc199139c73fad920f40cbcf56e9b391aa`；官方API远端master与Console pin同为 `6fea3db899d3d096d4d3dfc59b2c85432a4b9eb6`。当前App只有serve/migrate；migration ledger只有ID/appliedAt，策略apply后另写ledger；未有政策原子回执、未知结果恢复或policy-status。Profile定义投影与唯一ACTIVE验证也仍按App权威记录为PARTIAL，现有0033只是已应用v3基线，不是下一份获批政策。这与[UC005正式发布要求](../../app-center/use-cases/UC-APP-005-decide-application-version-review.md#策略正式发布与运维读回)、[ADR004](../../app-center/adr/ADR-004-mongodb-transactions-and-schema-management.md)及[App实现索引](../../app-center/implements/README.md)相符。不编译/修改App、不改库造政策、不虚构v4、不向其它聊天发需求；待对应所有者交付后再接真实变化链。
+App工作区干净、本地HEAD及实际远端master同为 `4f62badc199139c73fad920f40cbcf56e9b391aa`；官方API远端master与Console pin同为 `6fea3db899d3d096d4d3dfc59b2c85432a4b9eb6`。当前App只有serve/migrate；migration ledger只有ID/appliedAt，策略apply后另写ledger；未有政策原子回执、未知结果恢复或policy-status。Profile定义投影与唯一ACTIVE验证也仍按App权威记录为PARTIAL，现有0033只是已应用v3基线，不是下一份获批政策。这与[UC005正式发布要求](../../app-center/use-cases/UC-APP-005-decide-application-version-review.md#策略正式发布与运维读回)、[ADR004](../../app-center/adr/ADR-004-mongodb-transactions-and-schema-management.md)及[App实现索引](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/app-center/implements/README.md)相符。不编译/修改App、不改库造政策、不虚构v4、不向其它聊天发需求；待对应所有者交付后再接真实变化链。
 
 Cookie33+保持[已接受传输边界结论](2026-10-23-cookie-recovery-transport-boundary-analysis.md)。普通网页冷启动可能在第一HTTP parser之前无法取得恢复代码；仅应用层cleanup、扩大有限阈值、Service Worker已安装前提或Cookie-free API改造本身，均不足以证明原origin必达、遗留HttpOnly精确清理和无限迟到响应的身份不变式。受管浏览器guardian或新的入口/PoP协议会新增客户端/部署/跨系统信任边界，不是当前公网React小修；本轮不接受或安装扩展、不买迁域、不变更Gateway契约。该研究没有提供可上线实现，不能宣布不可能或已修复。
 

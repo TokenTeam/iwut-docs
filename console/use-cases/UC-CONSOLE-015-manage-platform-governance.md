@@ -88,6 +88,10 @@ Admin 主导航保留“版本审核”“资料审核”，增加相互独立�
 
 人员搜索不用于Developer转让对象选择。它的拒绝与App目录/本人能力及Reviewer分开退场；明确Session失效沿既有Session恢复。三类发现只持有当前Session/attempt/Query私有内存，错误和成功验证private/no-store，旧成功/拒绝不处理新查询或新Session。
 
+### 人员治理工作台与共享人员定位
+
+平台人员治理按 [Auth UC039 的聚合查找](../../auth-center/use-cases/UC-AUTH-039-search-users-for-administration.md#proposed-managed-user-directory-search)定位人员。兼具完整平台管理员资格和应用目录查询权限的人员，可在应用目录的管理员筛选中复用 [Auth UC039 的两类 ID 定位](../../auth-center/use-cases/UC-AUTH-039-search-users-for-administration.md#proposed-managed-user-lookup)。选中候选后使用服务端返回的 Auth ID 执行治理读取或应用筛选。独立应用目录角色使用已知完整 Auth ID 筛选。
+
 ### 增量验收
 
 覆盖none/search-only/suspend-only/restore-only/search+动作及完整管理员、Reviewer、owner无grant组合；同Session正式授撤后的新读取；三状态筛选、空页可继续、损坏与故障分型、选中摘要后专用读回、三项权限管理与旧确认失效。人员查找覆盖两个selector、零/一项、nullable Developer、DISABLED、邮箱归一化权威边界、改输入/换主体/旧响应、无目录权限和不用于转让。真实Auth授撤、Console Cookie链和React命令分别验收，不沿用后端绿色结果。

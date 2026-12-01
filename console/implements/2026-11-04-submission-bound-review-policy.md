@@ -1,6 +1,6 @@
 # 提交绑定审核策略：Console 接入
 
-状态：`IMPLEMENTED / LOCAL_CHECKED / REAL_PENDING`；2026-11-04。Console 本地提交 `bd43c3acb22bfc56eca5a86174d1c3a643b45066`，提交前后文件内容核对一致。依据用户接受的[App 简化设计](../../app-center/implements/2026-11-03-submission-bound-review-policy-proposal.md)，同步 Console UC006/007；不增加新 UC。App/API 后端证据见[App 实施记录](../../app-center/implements/2026-11-04-submission-bound-review-policy-implementation.md)。
+状态：`IMPLEMENTED / LOCAL_CHECKED / REAL_PENDING`；2026-11-04。Console 本地提交 `bd43c3acb22bfc56eca5a86174d1c3a643b45066`，提交前后文件内容核对一致。依据用户接受的[App 简化设计](../../app-center/design-notes/2026-11-03-submission-bound-review-policy-proposal.md)，同步 Console UC006/007；不增加新 UC。App/API 后端证据见[App 实施记录](https://github.com/TokenTeam/iwut-docs/blob/4f38acc2bad5437a87006332645dbc35f837a456/app-center/implements/2026-11-04-submission-bound-review-policy-implementation.md)。
 
 ## 行为与实现
 
