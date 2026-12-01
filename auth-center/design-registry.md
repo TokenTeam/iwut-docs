@@ -73,7 +73,7 @@
 | `UC-AUTH-038` | 管理脚本权限 | `ACCEPTED` | [UC-AUTH-038](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md) | — | 四项独立授撤和签发。2026-11-11 退役 maintain。[本人发现增量](use-cases/UC-AUTH-038-manage-script-maintainer-permission.md#proposed-own-script-permissions)已于 2026-11-10 接受。 |
 | `UC-AUTH-039` | 管理员搜索用户 | `ACCEPTED` | [UC-AUTH-039](use-cases/UC-AUTH-039-search-users-for-administration.md) | — | 旧 Auth ID/邮箱精确入口保留；ID/handle 定位、单输入聚合与[人员治理统一表格](use-cases/UC-AUTH-039-search-users-for-administration.md#proposed-personnel-governance-table)已接受。 |
 | `UC-AUTH-040` | 统一管理应用权限 | `ACCEPTED` | [UC-AUTH-040](use-cases/UC-AUTH-040-manage-application-permissions.md) | — | 合并 UC004/027 的目标管理入口，授撤与账号状态分离。保留运维授予门槛和旧审核读取范围。 |
-| `UC-AUTH-041` | 管理审核历史只读权限 | `ACCEPTED` | [UC-AUTH-041](use-cases/UC-AUTH-041-manage-review-history-access.md) | — | 资料历史读授权及本人发现已接受，版本与脚本仍为草案。 |
+| `UC-AUTH-041` | 管理审核历史只读权限 | `ACCEPTED` | [UC-AUTH-041](use-cases/UC-AUTH-041-manage-review-history-access.md) | — | 资料历史读授权、本人发现及[决定人展示](use-cases/UC-AUTH-041-manage-review-history-access.md#profile-review-actor-handles)已接受，版本与脚本仍为草案。 |
 
 ## 已接受增量（2026-11-18）
 

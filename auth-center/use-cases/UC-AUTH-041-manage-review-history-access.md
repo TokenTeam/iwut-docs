@@ -35,6 +35,18 @@
 - App 对自己作出的决定使用可信 Auth ID，核验其他审核者、无决定人历史、跨模式／账号游标重放和退出权限后的续页及详情。历史详情覆盖执行权限为零的只读调用者。
 - 启用专项联验时可以新建一个专用本地模拟账号，只显式授予资料审核历史权。测试平台管理员、旧审核者及已有样本沿原权限；默认管理员不因联验获得读权。
 
+## 资料审核决定人展示
+
+<a id="profile-review-actor-handles"></a>
+
+状态：`ACCEPTED`（2026-12-01，资料审核历史列表和详情）。
+
+[UC-APP-031](../../app-center/use-cases/UC-APP-031-query-application-profile-reviews.md) 的资料审核历史列表和历史详情优先展示实际决定人的开发者 ID，缺省时展示历史原有 Auth ID。App 保存并按原 Auth ID 鉴别实际决定人；模式权限、历史筛选、排序和翻页继续以 App 的权威事实为准。显示使用当前有效的 handle 占用，允许旧决定在决定人补设 handle 后改用该值。写入历史仍只使用原决定归因。
+
+Auth 只向可信 App 服务提供有界的精确批量投影。依 [UC013 的归属与补设规则](UC-AUTH-013-apply-for-developer.md#br-dev-011)验证归属，以 [UC022](UC-AUTH-022-disable-and-restore-user-account.md) 与 [UC025 的关闭清理规则](UC-AUTH-025-close-own-account.md#br-acc-012)区分禁用和关闭。合法 ACTIVE 或 DISABLED USER 的有效占用可供历史展示。已关闭主体、SYSTEM、不存在和无 handle 均只返回缺省；关闭墓碑保留的 handle 不投影。资格暂停或退出仍保留的合法占用可展示，展示不赋予开发者资格或任何审核权。
+
+App 在服务端完成 `MINE`／`ALL` 鉴权和取页后，从实际决定取决定人，去重后至多发起一次调用。App、Auth 及 Proto 的边界、缺省与故障行为、兼容部署和专项验收见[决定人开发者 ID 查询契约](../query-contracts/profile-review-decision-actor-handles.md)。
+
 ## Auth 本地交付
 
 Auth 提交 `fe7441807b36ea111af6b5fc2dba6001e8e65b3b` 固定 Proto 工作提交 `54199f3ad93f7a67c0a187b391106faf091c890b`。联调候选镜像为 `iwut-auth-center:uc041-profile-review-history-fe74418-api54199f3`，ID 为 `sha256:6a00cfbcde9dd38a0e6546613fc747088689187e931f031eb9965c967afc7e9f`。隔离启动验证了关闭和开启时三个入口的注册与认证边界。
