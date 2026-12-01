@@ -2,9 +2,11 @@
 
 状态：`ACCEPTED`，2026-11-10，用户授权自行设计、接受并实现脚本管理范围。实现：`LOCAL_VERIFIED`。
 
+本次动态脚本 Scope 增量：`ACCEPTED`，2026-11-18。此前实现记录对应原有行为。
+
 ## 目标与权威引用
 
-分别拥有发布、暂停分发、恢复分发权限的操作人，在 Admin Console 独立管理推荐版本与资源可用性。业务权威为 App [UC045](../../app-center/use-cases/UC-APP-045-query-script-management-and-reviews.md)、[UC046](../../app-center/use-cases/UC-APP-046-manage-script-publication.md)、[UC047](../../app-center/use-cases/UC-APP-047-resolve-application-script-content.md)。共同交互及 AUTH-D1 依赖见[总案](../design-notes/2026-11-09-console-completion-design.md)。
+分别拥有发布、暂停分发、恢复分发权限的操作人，在 Admin Console 独立管理推荐版本与资源可用性。业务权威为 App [UC045](../../app-center/use-cases/UC-APP-045-query-script-management-and-reviews.md)、[UC046](../../app-center/use-cases/UC-APP-046-manage-script-publication.md)、[UC047](../../app-center/use-cases/UC-APP-047-resolve-application-script-content.md)。共同交互及平台脚本权限发现见[总案](../design-notes/2026-11-09-console-completion-design.md)。
 
 ## 页面与职责
 
@@ -18,7 +20,7 @@
 2. 清空推荐独立确认，明确其不会撤销历史版本的精确分发资格，也不会移除应用引用。不能把“清空推荐”命名为“下架所有版本”。
 3. 暂停与恢复分别发现权限、读取当前 availability 基线并填写原因，使用 availabilityRevision。页面显示资源级影响：暂停阻止同资源所有版本的后续后端分发及相关应用发布/运行门禁；不声称收回已下载内容。
 4. 恢复只解除资源门禁，不自动发布、批准应用或恢复历史拒绝。没有发布权不能借恢复移动推荐版本，没有恢复权不能借发布解除暂停。
-5. 暂停期间仍可进入已授权维护/审核，发布控件说明当前受阻。全局资源暂停不误写为每个历史版本被撤销。
+5. 暂停期间作者工作区及已授权的审核仍可访问，发布控件说明当前受阻。全局资源暂停不误写为每个历史版本被撤销。
 
 较小的版本选择和确认可以使用对话框，显示版本基本信息与工作页跳转；本页不承载正文编辑。没有受影响应用查询契约时只提示资源级范围，不展示猜测的应用数量或影响明细。
 
@@ -31,3 +33,19 @@
 ## 验收安排
 
 真实发布 A→发布 B→精确引用 A 仍取 A；回退与清空推荐保持历史资格；暂停阻断与恢复只解门禁；publish/suspend/restore 独立角色；同 revision no-op 与旧 revision 冲突；发布/暂停竞争与结果未知恢复。运行内容分发由实际客户端/协议验收，Console 不实现脚本执行或运行内容缓存。
+
+## 动态 Scope 同步及分发恢复增量
+
+状态：`ACCEPTED`。引用 [设计记录](../design-notes/2026-11-18-dynamic-script-scope-proposal.md) 与 [查询需求](../query-contracts/script-scope-sync-and-consent.md)。
+
+发布与分发页分别显示脚本审核、推荐版本、资源门禁和权限同步进度。App 本地命令成功而 Auth 尚未确认时，显示已提交的业务状态及同步中提示。某次发布或恢复所需的就绪条件由 App 权威定义和读模型决定，页面据此禁用相应动作并允许读回进度。
+
+暂停或恢复后查询新的源同步目标。旧 sourceRevision 的成功回执保留在其所属操作，不能把当前未确认的目标显示为已生效。不同权限项分别消费 revision，既有 publicationRevision 与 availabilityRevision 各自用于原命令。
+
+同步失败由 App 持久待办自动重试；页面提供只读刷新。推荐版本切换和脚本暂停恢复的授权影响引用 App/Auth，不在前端重建最终用户 grant。
+
+发布页按正式读回说明哪些已发布脚本可供普通登录用户独立获取。独立入口按用户本人身份及既有发布和分发门禁校验，获取操作不写入第三方应用的同意。应用执行按 UC022 核对该应用获授权的精确正文。作者本人和有权审核员通过各自的管理查询读取。[App UC047](../../app-center/use-cases/UC-APP-047-resolve-application-script-content.md#br-scr-022)
+
+验收覆盖发布/暂停/恢复回执与同步进度的不同组合、单项并发冲突、乱序回执、只读刷新和结果未知。
+
+分发验收覆盖普通登录用户获取符合门禁的已发布正文、独立获取后第三方应用仍须通过自身授权检查，以及暂停门禁对分发入口的作用。作者本人及审核员的管理读取按各自权限独立验证。

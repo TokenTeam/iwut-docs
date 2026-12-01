@@ -2,6 +2,13 @@
 
 状态：`IMPLEMENTED / FOCUSED_LOCAL_VERIFIED / REAL_REPRESENTATIVE_VERIFIED`，2026-11-01。依据既有自主设计和实施授权接入 [UC-CONSOLE-015](../use-cases/UC-CONSOLE-015-manage-platform-governance.md)。412805 已通过真实治理代表链，见文末；下方初始验证与待验收描述为历史阶段，不把代表链扩大为全部角色组合或完整 Console 门禁。
 
+2026-11-06 补记：UC015/UC-AUTH-027 本人精确运维能力发现修订已获用户明确接受并授权实现，见[交接记录](../../auth-center/use-cases/UC-AUTH-027-manage-application-operations-permissions.md#auth-027-delivery)。Console 已用已发布共享 API `35a675c` 接入本人 GET；Gateway 已发布 ADMIN 路由。下列旧治理实链仍只证明既有交付基线，新增链为 `IMPLEMENTED / REAL_PENDING`。
+
+- 应用运维独立读取本人权限，不先查平台管理员资格。成功无有效权限清除本页目标内容；本人读取失败时只保留 App 自行鉴权的已知 ID 只读查询，不启用写入或回退旧接口。
+- 打开确认和提交前均重新读取本人权限与目标应用状态。权限集合、权限版本或应用状态及任一版本变化均要求重新确认。写入沿用 App 原授权、双版本保护和写后核对，不显示技术版本号。
+- 已重拉发布镜像并从 Gateway `latest` 核对新路由；Auth `latest` 仍为旧镜像。联合验收需要新版 Auth 镜像；现有真实 spec 已改为验证新本人接口，并区分确认前读取和写后读回。四种授权组合目前由本地组件检查覆盖。
+- 本地定向验证：API 客户端 47 项、Admin 页面和运维运行时 33 项通过；类型检查、Admin 生产构建和官方客户端生成漂移检查通过。未将旧镜像或组件替身计作新接口联合验收。
+
 ## 实际范围与自主决定
 
 Admin 主框架已增加“审核 / 平台治理”任务导航，既有版本审核、资料审核业务组件保持原职责。新增 `/governance/personnel` 与 `/governance/applications`；登录本身仅表示 Session 已建立，首页不再把它描述成已具备管理员资格。页面沿用 Tailwind、HeroUI 和同一亮/暗骨架；主题只改变语义外观，不复制业务页面。

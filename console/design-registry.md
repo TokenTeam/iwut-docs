@@ -13,8 +13,8 @@
 | `UC-CONSOLE-003` | 只读管理 Application Version | `ACCEPTED` | [UC-CONSOLE-003](use-cases/UC-CONSOLE-003-query-owned-application-versions.md) | 查询与私有读取已有实链；编辑/提交另见UC008 |
 | `UC-CONSOLE-004` | 只读管理 Application 资料修订 | `ACCEPTED` | [UC-CONSOLE-004](use-cases/UC-CONSOLE-004-query-owned-profile-revisions.md) | 查询、历史与私有读取已有实链；编辑/提交另见UC010 |
 | `UC-CONSOLE-005` | 只读查询 Application Tester 管理 | `ACCEPTED` | [UC-CONSOLE-005](use-cases/UC-CONSOLE-005-query-application-tester-management.md) | 2026-10-16 接受并实现；真实镜像成功读取及失效回收基线通过，完整验收矩阵继续实施 |
-| `UC-CONSOLE-006` | 审核 Application Version | `ACCEPTED` | [UC-CONSOLE-006](use-cases/UC-CONSOLE-006-review-application-versions.md) | 既有实链保留；2026-11-04提交绑定新契约已同步，验证边界见 implements |
-| `UC-CONSOLE-007` | 审核 Application 公开资料 | `ACCEPTED` | [UC-CONSOLE-007](use-cases/UC-CONSOLE-007-review-application-profiles.md) | 既有实链保留；提交绑定与完整定义新契约已同步；保留单工作位 |
+| `UC-CONSOLE-006` | 审核 Application Version | `ACCEPTED` | [UC-CONSOLE-006](use-cases/UC-CONSOLE-006-review-application-versions.md) | 既有实链保留；2026-11-04提交绑定新契约已同步，验证边界见 implements。[待审核与已审核工作台](use-cases/UC-CONSOLE-006-review-application-versions.md#待审队列表格与查找)增量 `PROPOSED`。 |
+| `UC-CONSOLE-007` | 审核 Application 公开资料 | `ACCEPTED` | [UC-CONSOLE-007](use-cases/UC-CONSOLE-007-review-application-profiles.md) | 既有审核决定实链保留。[待审核与已审核工作台](use-cases/UC-CONSOLE-007-review-application-profiles.md#待审队列表格与查找)首版已通过隔离浏览器联验和日常本地预览验收。 |
 | `UC-CONSOLE-008` | 版本与发布工作台及版本编辑 | `ACCEPTED` | [UC-CONSOLE-008](use-cases/UC-CONSOLE-008-version-workspace.md) | 创建/保存/送审/放弃及拒绝恢复、再审核、首次TEST发布代表实链通过；不外推全部发布矩阵 |
 | `UC-CONSOLE-009` | 创建应用 | `ACCEPTED` | [UC-CONSOLE-009](use-cases/UC-CONSOLE-009-create-application.md) | 2026-10-30自主接受；页面/客户端与真实创建链已通过 |
 | `UC-CONSOLE-010` | 创建、编辑与提交应用公开资料 | `ACCEPTED` | [UC-CONSOLE-010](use-cases/UC-CONSOLE-010-edit-application-profile.md) | 草稿/保存/送审实链通过，拒绝后预填新修订已实现并定向验证 |
@@ -22,15 +22,17 @@
 | `UC-CONSOLE-012` | 管理应用 OAuth 客户端 | `ACCEPTED` | [UC-CONSOLE-012](use-cases/UC-CONSOLE-012-manage-oauth-clients.md) | 三渠道组件已实现；登记/启停/轮换与一次secret披露代表链通过 |
 | `UC-CONSOLE-013` | 编排应用展示规则 | `ACCEPTED` | [UC-CONSOLE-013](use-cases/UC-CONSOLE-013-compose-application-display-filter.md) | 完整树与目录独立读取，设置/清空代表实链通过；本地结构编排补强 |
 | `UC-CONSOLE-014` | 管理应用归档与管理权交接 | `ACCEPTED` | [UC-CONSOLE-014](use-cases/UC-CONSOLE-014-manage-application-ownership.md) | 2026-11-08本人待接收列表与原归档/拒绝/KEEP/ROTATE联合代表链通过；全部角色组合不作外推 |
-| `UC-CONSOLE-015` | 管理平台人员资格与可用状态 | `ACCEPTED` | [UC-CONSOLE-015](use-cases/UC-CONSOLE-015-manage-platform-governance.md) | 2026-11-08目录/精确人员定位已实现并在同一轮真实治理代表链通过；三项权限独立，完整角色矩阵未全验 |
+| `UC-CONSOLE-015` | 管理平台人员资格与可用状态 | `ACCEPTED` | [UC-CONSOLE-015](use-cases/UC-CONSOLE-015-manage-platform-governance.md) | 2026-11-08 目录与精确定位代表链通过，完整角色矩阵待验。2026-11-18 动态脚本 Scope 增量 `ACCEPTED`。2026-11-25 [共享人员定位](use-cases/UC-CONSOLE-015-manage-platform-governance.md#人员治理工作台与共享人员定位)本地代表链通过。2026-11-28 [人员治理统一查找](use-cases/UC-CONSOLE-015-manage-platform-governance.md#人员治理统一查找)和[默认管理员名单显示开发者 ID](use-cases/UC-CONSOLE-015-manage-platform-governance.md#默认管理员名单显示开发者-id)本地联验及预览通过。[单页人员治理](use-cases/UC-CONSOLE-015-manage-platform-governance.md#单页人员治理)增量 `ACCEPTED`，本地隔离联验及预览复验通过。[合并应用权限](use-cases/UC-CONSOLE-015-manage-platform-governance.md#合并应用权限)增量 `ACCEPTED`，本地隔离专项及预览复验通过。 |
 | `UC-CONSOLE-016` | 查看与编辑本人账号资料 | `ACCEPTED` | [UC-CONSOLE-016](use-cases/UC-CONSOLE-016-edit-own-account-profile.md) | 共享六类型/明确set-remove已实现；双端普通USER五类型代表实链通过，AcademicGrade实链未覆盖 |
 | `UC-CONSOLE-017` | 显式退出当前 Console 会话 | `ACCEPTED` | [UC-CONSOLE-017](use-cases/UC-CONSOLE-017-sign-out-current-console.md) | 专用BFF/Edge/共享面板已实现，普通、Mongo与双端真实Auth退出代表链通过 |
 | `UC-CONSOLE-018` | 查看并申请本人 Developer 资格 | `ACCEPTED` | [UC-CONSOLE-018](use-cases/UC-CONSOLE-018-apply-for-developer.md) | 已实现，普通用户生产页面开通后沿原Session创建首个App代表链通过；精确BFF复用既有DIRECT路由 |
-| `UC-CONSOLE-019` | 维护平台脚本资源与版本工作页 | `ACCEPTED` | [UC-CONSOLE-019](use-cases/UC-CONSOLE-019-script-resource-workspace.md) | 全页新建/编辑复用；本人脚本能力发现已交付，代表联合链通过 |
-| `UC-CONSOLE-020` | 审核平台脚本版本 | `ACCEPTED` | [UC-CONSOLE-020](use-cases/UC-CONSOLE-020-review-script-versions.md) | 独立脚本队列、固定受审原文与拒绝级联观测；代表链通过 |
-| `UC-CONSOLE-021` | 管理脚本发布与分发门禁 | `ACCEPTED` | [UC-CONSOLE-021](use-cases/UC-CONSOLE-021-script-publication-and-distribution.md) | 单一推荐版本；发布/暂停/恢复独立 |
-| `UC-CONSOLE-022` | 选择与审核应用脚本依赖 | `ACCEPTED` | [UC-CONSOLE-022](use-cases/UC-CONSOLE-022-application-script-dependencies.md) | UC003/006/008增量；应用内精确引用与受限正文读取 |
+| `UC-CONSOLE-019` | 开发者创建脚本与版本工作页 | `ACCEPTED` | [UC-CONSOLE-019](use-cases/UC-CONSOLE-019-script-resource-workspace.md) | Developer 本人资源、版本和审核结果；最新镜像代表实链通过；2026-11-18 动态脚本 Scope 增量 `ACCEPTED` |
+| `UC-CONSOLE-020` | 审核平台脚本版本 | `ACCEPTED` | [UC-CONSOLE-020](use-cases/UC-CONSOLE-020-review-script-versions.md) | 独立脚本队列、固定受审原文与拒绝级联观测；代表链通过；2026-11-18 动态脚本 Scope 增量 `ACCEPTED`。[待审核与已审核工作台](use-cases/UC-CONSOLE-020-review-script-versions.md#待审队列表格与查找)增量 `PROPOSED`。 |
+| `UC-CONSOLE-021` | 管理脚本发布与分发门禁 | `ACCEPTED` | [UC-CONSOLE-021](use-cases/UC-CONSOLE-021-script-publication-and-distribution.md) | 单一推荐版本；发布/暂停/恢复独立；2026-11-18 动态脚本 Scope 增量 `ACCEPTED` |
+| `UC-CONSOLE-022` | 选择与审核应用脚本依赖 | `ACCEPTED` | [UC-CONSOLE-022](use-cases/UC-CONSOLE-022-application-script-dependencies.md) | UC003/006/008增量；应用内精确引用与受限正文读取；2026-11-18 动态脚本 Scope 增量 `ACCEPTED` |
 | `UC-CONSOLE-023` | 查看应用管理动态 | `ACCEPTED` | [UC-CONSOLE-023](use-cases/UC-CONSOLE-023-query-application-management-activity.md) | `LOCAL_VERIFIED`；Version代表动态/历史实链通过，六类完整矩阵与发布依赖见实施记录 |
+
+2026-11-18 [动态脚本 Scope 设计包](design-notes/2026-11-18-dynamic-script-scope-proposal.md) 及[页面查询需求](query-contracts/script-scope-sync-and-consent.md)已接受，Console 代表链及验证范围见[接入记录](implements/2026-11-18-dynamic-script-scope.md)。
 
 ## Business Rules
 

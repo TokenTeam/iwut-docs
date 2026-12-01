@@ -1,43 +1,24 @@
 # Console 剩余功能设计与验收安排
 
-状态：`PARTIALLY_ACCEPTED`，2026-11-11 修订。用户已接受 UC023 并授权 Console 脚本范围自行设计、接受和实现；UC019–023 及 UC015 五权限增量已完成初版。用户进一步明确系统尚未上线，直接采用最新已接受策略，取消上线前旧策略迁移与 A→B 发布验收门槛。此前候选中的额外审核义务未因此接受，也不作为首版待决策项。本文是设计导航与工作包安排；新前端行为以对应已接受 UC 为准，后端语义仍由引用的后端 UC 拥有。
+状态：`PARTIALLY_ACCEPTED`，2026-11-12 修订。脚本作者流程以修订后的 UC019 为准。其余页面职责与验收安排按各用例执行。
 
 ## 范围与现状
 
 | 工作 | 当前基础 | 本轮产出 / 尚需审核 |
 | --- | --- | --- |
-| 脚本配置 | App UC041–049、Auth UC038 与 Gateway 入口已有实现；Console 页面已接线 | UC019–022 初版已接线，代表联合链通过 |
-| 脚本权限治理 | 管理员逐项治理及本人五权限读取均已交付 | UC015 增量已接受并接线；11 月 11 日 API 与后端源码推送完成，发布镜像验收另记 |
+| 脚本配置 | App UC041–049 与 Gateway 已接入开发者本人路由 | Console 修订 UC019 并接入本人工作台 |
+| 脚本权限治理 | Auth UC038 管理与本人发现返回四项 | Console 对齐 UC015 |
 | 新审核策略初始基线 | 提交绑定策略、完整检查定义与恢复已实现；App 直接初始化最新已接受策略 | 按下方新策略审核链验收；不再等待旧策略迁移或另发候选政策 |
 | 非平台管理员运维 | 本人权限发现与独立暂停/恢复控件已实现 | 下方真实角色组合验收包；不是重做权限 API |
 | 搜索与转让发现 | 人员精确定位、平台应用目录与本人待接收转让列表已有代表性实链 | 不重复设计；管理动态按需读取，用户明确本轮不构建个人通知 |
 
 设计请求后，App UC052 已由用户另行接受并交付；Auth 本人发现修订于 2026-11-10 获用户明确批准并交付。各后端权威状态仍以其正文与实施记录为准。
 
-## 建议的页面责任
+## 页面职责
 
-平台脚本由 Admin Console 维护，Developer Console 只在应用版本中选择依赖。建议将 Developer 现有全局“爬虫配置”占位入口移至 Admin 的“脚本配置”，不让应用管理员误以为自己必须维护平台脚本。如果将来增加真正属于 Developer 的爬虫任务或站点配置，另立能力与 UC，不在此次借用平台脚本资源模型。
+开发者在 [UC019](../use-cases/UC-CONSOLE-019-script-resource-workspace.md) 创建和管理本人的脚本并送审。Admin 提供 [脚本审核](../use-cases/UC-CONSOLE-020-review-script-versions.md) 及 [发布与分发](../use-cases/UC-CONSOLE-021-script-publication-and-distribution.md)。应用版本选择和审核固定脚本依赖见 [UC022](../use-cases/UC-CONSOLE-022-application-script-dependencies.md)。
 
-| 入口 | 页面作用 | 权威 UC |
-| --- | --- | --- |
-| Admin → 脚本配置 | 资源列表、资源详情与元数据、版本列表 | [UC019](../use-cases/UC-CONSOLE-019-script-resource-workspace.md) |
-| 资源 → 版本工作页 | 新建与编辑复用全页；已送审版本只读；拒绝后建立新版本 | UC019 |
-| Admin → 审核 → 脚本审核 | 与应用版本、公开资料平级的独立待审队列及详情 | [UC020](../use-cases/UC-CONSOLE-020-review-script-versions.md) |
-| 资源 → 发布与分发 | 当前推荐版本、发布历史、资源暂停/恢复 | [UC021](../use-cases/UC-CONSOLE-021-script-publication-and-distribution.md) |
-| Developer → 应用 → 版本工作页 | 选择精确脚本版本、展示依赖就绪情况 | [UC022](../use-cases/UC-CONSOLE-022-application-script-dependencies.md) |
-| Admin → 应用版本审核详情 | 固定脚本引用、受限原文及应用批准阻塞原因 | UC022；沿用原应用审核工作页 |
-
-资源详情中的版本、发布与分发、资源资料是平级分区。版本编辑、脚本审核和关联原文读取可以有独立 URL，但不是必须依次经过的多层向导；返回时恢复来源列表的合法筛选和分页。页面职责与导航关系已随上述 UC 接受，具体布局与视觉实现后续迭代。
-
-## UC015 已接受增量：脚本五权限治理
-
-已接受方案复用现有人员精确定位和按目标读取/逐项授撤结构，在人员治理增加“脚本权限”分区，不新建一套人员目录。业务权威为 [Auth UC038](../../auth-center/use-cases/UC-AUTH-038-manage-script-maintainer-permission.md)。
-
-五个动作分别为维护、审核、发布、暂停分发、恢复分发，显示其独立授予与生效状态。选择目标后使用正式五权限 Get，单次确认只提交一个权限动作，并使用该次目标读取的共享 permissionRevision。任一已观察到的同目标更高权限修订使旧确认失效。管理入口仍要求完整平台管理资格；拥有某项脚本执行权不等于可以给他人授权。
-
-授予条件、停用目标的可操作范围、原因限制与有效期边界只引用 Auth，不在 Console 另建规则。失败、无授予、暂不生效分别表达；不因授予一项自动勾选其他项。沿用 UC015 的会话隔离、未知结果只读核对与专用范围退场。增量已合入 [UC015 正文](../use-cases/UC-CONSOLE-015-manage-platform-governance.md)，本节仅作导航。
-
-**外部依赖 AUTH-D1（设计与后端已交付）**：用户于 2026-11-10 明确批准 [Auth UC038](../../auth-center/use-cases/UC-AUTH-038-manage-script-maintainer-permission.md) 的本人读取，Auth/API 和 Gateway 精确路由已实现。Console 使用正式 GET 读取本人五项完整状态，不调用管理员目标 Get 探权。固定 API 241d56d、Auth 本地源码指纹及镜像、Gateway 78d74f7 的来源和联合验收记录见[本轮实施记录](../implements/2026-11-10-script-and-management-activity.md)。
+人员治理按 [UC015](../use-cases/UC-CONSOLE-015-manage-platform-governance.md#脚本四权限治理) 独立管理审核、发布、暂停分发、恢复分发权限。Auth 本人权限发现服务用于 Admin 工作台，作者能力沿现有 Developer 资格和 App 归属规则。
 
 ## 已接受的共享前端行为
 
@@ -95,6 +76,6 @@
 
 ## 审核点与建议顺序
 
-本轮前端已接受：平台脚本入口放在 Admin，Developer 只选择应用依赖；新建/编辑复用全页并在初次创建后自动保存；脚本审核独立队列；单一推荐版本与资源级分发门禁；五权限治理并入现有人员页。
+本轮前端按 UC019 开发者作者入口、UC020 独立审核、UC021 发布与分发及 UC015 四权限治理实施。
 
 建议顺序为：UC019与权限发现/治理 → UC020 → UC021 → UC022 → 真实脚本/应用联合链。V1/V2 的环境与角色准备可独立进行。每个实现工作包按必要检查验证，不对每次视觉修改重复跑全套测试；只有真实链证据完成后才在 implements 标记其覆盖范围。

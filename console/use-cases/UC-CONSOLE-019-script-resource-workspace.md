@@ -1,18 +1,22 @@
-# UC-CONSOLE-019：维护平台脚本资源与版本工作页
+# UC-CONSOLE-019：开发者创建脚本与版本工作页
 
-状态：`ACCEPTED`，2026-11-10，用户授权自行设计、接受并实现脚本管理范围。实现：`LOCAL_VERIFIED`。
+状态：`ACCEPTED`，2026-11-12 按已接受的开发者作者模型修订。实现：`LOCAL_VERIFIED`。
+
+本次动态脚本 Scope 增量：`ACCEPTED`，2026-11-18。此前实现记录对应原有行为。
 
 ## 目标与权威引用
 
-有独立脚本维护权限的操作人在 Admin Console 创建平台脚本资源、编辑元数据、建立与保存脚本版本、提交审核；其他脚本角色仅读取其职责允许的视图。业务权威为 App [UC041](../../app-center/use-cases/UC-APP-041-manage-script-resource.md)、[UC042](../../app-center/use-cases/UC-APP-042-manage-script-version-draft.md)、[UC043](../../app-center/use-cases/UC-APP-043-submit-script-version-review.md)、[UC045](../../app-center/use-cases/UC-APP-045-query-script-management-and-reviews.md)。本 UC 不另建执行器、脚本语言、审核政策、依赖图或删除能力。
+具备有效 Developer 资格的作者在 Developer Console 创建本人脚本资源、编辑资料和版本草稿并提交审核。依据 App [UC041](../../app-center/use-cases/UC-APP-041-manage-script-resource.md)、[UC042](../../app-center/use-cases/UC-APP-042-manage-script-version-draft.md)、[UC043](../../app-center/use-cases/UC-APP-043-submit-script-version-review.md) 和 [UC045](../../app-center/use-cases/UC-APP-045-query-script-management-and-reviews.md)。平台人员按 [UC020](UC-CONSOLE-020-review-script-versions.md) 审核，并按 [UC021](UC-CONSOLE-021-script-publication-and-distribution.md) 发布和管理分发。
 
-共同交互与外部依赖见[设计总案](../design-notes/2026-11-09-console-completion-design.md)。平台管理员身份不隐含脚本维护权限。
+开发者资格即可创建和维护本人脚本。审核由持有独立脚本审核权限的人员负责。
+
+本人读入口绑定当前已登录 USER，资格失效后仍能读取本人的资源、草稿、历史和审核结果。前端按已读取的资格引导进入写操作，最终写入资格、退出栅栏与归属均由 App Center 校验。
 
 ## 页面结构
 
-建议路径 `/scripts`、`/scripts/new`、`/scripts/$resourceId/versions`、`/scripts/$resourceId/settings`、`/scripts/$resourceId/versions/new` 与 `/scripts/$resourceId/versions/$versionId`。版本新建和工作页复用内容区与状态反馈，都是全页，不以浮窗承载大量编辑。
+Developer Console 全局导航增加与「应用」平级的「脚本」。本人资源列表使用 `/scripts`，新建资源使用 `/scripts/new`。资源详情分为资料与版本，版本新建和编辑使用全页工作区。审核结果从版本详情进入。
 
-资源列表提供名称、用途与可进入的职责分区，使用正式有界分页。资源详情保留资源身份，版本、发布与分发、资源资料互为平级；版本列表不拉取正文。没有内容读取权限的发布或运维角色仍可进入其被授权分区，不能把正文403解释为整个资源不存在。
+资源列表显示名称、用途和最近版本摘要，使用服务端分页。版本列表只显示摘要，进入版本详情才读取正文。资格不可用时保留本人读取入口，并说明写操作需要有效 Developer 资格。
 
 版本列表在 API 已支持的范围展示状态并选择版本，不自行假设后端搜索/排序参数。按版本状态显示只读事实或编辑入口；应用的正式/灰度/测试三卡结构不套用到脚本版本。
 
@@ -32,18 +36,28 @@
 
 送审前确保所有待保存内容有明确结果并重读详情，显示本次资源、版本标签和提交摘要；单次明确确认调用正式 Submit。审核绑定策略、正文摘要、贡献者和资源快照以服务端回执/详情为准，界面不自填这些事实。
 
-SUBMITTED、APPROVED、REJECTED 内容只读，显示当前审核及导航；送审后不能继续自动保存。拒绝后可复制可读正文去新建页，但需要新标签与新版本 ID，由用户明确创建，不改写或复活旧版本。不提供删除、撤回审核或直接批准入口。批准后进入[独立发布](UC-CONSOLE-021-script-publication-and-distribution.md)，不宣称自动可运行。
+送审后的版本只读。审核结果显示状态、决定时间及允许作者查看的理由。拒绝后可复制可读原文建立新版本，由作者明确提交新标签和内容。发布及应用可运行条件见 [UC021](UC-CONSOLE-021-script-publication-and-distribution.md) 与 [UC022](UC-CONSOLE-022-application-script-dependencies.md)。
 
 ## 接口与依赖
 
-使用正式 ScriptResourceService、ScriptVersionService 与 ScriptQueryService 的资源/版本查询、创建、元数据替换、草稿替换及送审。HTTP 方法、body annotation 与 ProtoJSON 按实际生成契约实现，不手写平行 DTO；int64 revision 不经 JS number。
+通过 Developer Gateway 的 `/app-center/v1/users/me/script-resources` 路由使用正式 `ScriptAuthoringService`。路径及请求体按发布的 Proto annotation 生成输入，int64 revision 使用 bigint。作者列表、详情、版本和审核结果使用对应本人投影。
 
-后端已有业务契约；本人权限发现使用已接受交付的 Auth UC038 与 Gateway 增量，本轮在真实链验证其入口。资源详情只消费自身权限可读字段，缺失正文与空正文/读取失败不得混同。
+私有查询与写入绑定当前会话及目标，切换后忽略旧响应。明确读取拒绝时清除受影响的私有内容，其他入口仍可按各自权限使用。
 
 ## 验收安排
 
-- 维护人创建资源、新建草稿、串行自动保存、还原/清空、送审、拒绝后建立新版本；读回文本、字节摘要和版本关系一致。
+- 无平台权限的有效 Developer 完成新建资源、创建草稿、自动保存、还原、送审及拒绝后建立新版本。
 - 多标签页冲突、保存中继续输入、超时结果未知、离页/会话切换与迟到响应；旧保存不覆盖新基线或重启自动保存。
 - 原文含 BOM/CRLF/非 ASCII/恰好字节上限与超限，未编辑无重写；语法无效但合约合法的文本不被前端另行禁止。
-- 无维护权、只有发布/运维、独立 Reviewer 的职责披露；不从普通资源读取推断维护权。
+- 仍能登录的既有作者失去资格后可读本人历史，写入拒绝。跨作者读取或写入不得披露目标。平台审核、发布和运维按各自授权独立验收。
 - 真实镜像验证创建→保存→送审链；fixture 只覆盖故障/竞争，不替代真实 API 交付。
+
+## 动态脚本权限展示增量
+
+状态：`ACCEPTED`。关联 [设计记录](../design-notes/2026-11-18-dynamic-script-scope-proposal.md) 与 [查询需求](../query-contracts/script-scope-sync-and-consent.md)。
+
+资源详情展示后端给出的稳定脚本 Scope 和类型化资源绑定。Scope 名为 `script.<脚本资源UUID>`。作者按现有流程编辑资料，App 维护对应的持久同步待办。作者页面显示当前权限同步进展和手动刷新入口，区分资源保存成功与 Auth 同步已确认。
+
+版本工作页说明精确正文的授权影响。相同正文换标签或资源文案修改，可以复用仍有效的同意；采用新正文时需要增量同意。正文身份和同步状态来自 App，最终用户同意有效性由 Auth 判定。编辑器保持原字节规则。同步中、失败或未知只影响后端明确的操作；可读取的草稿和历史继续可达。
+
+验收覆盖资源已保存但同步未确认、单项源修订推进后的迟到成功、正文修改与同正文新标签、手动刷新失败与恢复。本人历史读取和 Developer 资格边界沿本 UC 既有设计。

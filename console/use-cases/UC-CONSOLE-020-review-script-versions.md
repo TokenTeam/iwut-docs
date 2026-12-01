@@ -2,9 +2,11 @@
 
 状态：`ACCEPTED`，2026-11-10，用户授权自行设计、接受并实现脚本管理范围。实现：`LOCAL_VERIFIED`。
 
+本次动态脚本 Scope 增量：`ACCEPTED`，2026-11-18。此前实现记录对应原有行为。
+
 ## 目标与权威引用
 
-独立脚本 Reviewer 在 Admin Console 读取固定受审内容，作出一次明确的批准或拒绝，并查看拒绝级联的实际进度。业务权威为 App [UC043](../../app-center/use-cases/UC-APP-043-submit-script-version-review.md)、[UC044](../../app-center/use-cases/UC-APP-044-decide-script-version-review.md)、[UC045](../../app-center/use-cases/UC-APP-045-query-script-management-and-reviews.md)、[UC049](../../app-center/use-cases/UC-APP-049-cascade-script-rejection.md)。共同交互与 AUTH-D1 依赖见[总案](../design-notes/2026-11-09-console-completion-design.md)。
+独立脚本 Reviewer 在 Admin Console 读取固定受审内容，作出一次明确的批准或拒绝，并查看拒绝级联的实际进度。业务权威为 App [UC043](../../app-center/use-cases/UC-APP-043-submit-script-version-review.md)、[UC044](../../app-center/use-cases/UC-APP-044-decide-script-version-review.md)、[UC045](../../app-center/use-cases/UC-APP-045-query-script-management-and-reviews.md)、[UC049](../../app-center/use-cases/UC-APP-049-cascade-script-rejection.md)。共同交互与平台脚本权限发现见[总案](../design-notes/2026-11-09-console-completion-design.md)。
 
 ## 页面结构与内容组织
 
@@ -14,7 +16,7 @@
 
 ## 决定流程
 
-1. 正式 GetScriptReview 取得同次一致详情；使用 canDecide/conflicts 表达能否决定及原因，不仅凭前端比较创建者 ID。拥有维护或 App 审核权不代替脚本审核权。
+1. 正式 GetScriptReview 取得同次一致详情；使用 canDecide/conflicts 表达能否决定及原因，不仅凭前端比较创建者 ID。脚本作者与 App Reviewer 均须单独取得脚本审核权。
 2. 检查项逐项展示服务端返回的完整定义，按 mandatory 与 checkId 组装确认，不在前端硬编码政策项语义。界面明确这是人工审查声明，不声称有运行/机器检测结果。
 3. 批准或拒绝前重读详情。固定受审事实与绑定定义相同、当前仍可决定时可保留同一工作位的有效确认；事实变化使旧确认失效。当前全局政策切换不重绑这个提交。
 4. 批准确认显示目标与完整必检确认；拒绝要求原因，发送空检查确认集合。原因与长度按 UC044；理由编辑与最终确认同源，不提交未经展示的内容。
@@ -30,4 +32,34 @@
 
 ## 验收安排
 
-独立脚本 Reviewer 与维护/发布/App Reviewer 权限分离；创建者、内容贡献者、提交者冲突；完整策略确认、拒绝原因、旧政策绑定；两个决定竞争和未知结果恢复；终态出队但历史可达；级联未完成/完成/受控失败忠实呈现。真实链覆盖脚本拒绝→待审应用受阻→级联收敛，客户端观察不能代替后端收敛证据。
+独立脚本 Reviewer 与作者、发布和 App Reviewer 职责分离；创建者、内容贡献者、提交者冲突；完整策略确认、拒绝原因、旧政策绑定；两个决定竞争和未知结果恢复；终态出队但历史可达；级联未完成/完成/受控失败忠实呈现。真实链覆盖脚本拒绝→待审应用受阻→级联收敛，客户端观察不能代替后端收敛证据。
+
+## 动态脚本 Scope 的审核增量
+
+状态：`ACCEPTED`。引用 [设计记录](../design-notes/2026-11-18-dynamic-script-scope-proposal.md) 与 [查询需求](../query-contracts/script-scope-sync-and-consent.md)。
+
+脚本审核详情在固定受审原文旁展示服务端绑定的资源 Scope、精确正文证据和本次审核快照，当前同步进度另标观测时间。审核决定只代表正式审核结果；页面另行呈现权限同步和发布事实。审核职责继续由 Auth UC038 的独立平台脚本权限控制。
+
+决定前按正式详情重读。同步未就绪是否阻塞某类决定，由 App UC044 的修订及具体错误决定。页面仅对被阻塞的动作说明原因和刷新入口，并保留其他合法操作。当前资源文案变化不替换受审快照；相关绑定发生变化时按后端契约清除旧决定确认。机器字段一致不能代替人工检查。
+
+验收覆盖受审绑定与当前同步事实不同、审核成功后同步仍待处理、旧同步回执迟到、跨角色原文读取和各决定的正式阻塞原因。
+
+## 待审队列表格与查找
+
+状态 `PROPOSED`（2026-11-30）。`/reviews/scripts` 使用[三类审核共用的队列交互](UC-CONSOLE-006-review-application-versions.md#共用的队列交互)与[历史读取范围](UC-CONSOLE-006-review-application-versions.md#已审核的范围与详情)。同一页面提供「待审核／已审核」，队列每行一个审核记录。待审、本人历史和全量历史各自保留查询、分页和焦点。
+
+| 脚本资源 | 受审版本 | 提交时间 | 操作 |
+| --- | --- | --- | --- |
+| 课程表同步<br>`01995000-0000-7000-8000-000000000031` | `2026.11.2` | 11-29 10:15 | 查看详情 |
+
+名称建议使用这次送审冻结的资源名，与详情中的受审名称一致。当前待审列表返回 Resource ID、Version ID、Review ID、版本标签、内容摘要（digest）和提交时间，已有详情才返回资源名及冲突。纯前端首版可用 Resource ID 标识资源，并保留版本标签列。正式名称需要 [App UC045](../../app-center/use-cases/UC-APP-045-query-script-management-and-reviews.md#br-scr-014) 在队列同页附最小快照投影，从服务端一次读取。现有 Console 严格解码，App 与 Proto 需为新增投影明确兼容方案。原文、内容摘要、Version ID 和 Review ID 放详情。脚本冲突在详情展示。若产品需要队列显示或筛选冲突，须由 App 扩展权威投影和分页前过滤。
+
+| 用途 | 建议与例子 | 现有能力 |
+| --- | --- | --- |
+| 找一个脚本资源的待审版本 | 主搜索框支持完整 Resource ID 或资源名称片段。手头有 Resource ID 时一次定位该资源；只记得「课程表」时找到「课程表同步」，再按版本选择。建议名称按送审快照字面匹配。 | App 的 `ListPendingScriptReviews` 已接受精确 `resourceId`，现 Console 客户端只传分页，可补接这一已有参数。资源名投影及名称查询需 App；查询覆盖完整待审范围，按条件绑定 keyset 游标。 |
+| 找具体脚本审核 | 首期支持直接打开已有审核详情链接，例如从脚本版本历史回到某次审核。仅知道 Review ID 或 Version ID 时，可讨论同版本审核提供显式「精确定位」。 | 三元组详情已有。按单 ID 搜索需 App 新增受权查询，保留资源、版本和审核的归属校验。 |
+| 从队列挑下一件 | 首版沿 App 的最新提交优先。统一最早提交优先、`仅看我可决定` 或按等待时长筛选可单独讨论，例如积压时找已等超过 24 小时、自己可处理的稿件。 | 现按提交时间和 Review ID 倒序分页。最早优先需调整 App 的查询和游标。脚本列表未投影资格，筛选需 App 计算冲突并在分页前执行。 |
+
+建议把脚本快照名称作为完整表格的首期依赖，待审核和获准历史共用完整 Resource ID 与快照名称片段。历史表沿用资源、版本和详情动作，展示决定结果、决定人、决定时间。只读历史详情按授权展示当次受审原文、理由与绑定政策。脚本拒绝的级联事实保留，另列当前进度及观测时间。只有 `app.script.review` 进入原脚本决定流程。
+
+首版仍待确认按 Review ID／Version ID 精确定位以及历史的结果、决定时间等附加筛选。验收覆盖同名不同资源、当前名称变化时仍展示受审名称、Resource ID 精确搜索、名称匹配、清空回当前范围、失权清理、只审计直达历史及历史详情的级联观测。原待审利益冲突和决定流程继续使用正式详情。
