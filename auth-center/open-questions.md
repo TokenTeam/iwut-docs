@@ -6,7 +6,7 @@
 
 [UC041](use-cases/UC-AUTH-041-manage-review-history-access.md) 与[访问契约](query-contracts/review-history-access.md)的资料范围已接受。原资料审核权可查本人决定，全部历史需显式授予只读权限。[Auth 本地交付](use-cases/UC-AUTH-041-manage-review-history-access.md#auth-本地交付)已通过专项验证，待 App、Gateway 与 Console 联调。版本与脚本历史仍为草案。
 
-资料审核决定人展示的 [UC041 增量](use-cases/UC-AUTH-041-manage-review-history-access.md#profile-review-actor-handles)已接受。App 专用 [native gRPC 批量投影](query-contracts/profile-review-decision-actor-handles.md)允许禁用账号保留合法 handle 展示，关闭后回退 Auth ID。待固定统一 Proto 并完成隔离环境联验。
+资料审核决定人展示的 [UC041 增量](use-cases/UC-AUTH-041-manage-review-history-access.md#profile-review-actor-handles)已接受。App 专用 [native gRPC 批量投影](query-contracts/profile-review-decision-actor-handles.md)允许禁用账号保留合法 handle 展示，关闭后回退 Auth ID。[Auth 本地交付](use-cases/UC-AUTH-041-manage-review-history-access.md#资料审核决定人投影)已验证生产 Wire 和 App 签名调用，待完整页面联验。
 
 ## 统一应用权限管理（2026-11-28，ACCEPTED）
 

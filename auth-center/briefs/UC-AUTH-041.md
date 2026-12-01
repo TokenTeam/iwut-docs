@@ -136,7 +136,7 @@ Auth 在主节点的单个只读 Mongo snapshot 事务内批量读取这组 Auth
 
 复用[内部服务身份 JWS v1](../../platform/contracts/trusted-service-identity-v1.md)。要求唯一 `authorization: Bearer …`，对 Auth audience `iwut-auth-center` 完整验签，只接受 `iss = sub = iwut-app-center` 的 ACTIVE 服务身份，并在 Auth 本地 caller registry 精确校验 `auth.profile-review-actor-handle.read`。请求不接受用户身份、Session、OAuth 凭据、管理员权限或代理自报身份。调试环境使用独立签名密钥和同一约定 issuer，无需复用预览账号。权限仅登记给 App 的 service identity，不发给用户、Gateway 或其他服务。
 
-Auth 使用默认关闭的 `AUTH_PROFILE_REVIEW_ACTOR_HANDLES_ENABLED` 控制注册。部署先滚动升级所有 Auth 副本至识别新 permission 的版本，再在 `AUTH_CENTER_SERVICE_CALLERS_B64` 的 App 记录增加该项并启用方法。旧二进制的注册表遇到未知 permission 会拒绝启动，回退至旧 Auth 前移除该项。App 复用 `APP_CENTER_AUTH_SCOPE_CATALOG_GRPC_TARGET` 指向的既有连接、`APP_CENTER_SERVICE_IDENTITY_ID=iwut-app-center` 和 signer 配置。App 可通过独立开关控制补查，待 Auth 就绪再启用。
+Auth 使用默认关闭的 `AUTH_PROFILE_REVIEW_ACTOR_HANDLES_ENABLED` 控制注册。部署先滚动升级所有 Auth 副本至识别新 permission 的版本，再在 `AUTH_CENTER_SERVICE_CALLERS_B64` 的 App 记录增加该项并启用方法。旧二进制的注册表遇到未知 permission 会拒绝启动，回退至旧 Auth 前移除该项。App 复用 `APP_CENTER_AUTH_SCOPE_CATALOG_GRPC_TARGET` 指向的既有连接、`APP_CENTER_SERVICE_IDENTITY_ID=iwut-app-center` 和 signer 配置。`APP_CENTER_PROFILE_REVIEW_ACTOR_HANDLES_ENABLED` 默认关闭补查，待 Auth 就绪再启用。
 
 请求上限 32 KiB。身份验证和请求校验后、读库前计费。独立于其他 Auth 方法，每实例对该调用方按 120 请求／分钟和 3,000 个 ID／分钟两个预算取交集，突发分别为 20 请求和 400 个 ID。生产启用前通过端到端测试评估所用读预算。监控只记录方法、固定错误类别、耗时、批大小及可用性计数，禁止记录具体 ID、handle、请求／响应体或凭据。
 
@@ -209,7 +209,7 @@ Auth 默认关闭新 service，通过 `AUTH_REVIEW_HISTORY_PERMISSION_ENDPOINTS_
 
 | 文件 | 行数 | sha256 |
 | --- | --- | --- |
-| `use-cases/UC-AUTH-041-manage-review-history-access.md` | 54 | `72baeb19f4e2` |
+| `use-cases/UC-AUTH-041-manage-review-history-access.md` | 60 | `15f0aecb4c35` |
 | `use-cases/UC-AUTH-010-issue-user-identity-from-session.md` | 157 | `c7805eea94a2` |
-| `auth-center/query-contracts/profile-review-decision-actor-handles.md` | 51 | `d6dab2b8dc2d` |
+| `auth-center/query-contracts/profile-review-decision-actor-handles.md` | 51 | `f2bf5cccb314` |
 | `auth-center/query-contracts/review-history-access.md` | 36 | `88011a0b8081` |

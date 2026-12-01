@@ -52,3 +52,9 @@ App 在服务端完成 `MINE`／`ALL` 鉴权和取页后，从实际决定取决
 Auth 提交 `fe7441807b36ea111af6b5fc2dba6001e8e65b3b` 固定 Proto 工作提交 `54199f3ad93f7a67c0a187b391106faf091c890b`。联调候选镜像为 `iwut-auth-center:uc041-profile-review-history-fe74418-api54199f3`，ID 为 `sha256:6a00cfbcde9dd38a0e6546613fc747088689187e931f031eb9965c967afc7e9f`。隔离启动验证了关闭和开启时三个入口的注册与认证边界。
 
 真实 Mongo 专项和生产 Wire HTTP／gRPC 生成客户端验证明确授撤、共享 CAS 与审计、禁用时保留且不生效、本人发现稳定范围、默认管理员无隐式权限及 App audience 显式签发。启用方式见[访问契约](../query-contracts/review-history-access.md#auth-管理和本人发现)，App、Gateway 与 Console 联验以各自交付记录为准。
+
+### 资料审核决定人投影
+
+Auth 提交 `e01ae91d25542bbad4781f81af139af6b7b967e5` 固定 Proto `e4cff6b75485ba17e1b8a7c80506b46bd5a37e03`。本地镜像 `iwut-auth-center:uc041-review-actor-handles-e01ae91-apie4cff6b` 的 ID 为 `sha256:21f9622a63814d0b930634b2367610747852e4471495ce31745e55971e8a2952`。开关、精确 service permission、部署顺序和回退见[查询契约](../query-contracts/profile-review-decision-actor-handles.md#服务身份开关与错误)。
+
+真实 Mongo 专项在同一快照用四次索引查询处理 100 个 ID，验证了归属证据、补设与关闭并发、关闭后墓碑隐藏及缺索引时的失败处理。生产 Wire 专项通过默认关闭、权限隔离、请求限制和无 HTTP 路由验证。使用 App 提交 `7cdea77a8082e300c98f808a752182fa386aae5a` 的实际签名器及查询适配器直连上述镜像，默认关闭返回 `UNIMPLEMENTED`，开启后正常返回可选 handle。完整页面联验由 App 与 Console 记录。
